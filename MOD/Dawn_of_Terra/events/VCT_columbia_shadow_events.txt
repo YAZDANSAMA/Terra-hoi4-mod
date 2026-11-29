@@ -1,0 +1,22 @@
+add_namespace = victoria_shadow
+
+# Notification only: the on-action has already removed the spirit.
+country_event = {
+    id = victoria_shadow.1
+    title = victoria_shadow.1.t
+    desc = victoria_shadow.1.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_shadow.1.a }
+}
+
+country_event = {
+    id = victoria_shadow.2
+    title = victoria_shadow.2.t
+    desc = victoria_shadow.2.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_shadow.2.a }
+}

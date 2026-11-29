@@ -1,0 +1,40 @@
+# ROOT = winner, FROM = loser, once for each peace conference pairing.
+on_actions = {
+    on_peaceconference_ended = {
+        effect = {
+            # Record victory independently of the Columbia grievance.
+            if = {
+                limit = { tag = VCT FROM = { tag = LGL } NOT = { has_global_flag = terra_gallic_scripted_peace_running } }
+                set_country_flag = VCT_gallic_peace_victory
+            }
+            if = {
+                limit = {
+                    tag = VCT
+                    has_idea = VCT_shadow_of_columbia
+                    NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+                    FROM = { tag = LGL }
+                }
+                remove_ideas = VCT_shadow_of_columbia
+                set_country_flag = VCT_shadow_resolved_gaul
+                country_event = { id = victoria_shadow.1 }
+            }
+        }
+    }
+
+    # Uses the same generic daily hook as the current Terra build.
+    # Only Victoria checks the territorial objective, and only while the spirit is active.
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    tag = VCT
+                    has_idea = VCT_shadow_of_columbia
+                    VCT_shadow_columbia_restored = yes
+                }
+                remove_ideas = VCT_shadow_of_columbia
+                set_country_flag = VCT_shadow_resolved_columbia
+                country_event = { id = victoria_shadow.2 }
+            }
+        }
+    }
+}

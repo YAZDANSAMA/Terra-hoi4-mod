@@ -1,0 +1,96 @@
+# Country scope: Victoria. Recheck the safe postwar conditions before transferring.
+terra_gallic_partition_apply = {
+    if = {
+        limit = { terra_gallic_partition_ready = yes }
+        VCT = {
+            if = { limit = { NOT = { AND = { owns_state = 65 controls_state = 65 } } } transfer_state = 65 }
+            if = { limit = { NOT = { AND = { owns_state = 66 controls_state = 66 } } } transfer_state = 66 }
+            if = { limit = { NOT = { AND = { owns_state = 68 controls_state = 68 } } } transfer_state = 68 }
+            if = { limit = { NOT = { AND = { owns_state = 64 controls_state = 64 } } } transfer_state = 64 }
+            if = { limit = { NOT = { AND = { owns_state = 70 controls_state = 70 } } } transfer_state = 70 }
+            if = { limit = { NOT = { AND = { owns_state = 71 controls_state = 71 } } } transfer_state = 71 }
+            if = { limit = { NOT = { AND = { owns_state = 14 controls_state = 14 } } } transfer_state = 14 }
+        }
+        LTH = {
+            if = { limit = { NOT = { AND = { owns_state = 63 controls_state = 63 } } } transfer_state = 63 }
+            if = { limit = { NOT = { AND = { owns_state = 67 controls_state = 67 } } } transfer_state = 67 }
+        }
+        URS = {
+            if = { limit = { NOT = { AND = { owns_state = 69 controls_state = 69 } } } transfer_state = 69 }
+        }
+        # Only mark success after all ten owners AND controllers match the treaty.
+        if = {
+            limit = { terra_gallic_partition_exact_borders = yes }
+            set_global_flag = terra_gallic_partition_applied
+            set_global_flag = terra_gallic_partition_v011_verified
+            VCT = {
+                set_country_flag = VCT_gallic_peace_victory
+                if = {
+                    limit = { has_idea = VCT_shadow_of_columbia }
+                    remove_ideas = VCT_shadow_of_columbia
+                    set_country_flag = VCT_shadow_resolved_gaul
+                    country_event = { id = victoria_shadow.1 }
+                }
+            }
+            VCT = {
+                clr_country_flag = terra_gallic_partition_recent_winner
+                set_country_flag = terra_gallic_partition_recipient
+                country_event = { id = terra_gallic_partition.1 }
+            }
+            LTH = {
+                clr_country_flag = terra_gallic_partition_recent_winner
+                set_country_flag = terra_gallic_partition_recipient
+                country_event = { id = terra_gallic_partition.1 }
+            }
+            URS = {
+                clr_country_flag = terra_gallic_partition_recent_winner
+                set_country_flag = terra_gallic_partition_recipient
+                country_event = { id = terra_gallic_partition.1 }
+            }
+            log = "Terra: Gallic partition v0.11 verified: VCT 7, LTH 2, URS 1."
+        }
+        else = {
+            log = "Terra: Gallic partition v0.11 did not verify; no success flag set."
+        }
+    }
+}
+
+# Called synchronously from the capitulation hook, before the normal PC.
+# White peace ends the military conflict; it is not the narrative settlement.
+# Then annex only the verified original ten states and run the existing
+# transfer + border-verification routine in Victoria's country scope.
+terra_gallic_scripted_peace = {
+    if = {
+        limit = { terra_gallic_scripted_peace_ready = yes }
+        set_global_flag = terra_gallic_scripted_peace_running
+        log = "Terra v0.12: Gaul capitulation intercepted; attempting scripted treaty."
+        set_country_flag = terra_story_gaul_war_started
+        VCT = { set_country_flag = terra_gallic_partition_fought_gaul }
+        LTH = { set_country_flag = terra_gallic_partition_fought_gaul }
+        URS = { set_country_flag = terra_gallic_partition_fought_gaul }
+        VCT = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
+        LTH = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
+        URS = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
+        if = {
+            limit = {
+                country_exists = LGL
+                LGL = { has_war = no }
+                VCT = { NOT = { has_war_with = LGL } }
+                LTH = { NOT = { has_war_with = LGL } }
+                URS = { NOT = { has_war_with = LGL } }
+            }
+            VCT = {
+                annex_country = { target = LGL transfer_troops = no }
+                terra_gallic_partition_apply = yes
+            }
+            if = {
+                limit = { terra_gallic_partition_exact_borders = yes has_global_flag = terra_gallic_partition_v011_verified }
+                set_global_flag = terra_gallic_scripted_peace_complete
+                log = "Terra v0.12: scripted treaty completed and borders verified."
+            }
+            else = { log = "Terra v0.12: scripted treaty not verified; postwar fallback retained." }
+        }
+        else = { log = "Terra v0.12: white peace did not clear every war; annexation skipped." }
+        clr_global_flag = terra_gallic_scripted_peace_running
+    }
+}

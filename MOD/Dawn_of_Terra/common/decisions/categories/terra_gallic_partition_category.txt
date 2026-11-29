@@ -1,0 +1,16 @@
+terra_gallic_partition_category = {
+    allowed = { original_tag = VCT }
+    visible = {
+        date > 1029.1.1
+        NOT = { has_global_flag = terra_gallic_partition_v011_verified }
+        OR = {
+            has_global_flag = terra_gallic_partition_applied
+            has_global_flag = terra_gallic_partition_peace_seen
+            has_country_flag = VCT_gallic_peace_victory
+            has_country_flag = VCT_shadow_resolved_gaul
+            has_country_flag = terra_gallic_partition_fought_gaul
+            NOT = { country_exists = LGL }
+            LGL = { is_subject = yes }
+        }
+    }
+}

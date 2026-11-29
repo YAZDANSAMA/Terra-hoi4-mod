@@ -1,0 +1,10 @@
+terra_gallic_partition_category = {
+    terra_gallic_partition_recover = {
+        allowed = { original_tag = VCT }
+        visible = { NOT = { has_global_flag = terra_gallic_partition_v011_verified } }
+        available = { terra_gallic_partition_ready = yes }
+        cost = 0
+        ai_will_do = { base = 0 }
+        complete_effect = { terra_gallic_partition_apply = yes }
+    }
+}

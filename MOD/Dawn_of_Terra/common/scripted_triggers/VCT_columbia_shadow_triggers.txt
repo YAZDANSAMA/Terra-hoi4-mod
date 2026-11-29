@@ -1,0 +1,38 @@
+# Country scope: Victoria. State list is the CLM-owned territory on 1028.1.1.
+# Ownership, not temporary wartime control, is required.
+VCT_shadow_colonial_state = {
+    owner = {
+        OR = {
+            tag = VCT
+            AND = {
+                tag = CLM
+                is_subject_of = VCT
+            }
+        }
+    }
+}
+
+VCT_shadow_columbia_restored = {
+    tag = VCT
+    has_capitulated = no
+    is_subject = no
+    NOT = { has_war_with = CLM }
+    OR = {
+        NOT = { country_exists = CLM }
+        CLM = { is_subject_of = VCT }
+    }
+    150 = { VCT_shadow_colonial_state = yes }
+    151 = { VCT_shadow_colonial_state = yes }
+    152 = { VCT_shadow_colonial_state = yes }
+    153 = { VCT_shadow_colonial_state = yes }
+    154 = { VCT_shadow_colonial_state = yes }
+    155 = { VCT_shadow_colonial_state = yes }
+    156 = { VCT_shadow_colonial_state = yes }
+    157 = { VCT_shadow_colonial_state = yes }
+    158 = { VCT_shadow_colonial_state = yes }
+    159 = { VCT_shadow_colonial_state = yes }
+    160 = { VCT_shadow_colonial_state = yes }
+    161 = { VCT_shadow_colonial_state = yes }
+    162 = { VCT_shadow_colonial_state = yes }
+    163 = { VCT_shadow_colonial_state = yes }
+ }

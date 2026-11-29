@@ -1,0 +1,44 @@
+# State scope: Gallic territory at the 1028 start (fixed list).
+VCT_gallic_initial_state = {
+    OR = { state = 14 state = 63 state = 64 state = 65 state = 66 state = 67 state = 68 state = 69 state = 70 state = 71 }
+}
+
+# Country scope: require a peace victory and actual owned, controlled land.
+VCT_gallic_postwar_available = {
+    tag = VCT
+    has_capitulated = no
+    is_subject = no
+    OR = {
+        has_country_flag = VCT_gallic_peace_victory
+        has_country_flag = VCT_shadow_resolved_gaul
+    }
+    NOT = { has_war_with = LGL }
+    any_owned_state = {
+        VCT_gallic_initial_state = yes
+        is_controlled_by = ROOT
+        NOT = { is_core_of = ROOT }
+    }
+}
+
+# Country scope: no held non-core Gallic state may be unregistered or uncontrolled.
+VCT_gallic_regional_records_complete = {
+    VCT_gallic_postwar_available = yes
+    NOT = { any_owned_state = {
+        VCT_gallic_initial_state = yes
+        NOT = { is_core_of = ROOT }
+        OR = { NOT = { is_controlled_by = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } }
+    } }
+}
+
+VCT_gallic_all_initial_owned = {
+    owns_state = 14
+    owns_state = 63
+    owns_state = 64
+    owns_state = 65
+    owns_state = 66
+    owns_state = 67
+    owns_state = 68
+    owns_state = 69
+    owns_state = 70
+    owns_state = 71
+}

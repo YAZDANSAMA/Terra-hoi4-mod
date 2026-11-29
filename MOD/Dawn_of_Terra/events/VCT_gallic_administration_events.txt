@@ -1,0 +1,52 @@
+add_namespace = victoria_gallic_admin
+
+country_event = {
+    id = victoria_gallic_admin.1
+    title = victoria_gallic_admin.1.t
+    desc = victoria_gallic_admin.1.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_gallic_admin.1.a }
+}
+
+country_event = {
+    id = victoria_gallic_admin.2
+    title = victoria_gallic_admin.2.t
+    desc = victoria_gallic_admin.2.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_gallic_admin.2.a }
+}
+
+country_event = {
+    id = victoria_gallic_admin.3
+    title = victoria_gallic_admin.3.t
+    desc = victoria_gallic_admin.3.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_gallic_admin.3.a }
+}
+
+country_event = {
+    id = victoria_gallic_admin.4
+    title = victoria_gallic_admin.4.t
+    desc = victoria_gallic_admin.4.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_gallic_admin.4.a add_political_power = -35 ai_chance = { factor = 80 } }
+    option = { name = victoria_gallic_admin.4.b add_stability = -0.02 ai_chance = { factor = 20 } }
+}
+
+country_event = {
+    id = victoria_gallic_admin.5
+    title = victoria_gallic_admin.5.t
+    desc = victoria_gallic_admin.5.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = victoria_gallic_admin.5.a }
+}

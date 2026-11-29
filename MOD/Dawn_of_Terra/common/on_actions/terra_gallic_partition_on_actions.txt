@@ -1,0 +1,52 @@
+# Persistent war participation and peace evidence; no three-day expiry.
+on_actions = {
+    # ROOT = capitulating country; FROM = surrender recipient.
+    on_capitulation_immediate = {
+        effect = {
+            if = {
+                limit = { tag = LGL FROM = { OR = { tag = VCT tag = LTH tag = URS } } }
+                terra_gallic_scripted_peace = yes
+            }
+        }
+    }
+    # Backup for an engine path where the early hook did not execute the treaty.
+    on_capitulation = {
+        effect = {
+            if = {
+                limit = { tag = LGL FROM = { OR = { tag = VCT tag = LTH tag = URS } } }
+                terra_gallic_scripted_peace = yes
+            }
+        }
+    }
+
+    on_peaceconference_ended = {
+        effect = {
+            if = {
+                limit = { FROM = { tag = LGL } OR = { tag = VCT tag = LTH tag = URS } }
+                set_country_flag = terra_gallic_partition_fought_gaul
+                set_global_flag = terra_gallic_partition_peace_seen
+            }
+        }
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    OR = { tag = VCT tag = LTH tag = URS }
+                    has_war_with = LGL
+                    NOT = { has_country_flag = terra_gallic_partition_fought_gaul }
+                }
+                set_country_flag = terra_gallic_partition_fought_gaul
+            }
+            if = {
+                limit = {
+                    tag = VCT
+                    NOT = { has_global_flag = terra_gallic_partition_v011_verified }
+                    NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+                    terra_gallic_partition_auto_ready = yes
+                }
+                terra_gallic_partition_apply = yes
+            }
+        }
+    }
+}

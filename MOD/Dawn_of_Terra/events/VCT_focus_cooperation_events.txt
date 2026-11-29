@@ -1,0 +1,52 @@
+add_namespace = victoria_focus_cooperation
+
+# Scope: LTH. Explicit country scopes avoid dependence on FROM chains.
+country_event = {
+    id = victoria_focus_cooperation.1
+    title = victoria_focus_cooperation.1.t
+    desc = victoria_focus_cooperation.1.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = victoria_focus_cooperation.1.a
+        trigger = {
+            country_exists = VCT
+            country_exists = LGL
+            has_war_with = LGL
+            NOT = { has_war_with = VCT }
+            VCT = { NOT = { is_in_faction_with = LGL } is_subject = no }
+        }
+        add_opinion_modifier = { target = VCT modifier = VCT_focus_anti_gallic_cooperation }
+        VCT = {
+            add_opinion_modifier = { target = LTH modifier = VCT_focus_anti_gallic_cooperation }
+            set_country_flag = VCT_leithanien_cooperation_accepted
+            country_event = { id = victoria_focus_cooperation.2 }
+        }
+        ai_chance = { factor = 80 }
+    }
+    option = {
+        name = victoria_focus_cooperation.1.b
+        if = {
+            limit = { country_exists = VCT }
+            VCT = { country_event = { id = victoria_focus_cooperation.3 } }
+        }
+        ai_chance = { factor = 20 }
+    }
+}
+country_event = {
+    id = victoria_focus_cooperation.2
+    title = victoria_focus_cooperation.2.t
+    desc = victoria_focus_cooperation.2.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = victoria_focus_cooperation.2.a }
+}
+country_event = {
+    id = victoria_focus_cooperation.3
+    title = victoria_focus_cooperation.3.t
+    desc = victoria_focus_cooperation.3.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    option = { name = victoria_focus_cooperation.3.a }
+}

@@ -1,0 +1,39 @@
+ideas = {
+    country = {
+        VCT_gallic_displacement_crisis = {
+            picture = generic_infantry_bonus
+            removal_cost = -1
+            modifier = {
+                stability_factor = -0.03
+                political_power_factor = -0.05
+            }
+        }
+        VCT_gallic_parliamentary_representation = {
+            picture = generic_infantry_bonus
+            removal_cost = -1
+            modifier = {
+                political_power_factor = 0.03
+                stability_factor = 0.01
+            }
+        }
+
+        VCT_gallic_administration_burden = {
+            picture = generic_infantry_bonus
+            removal_cost = -1
+            modifier = {
+                political_power_factor = -0.1
+                consumer_goods_factor = 0.05
+                stability_factor = -0.02
+            }
+        }
+
+        VCT_gallic_parliamentary_dispute = {
+            picture = generic_infantry_bonus
+            removal_cost = -1
+            modifier = {
+                political_power_factor = -0.05
+                stability_factor = -0.02
+            }
+        }
+    }
+}

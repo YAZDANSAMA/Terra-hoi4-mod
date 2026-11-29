@@ -1,12 +1,1323 @@
-# Unfinished author template: restore add = 10 when this tree contains playable focuses.
+# Dawn of Terra | Victoria v0.9 | Expanded Gallic post-war administration
+# Targets 0.0.79-merged / descriptor remains 1.19.*. Runtime not validated.
 focus_tree = {
 	id = VCT_national_focus
-
 	country = {
 		factor = 0
-		modifier = {
-			add = 0
-			tag = VCT
+		modifier = { add = 10 tag = VCT }
+	}
+	default = no
+	reset_on_civilwar = no
+
+	# I. DEVELOPMENT
+
+	focus = {
+		id = VCT_imperial_agenda
+		icon = GFX_goal_generic_national_unity
+		x = 4
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 50
 		}
 	}
+	# Civilian industry, roads, railways and resources
+
+	focus = {
+		id = VCT_industrial_powerhouse
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_imperial_agenda }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = VCT_industrial_expansion
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 2
+		cost = 6
+		prerequisite = { focus = VCT_industrial_powerhouse }
+		available = {
+			any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = VCT_originium_survey
+		icon = GFX_focus_generic_resource_extraction
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = VCT_industrial_expansion }
+		available = {
+			owns_state = 16
+			controls_state = 16
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			16 = { add_resource = { type = originium amount = 4 state = 16 } }
+		}
+	}
+	focus = {
+		id = VCT_national_infrastructure
+		icon = GFX_focus_generic_road_investment
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = VCT_industrial_expansion }
+		available = {
+			owns_state = 20
+			controls_state = 20
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			20 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = VCT_imperial_railways
+		icon = GFX_focus_generic_road_investment
+		x = 4
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_industrial_expansion }
+		available = {
+			owns_state = 16
+			controls_state = 16
+			owns_state = 20
+			controls_state = 20
+			can_build_railway = {
+				build_only_on_allied = yes
+				start_state = 16
+				target_state = 20
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				start_state = 16
+				target_state = 20
+			}
+		}
+	}
+
+	# Civilian and military research
+
+	focus = {
+		id = VCT_scientific_development
+		icon = GFX_goal_generic_scientific_exchange
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_imperial_agenda }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = VCT_industrial_research
+		icon = GFX_goal_generic_scientific_exchange
+		x = 6
+		y = 2
+		cost = 6
+		prerequisite = { focus = VCT_scientific_development }
+		available = {
+			has_idea = VCT_victorian_industrial_supremacy
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		bypass = { has_idea = VCT_focus_industrial_research }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = VCT_victorian_industrial_supremacy
+				}
+				swap_ideas = {
+					remove_idea = VCT_victorian_industrial_supremacy
+					add_idea = VCT_focus_industrial_research
+				}
+			}
+		}
+	}
+	focus = {
+		id = VCT_research_network
+		icon = GFX_goal_generic_scientific_exchange
+		x = 6
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_industrial_research }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_ideas = VCT_focus_research_network
+		}
+	}
+	focus = {
+		id = VCT_military_research_programme
+		icon = GFX_goal_generic_scientific_exchange
+		x = 8
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_research_network }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = VCT_focus_military_research
+		}
+	}
+
+	focus = {
+		id = VCT_imperial_research_capacity
+		icon = GFX_goal_generic_scientific_exchange
+		x = 7
+		y = 4
+		cost = 8
+		prerequisite = { focus = VCT_research_network }
+		prerequisite = { focus = VCT_military_research_programme }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	# II. VICTORIA'S DREAM
+
+	focus = {
+		id = VCT_imperial_ambitions
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = VCT_gallic_question
+		icon = GFX_goal_generic_major_war
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_imperial_ambitions }
+		available = {
+			country_exists = LGL
+			country_exists = LTH
+			LGL = { has_war_with = LTH has_capitulated = no is_subject = no }
+			is_subject = no
+			NOT = { has_war_with = LGL }
+			NOT = { is_in_faction_with = LGL }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.15
+		}
+	}
+	focus = {
+		id = VCT_intervene_against_gaul
+		icon = GFX_goal_generic_army_doctrines
+		x = 13
+		y = 2
+		# Vanilla 7 days per cost point; floor(25.72 * 7) = 180 days.
+		cost = 25.72
+		prerequisite = { focus = VCT_gallic_question }
+		available = {
+			is_subject = no
+			country_exists = LGL
+			country_exists = LTH
+			LGL = { has_war_with = LTH has_capitulated = no is_subject = no }
+			NOT = { has_war_with = LGL }
+			NOT = { is_in_faction_with = LGL }
+			NOT = { has_wargoal_against = LGL }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			add_political_power = -25
+			add_command_power = -15
+			army_experience = 20
+			LGL = {
+				add_opinion_modifier = { target = VCT modifier = VCT_focus_gallic_hostility }
+			}
+			create_wargoal = { type = annex_everything target = LGL }
+		}
+	}
+
+	# Post-war Gallic administration — experimental v0.8.
+
+	focus = {
+		id = VCT_gallic_settlement
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 3
+		cost = 5
+		prerequisite = { focus = VCT_intervene_against_gaul }
+		available = { VCT_gallic_postwar_available = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = VCT_gallic_administration_burden
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_displacement_decree
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 6
+		cost = 5
+		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
+		available = { VCT_gallic_postwar_available = yes NOT = { has_completed_focus = VCT_gallic_provincial_settlement } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_stability = -0.03
+			add_political_power = -25
+			add_ideas = VCT_gallic_displacement_crisis
+			every_owned_state = {
+				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
+				add_resistance = 10
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_displacement_relief
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 7
+		cost = 6
+		prerequisite = { focus = VCT_gallic_displacement_decree }
+		available = { has_idea = VCT_gallic_displacement_crisis }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = -25
+			remove_ideas = VCT_gallic_displacement_crisis
+			add_stability = 0.01
+			every_owned_state = {
+				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
+				add_compliance = 5
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_civil_administration
+		icon = GFX_focus_generic_road_investment
+		x = 13
+		y = 5
+		cost = 6
+		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
+		available = { VCT_gallic_postwar_available = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = -35
+			every_owned_state = {
+				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
+				add_compliance = 10
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_disarmament
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 9
+		cost = 6
+		prerequisite = { focus = VCT_gallic_public_order_review }
+		available = { VCT_gallic_postwar_available = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = -25
+			every_owned_state = {
+				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
+				add_resistance = -5
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_parliament
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 14
+		cost = 6
+		prerequisite = { focus = VCT_gallic_language_guarantees }
+		available = { VCT_gallic_postwar_available = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = VCT_gallic_parliamentary_dispute
+			add_political_power = -25
+			set_country_flag = VCT_gallic_parliamentary_seats
+			add_ideas = VCT_gallic_parliamentary_representation
+			every_owned_state = {
+				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
+				add_compliance = 10
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_provincial_settlement
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 16
+		cost = 6
+		prerequisite = { focus = VCT_gallic_parliamentary_charter }
+		available = { VCT_gallic_postwar_available = yes VCT_gallic_regional_records_complete = yes NOT = { has_idea = VCT_gallic_displacement_crisis }
+			NOT = { any_owned_state = { VCT_gallic_initial_state = yes NOT = { is_core_of = ROOT } OR = { NOT = { is_controlled_by = ROOT } resistance > 24.99 compliance < 35 } } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 25
+		}
+	}
+
+	# Gallic settlement expansion v0.9 — regional and civil administration.
+	focus = {
+		id = VCT_gallic_ceasefire_proclamation
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 4
+		cost = 5
+		prerequisite = { focus = VCT_gallic_settlement }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = 15
+			country_event = { id = victoria_gallic_admin.1 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_partition_recognition
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 5
+		cost = 6
+		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
+		available = { VCT_gallic_postwar_available = yes NOT = { VCT_gallic_all_initial_owned = yes } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_political_power = -25
+			set_country_flag = VCT_gallic_partition_recognised
+			country_event = { id = victoria_gallic_admin.2 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_end_of_empire
+		icon = GFX_goal_generic_national_unity
+		x = 17
+		y = 5
+		cost = 5
+		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
+		available = { VCT_gallic_postwar_available = yes OR = { NOT = { country_exists = LGL } AND = { country_exists = LGL LGL = { is_subject = yes } } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_political_power = 25
+			add_war_support = -0.02
+			set_country_flag = VCT_gallic_empire_defeat_declared
+			country_event = { id = victoria_gallic_admin.3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_provisional_budget
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 6
+		cost = 7
+		prerequisite = { focus = VCT_gallic_civil_administration }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -40
+			add_stability = -0.01
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_civil_police
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 7
+		cost = 8
+		prerequisite = { focus = VCT_gallic_provisional_budget }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -30
+			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 2 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_public_order_review
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 8
+		cost = 7
+		prerequisite = { focus = VCT_gallic_civil_police }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -20
+			if = { limit = { any_owned_state = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } resistance > 39.99 } } country_event = { id = victoria_gallic_admin.4 } }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_reconstruction_board
+		icon = GFX_focus_generic_road_investment
+		x = 11
+		y = 7
+		cost = 7
+		prerequisite = { focus = VCT_gallic_provisional_budget }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -30
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_public_services
+		icon = GFX_focus_generic_road_investment
+		x = 11
+		y = 8
+		cost = 8
+		prerequisite = { focus = VCT_gallic_reconstruction_board }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -30
+			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_compensation
+		icon = GFX_goal_generic_national_unity
+		x = 11
+		y = 9
+		cost = 8
+		prerequisite = { focus = VCT_gallic_public_services }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -40
+			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_regional_commission
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 10
+		cost = 6
+		prerequisite = { focus = VCT_gallic_disarmament }
+		prerequisite = { focus = VCT_gallic_compensation }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -25
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_14
+		icon = GFX_focus_generic_road_investment
+		x = 4
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 14 controls_state = 14 14 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			14 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_63
+		icon = GFX_focus_generic_road_investment
+		x = 6
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 63 controls_state = 63 63 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			63 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_64
+		icon = GFX_focus_generic_road_investment
+		x = 8
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 64 controls_state = 64 64 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			64 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_65
+		icon = GFX_focus_generic_road_investment
+		x = 10
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 65 controls_state = 65 65 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			65 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_66
+		icon = GFX_focus_generic_road_investment
+		x = 12
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 66 controls_state = 66 66 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			66 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_67
+		icon = GFX_focus_generic_road_investment
+		x = 14
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 67 controls_state = 67 67 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			67 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_68
+		icon = GFX_focus_generic_road_investment
+		x = 16
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 68 controls_state = 68 68 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			68 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_69
+		icon = GFX_focus_generic_road_investment
+		x = 18
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 69 controls_state = 69 69 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			69 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_70
+		icon = GFX_focus_generic_road_investment
+		x = 20
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 70 controls_state = 70 70 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			70 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_region_71
+		icon = GFX_focus_generic_road_investment
+		x = 22
+		y = 11
+		cost = 7
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes owns_state = 71 controls_state = 71 71 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = -15
+			71 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_municipal_councils
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 12
+		cost = 8
+		prerequisite = { focus = VCT_gallic_regional_commission }
+		available = { VCT_gallic_postwar_available = yes VCT_gallic_regional_records_complete = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -35
+			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_language_guarantees
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 13
+		cost = 7
+		prerequisite = { focus = VCT_gallic_municipal_councils }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -25
+			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_parliamentary_charter
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 15
+		cost = 8
+		prerequisite = { focus = VCT_gallic_parliament }
+		available = { VCT_gallic_postwar_available = yes  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = -50
+			remove_ideas = VCT_gallic_parliamentary_dispute
+			add_stability = 0.01
+		}
+	}
+
+	focus = {
+		id = VCT_gallic_ratify_settlement
+		icon = GFX_goal_generic_national_unity
+		x = 13
+		y = 17
+		cost = 8
+		prerequisite = { focus = VCT_gallic_provincial_settlement }
+		available = { VCT_gallic_postwar_available = yes VCT_gallic_regional_records_complete = yes NOT = { has_idea = VCT_gallic_displacement_crisis } NOT = { any_owned_state = { VCT_gallic_initial_state = yes NOT = { is_core_of = ROOT } OR = { NOT = { is_controlled_by = ROOT } resistance > 24.99 compliance < 35 } } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = 40
+			remove_ideas = VCT_gallic_administration_burden
+			set_country_flag = VCT_gallic_settlement_ratified
+			country_event = { id = victoria_gallic_admin.5 }
+		}
+	}
+
+	# III. MILITARY DEVELOPMENT
+
+	focus = {
+		id = VCT_military_development
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = VCT_fredericks_reforms
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_military_development }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = VCT_officer_academies
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 2
+		cost = 6
+		prerequisite = { focus = VCT_fredericks_reforms }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			army_experience = 20
+			add_command_power = 15
+		}
+	}
+	focus = {
+		id = VCT_standing_army
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_officer_academies }
+		available = {
+			has_idea = VCT_fredericks_military_reforms
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = VCT_fredericks_military_reforms
+				}
+				swap_ideas = {
+					remove_idea = VCT_fredericks_military_reforms
+					add_idea = VCT_focus_professional_army
+				}
+			}
+		}
+	}
+	focus = {
+		id = VCT_imperial_arsenals
+		icon = GFX_goal_generic_construct_military
+		x = 19
+		y = 4
+		cost = 6
+		prerequisite = { focus = VCT_standing_army }
+		available = {
+			any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = VCT_logistical_readiness
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 4
+		cost = 5
+		prerequisite = { focus = VCT_standing_army }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 15
+			add_command_power = 20
+		}
+	}
+	focus = {
+		id = VCT_elite_corps
+		icon = GFX_goal_generic_army_doctrines
+		x = 23
+		y = 4
+		cost = 5
+		prerequisite = { focus = VCT_standing_army }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = VCT_continental_readiness
+		icon = GFX_goal_generic_army_doctrines
+		x = 21
+		y = 5
+		cost = 5
+		prerequisite = { focus = VCT_logistical_readiness }
+		prerequisite = { focus = VCT_elite_corps }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_war_support = 0.03
+			add_command_power = 10
+		}
+	}
+	# IV. IMPERIAL RELATIONS
+
+	focus = {
+		id = VCT_imperial_foreign_policy
+		icon = GFX_goal_generic_improve_relations
+		x = 31
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = VCT_crown_and_parliament
+		icon = GFX_goal_generic_national_unity
+		x = 29
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_imperial_foreign_policy }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = VCT_relations_leithanien
+		icon = GFX_goal_generic_improve_relations
+		x = 33
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_imperial_foreign_policy }
+		available = {
+			country_exists = LTH
+			NOT = { has_war_with = LTH }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_opinion_modifier = { target = LTH modifier = VCT_focus_diplomatic_outreach }
+			LTH = { add_opinion_modifier = { target = VCT modifier = VCT_focus_diplomatic_outreach } }
+		}
+	}
+	focus = {
+		id = VCT_relations_ursus
+		icon = GFX_goal_generic_improve_relations
+		x = 35
+		y = 1
+		cost = 5
+		prerequisite = { focus = VCT_imperial_foreign_policy }
+		available = {
+			country_exists = URS
+			NOT = { has_war_with = URS }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_opinion_modifier = { target = URS modifier = VCT_focus_diplomatic_outreach }
+			URS = { add_opinion_modifier = { target = VCT modifier = VCT_focus_diplomatic_outreach } }
+		}
+	}
+	focus = {
+		id = VCT_convene_parliament
+		icon = GFX_goal_generic_national_unity
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = VCT_crown_and_parliament }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = 35
+			add_stability = 0.01
+		}
+	}
+	focus = {
+		id = VCT_imperial_consensus
+		icon = GFX_goal_generic_national_unity
+		x = 29
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_convene_parliament }
+		available = {
+			has_idea = VCT_aristocratic_parliament
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = VCT_aristocratic_parliament
+				}
+				swap_ideas = {
+					remove_idea = VCT_aristocratic_parliament
+					add_idea = VCT_focus_parliament_consensus
+				}
+			}
+		}
+	}
+	focus = {
+		id = VCT_royal_land_question
+		icon = GFX_goal_generic_national_unity
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = VCT_imperial_consensus }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = VCT_charter_the_estates
+		icon = GFX_goal_generic_national_unity
+		x = 27
+		y = 5
+		cost = 6
+		prerequisite = { focus = VCT_royal_land_question }
+		mutually_exclusive = { focus = VCT_reform_land_administration }
+		available = {
+			has_idea = VCT_royal_land_system
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = VCT_royal_land_system
+				}
+				swap_ideas = {
+					remove_idea = VCT_royal_land_system
+					add_idea = VCT_focus_chartered_estates
+				}
+			}
+		}
+	}
+	focus = {
+		id = VCT_reform_land_administration
+		icon = GFX_goal_generic_national_unity
+		x = 31
+		y = 5
+		cost = 6
+		prerequisite = { focus = VCT_royal_land_question }
+		mutually_exclusive = { focus = VCT_charter_the_estates }
+		available = {
+			has_idea = VCT_royal_land_system
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = VCT_royal_land_system
+				}
+				swap_ideas = {
+					remove_idea = VCT_royal_land_system
+					add_idea = VCT_focus_land_reform
+				}
+			}
+			add_stability = -0.02
+		}
+	}
+
+	# Parked v0.4 concepts: inactive until the owner decides the next phase.
+
+	# focus = {
+	# id = VCT_observe_continental_crisis
+	# icon = GFX_goal_generic_major_war
+	# x = 50
+	# y = 2
+	# cost = 5
+	# prerequisite = { focus = VCT_gallic_question }
+	# available = {
+	# country_exists = LGL
+	# country_exists = LTH
+	# LGL = { has_war_with = LTH }
+	# }
+	# cancel_if_invalid = yes
+	# continue_if_invalid = no
+	# ai_will_do = { factor = 15 }
+	# completion_reward = {
+	# add_war_support = 0.02
+	# }
+	# }
+
+	# focus = {
+	# id = VCT_cooperate_leithanien
+	# icon = GFX_goal_generic_improve_relations
+	# x = 48
+	# y = 3
+	# cost = 5
+	# prerequisite = { focus = VCT_observe_continental_crisis }
+	# available = {
+	# country_exists = LTH
+	# country_exists = LGL
+	# is_subject = no
+	# LTH = { has_war_with = LGL has_capitulated = no is_subject = no }
+	# NOT = { has_war_with = LTH }
+	# NOT = { is_in_faction_with = LGL }
+	# has_idea = VCT_shadow_of_columbia
+	# }
+	# cancel_if_invalid = yes
+	# continue_if_invalid = no
+	# ai_will_do = { factor = 15 }
+	# completion_reward = {
+	# LTH = { country_event = { id = victoria_focus_cooperation.1 } }
+	# }
+	# }
+
+	# focus = {
+	# id = VCT_columbian_question
+	# icon = GFX_goal_generic_improve_relations
+	# x = 60
+	# y = 1
+	# cost = 5
+	# prerequisite = { focus = VCT_imperial_ambitions }
+	# available = {
+	# has_idea = VCT_shadow_of_columbia
+	# country_exists = CLM
+	# is_subject = no
+	# CLM = { is_subject = no }
+	# }
+	# cancel_if_invalid = yes
+	# continue_if_invalid = no
+	# ai_will_do = { factor = 0 }
+	# completion_reward = {
+	# add_political_power = 25
+	# }
+	# }
+
+	# focus = {
+	# id = VCT_restore_colonial_claims
+	# icon = GFX_goal_generic_improve_relations
+	# x = 60
+	# y = 2
+	# cost = 6
+	# prerequisite = { focus = VCT_columbian_question }
+	# available = {
+	# has_idea = VCT_shadow_of_columbia
+	# country_exists = CLM
+	# CLM = { is_subject = no }
+	# }
+	# cancel_if_invalid = yes
+	# continue_if_invalid = no
+	# ai_will_do = { factor = 0 }
+	# completion_reward = {
+	# add_war_support = 0.03
+	# }
+	# }
+
+	# focus = {
+	# id = VCT_reclaim_columbia
+	# icon = GFX_goal_generic_major_war
+	# x = 60
+	# y = 3
+	# cost = 6
+	# prerequisite = { focus = VCT_restore_colonial_claims }
+	# available = {
+	# has_idea = VCT_shadow_of_columbia
+	# is_subject = no
+	# country_exists = CLM
+	# CLM = { has_capitulated = no is_subject = no }
+	# NOT = { has_war_with = CLM }
+	# NOT = { is_in_faction_with = CLM }
+	# NOT = { has_wargoal_against = CLM }
+	# }
+	# cancel_if_invalid = yes
+	# continue_if_invalid = no
+	# bypass = {
+	# has_war_with = CLM
+	# }
+	# ai_will_do = { factor = 0 }
+	# completion_reward = {
+	# create_wargoal = { type = annex_everything target = CLM }
+	# }
+	# }
+
+	# focus = {
+	# id = VCT_imperial_vindication
+	# icon = GFX_goal_generic_national_unity
+	# x = 55
+	# y = 4
+	# cost = 5
+	# prerequisite = { focus = VCT_imperial_ambitions }
+	# available = {
+	# NOT = { has_idea = VCT_shadow_of_columbia }
+	# OR = {
+	# has_country_flag = VCT_shadow_resolved_gaul
+	# has_country_flag = VCT_shadow_resolved_columbia
+	# }
+	# }
+	# cancel_if_invalid = yes
+	# continue_if_invalid = no
+	# ai_will_do = { factor = 8 }
+	# completion_reward = {
+	# add_stability = 0.02
+	# add_political_power = 25
+	# }
+	# }
 }

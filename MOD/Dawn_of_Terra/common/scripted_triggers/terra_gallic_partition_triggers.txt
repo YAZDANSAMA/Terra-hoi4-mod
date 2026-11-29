@@ -1,0 +1,146 @@
+# Gaul may survive as a defeated subject of one of the three signatories.
+terra_gallic_partition_gaul_defeated = {
+    OR = {
+        NOT = { country_exists = LGL }
+        LGL = {
+            OR = { is_subject_of = VCT is_subject_of = LTH is_subject_of = URS }
+            has_war = no
+        }
+    }
+}
+terra_gallic_partition_safe_holder = {
+    OR = {
+        tag = VCT
+        tag = LTH
+        tag = URS
+        AND = {
+            tag = LGL
+            OR = { is_subject_of = VCT is_subject_of = LTH is_subject_of = URS }
+        }
+    }
+}
+terra_gallic_partition_safe_state = {
+    owner = { terra_gallic_partition_safe_holder = yes }
+    controller = { terra_gallic_partition_safe_holder = yes }
+}
+terra_gallic_partition_exact_borders = {
+    65 = { is_owned_by = VCT is_controlled_by = VCT }
+    66 = { is_owned_by = VCT is_controlled_by = VCT }
+    68 = { is_owned_by = VCT is_controlled_by = VCT }
+    64 = { is_owned_by = VCT is_controlled_by = VCT }
+    70 = { is_owned_by = VCT is_controlled_by = VCT }
+    71 = { is_owned_by = VCT is_controlled_by = VCT }
+    14 = { is_owned_by = VCT is_controlled_by = VCT }
+    63 = { is_owned_by = LTH is_controlled_by = LTH }
+    67 = { is_owned_by = LTH is_controlled_by = LTH }
+    69 = { is_owned_by = URS is_controlled_by = URS }
+}
+
+# Country scope: Victoria. Also used by the manual recovery decision.
+terra_gallic_partition_ready = {
+    tag = VCT
+    NOT = { has_global_flag = terra_gallic_partition_v011_verified }
+    date > 1029.1.1
+    terra_gallic_partition_gaul_defeated = yes
+    country_exists = VCT
+    VCT = {
+        has_capitulated = no
+        is_subject = no
+        NOT = { has_war_with = LTH }
+        NOT = { has_war_with = URS }
+        NOT = { has_war_with = LGL }
+    }
+    country_exists = LTH
+    LTH = {
+        has_capitulated = no
+        is_subject = no
+        NOT = { has_war_with = VCT }
+        NOT = { has_war_with = URS }
+        NOT = { has_war_with = LGL }
+    }
+    country_exists = URS
+    URS = {
+        has_capitulated = no
+        is_subject = no
+        NOT = { has_war_with = VCT }
+        NOT = { has_war_with = LTH }
+        NOT = { has_war_with = LGL }
+    }
+    14 = { terra_gallic_partition_safe_state = yes }
+    63 = { terra_gallic_partition_safe_state = yes }
+    64 = { terra_gallic_partition_safe_state = yes }
+    65 = { terra_gallic_partition_safe_state = yes }
+    66 = { terra_gallic_partition_safe_state = yes }
+    67 = { terra_gallic_partition_safe_state = yes }
+    68 = { terra_gallic_partition_safe_state = yes }
+    69 = { terra_gallic_partition_safe_state = yes }
+    70 = { terra_gallic_partition_safe_state = yes }
+    71 = { terra_gallic_partition_safe_state = yes }
+}
+
+# Automatic execution: a peace callback, three recorded participants, or the
+# already-annexed map in a legacy save is sufficient evidence of settlement.
+terra_gallic_partition_auto_ready = {
+    terra_gallic_partition_ready = yes
+    OR = {
+        has_global_flag = terra_gallic_partition_peace_seen
+        has_country_flag = VCT_gallic_peace_victory
+        has_country_flag = VCT_shadow_resolved_gaul
+        AND = {
+            VCT = { has_country_flag = terra_gallic_partition_fought_gaul }
+            LTH = { has_country_flag = terra_gallic_partition_fought_gaul }
+            URS = { has_country_flag = terra_gallic_partition_fought_gaul }
+        }
+        NOT = { country_exists = LGL }
+    }
+}
+
+# v0.12: only the historical three-signatory war, while Gaul still owns its
+# original territory. A third-party war, subject, or occupation falls back to
+# vanilla peace. Country scope: LGL. No surrender threshold is changed.
+terra_gallic_scripted_peace_ready = {
+    tag = LGL
+    original_tag = LGL
+    date > 1029.1.1
+    is_subject = no
+    NOT = { has_global_flag = terra_gallic_partition_applied }
+    NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+    has_war_with = VCT
+    has_war_with = LTH
+    has_war_with = URS
+    NOT = { any_enemy_country = { NOT = { OR = { tag = VCT tag = LTH tag = URS } } } }
+    NOT = { any_owned_state = { NOT = { VCT_gallic_initial_state = yes } } }
+    NOT = { any_country = { is_subject_of = LGL } }
+    NOT = { any_country = { NOT = { tag = LGL } is_in_faction_with = LGL } }
+    country_exists = VCT
+    VCT = {
+        has_capitulated = no
+        is_subject = no
+        NOT = { is_in_peace_conference = yes }
+        NOT = { any_enemy_country = { NOT = { tag = LGL } } }
+    }
+    country_exists = LTH
+    LTH = {
+        has_capitulated = no
+        is_subject = no
+        NOT = { is_in_peace_conference = yes }
+        NOT = { any_enemy_country = { NOT = { tag = LGL } } }
+    }
+    country_exists = URS
+    URS = {
+        has_capitulated = no
+        is_subject = no
+        NOT = { is_in_peace_conference = yes }
+        NOT = { any_enemy_country = { NOT = { tag = LGL } } }
+    }
+    65 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    66 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    68 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    64 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    70 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    71 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    14 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    63 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    67 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+    69 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+}
