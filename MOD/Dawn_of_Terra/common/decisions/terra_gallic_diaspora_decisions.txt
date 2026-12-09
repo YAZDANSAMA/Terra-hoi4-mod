@@ -1,0 +1,32 @@
+terra_gallic_diaspora_category = {
+    terra_gallic_diaspora_decision_housing = {
+        allowed = { OR = { original_tag = VCT original_tag = CLM original_tag = LTH original_tag = BGL } }
+        visible = { terra_gallic_diaspora_can_housing = yes }
+        available = { terra_gallic_diaspora_can_housing = yes }
+        cost = 50
+        days_remove = 60
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = { terra_gallic_diaspora_complete_housing = yes }
+    }
+    terra_gallic_diaspora_decision_health = {
+        allowed = { OR = { original_tag = VCT original_tag = CLM original_tag = LTH original_tag = BGL } }
+        visible = { terra_gallic_diaspora_can_health = yes }
+        available = { terra_gallic_diaspora_can_health = yes }
+        cost = 60
+        days_remove = 90
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = { terra_gallic_diaspora_complete_health = yes }
+    }
+    terra_gallic_diaspora_decision_employment = {
+        allowed = { OR = { original_tag = VCT original_tag = CLM original_tag = LTH original_tag = BGL } }
+        visible = { terra_gallic_diaspora_can_employment = yes }
+        available = { terra_gallic_diaspora_can_employment = yes }
+        cost = 75
+        days_remove = 120
+        fire_only_once = yes
+        ai_will_do = { base = 5 }
+        remove_effect = { terra_gallic_diaspora_complete_employment = yes }
+    }
+}

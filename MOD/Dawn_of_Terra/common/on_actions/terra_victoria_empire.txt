@@ -1,0 +1,20 @@
+on_actions = {
+    on_startup = {
+        effect = { VCT = { terra_victoria_empire_initialize = yes } }
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    tag = VCT
+                    OR = {
+                        AND = { is_in_faction = no NOT = { has_country_flag = VCT_imperial_faction_formed } }
+                        AND = { country_exists = TRR TRR = { is_subject_of = VCT is_in_faction = no } NOT = { has_country_flag = VCT_imperial_faction_tara_registered } }
+                        AND = { has_country_flag = VCT_basse_gaule_established country_exists = BGL BGL = { is_subject_of = VCT is_in_faction = no } NOT = { has_country_flag = VCT_imperial_faction_bgl_registered } }
+                    }
+                }
+                terra_victoria_empire_initialize = yes
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+# State scope. Snapshot the live population, then remove its excess over the fixed target.
+# Keep arithmetic in thousands until a bounded (< 1,000,001 person) final change.
+# A decreasing temporary ledger bounds the loop independently of engine population updates.
+terra_gallic_exodus_reduce_state = {
+    set_temp_variable = { dot_exodus_remove_k = state_population_k }
+    subtract_from_temp_variable = { dot_exodus_remove_k = dot_exodus_target_k }
+    while_loop_effect = {
+        limit = { check_variable = { dot_exodus_remove_k > 1000 } }
+        add_manpower = -1000000
+        subtract_from_temp_variable = { dot_exodus_remove_k = 1000 }
+    }
+    if = {
+        limit = { check_variable = { dot_exodus_remove_k > 0 } }
+        multiply_temp_variable = { dot_exodus_remove_k = -1000 }
+        round_temp_variable = dot_exodus_remove_k
+        add_manpower = var:dot_exodus_remove_k
+    }
+}
+
+# VCT scope. Fixed 8M survivors + 12M refugees; remaining pre-event population is demographic loss.
+# Do not manufacture population if an alternate war leaves fewer than 20M inhabitants.
+terra_gallic_exodus_apply = {
+    if = {
+        limit = { terra_gallic_exodus_ready = yes }
+        set_temp_variable = { dot_exodus_total_k = 0 }
+        14 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        63 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        64 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        65 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        66 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        67 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        68 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        69 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        70 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        71 = { add_to_temp_variable = { dot_exodus_total_k = state_population_k } }
+        if = {
+            limit = { NOT = { check_variable = { dot_exodus_total_k < 20000 } } }
+            set_temp_variable = { dot_exodus_target_k = 0 }
+            14 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 939 }
+            63 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 648 }
+            64 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 911 }
+            65 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 927 }
+            66 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 832 }
+            67 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 682 }
+            68 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 1235 }
+            69 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 875 }
+            70 = { terra_gallic_exodus_reduce_state = yes }
+            set_temp_variable = { dot_exodus_target_k = 951 }
+            71 = { terra_gallic_exodus_reduce_state = yes }
+            # P2.4: do not credit destination population before policy choices.
+            # The 12M displaced people are accounted for by fixed, one-time settlement legs.
+            set_global_flag = terra_gallic_exodus_applied
+            clr_global_flag = terra_gallic_exodus_pending
+            log = "DOT P2.4 EXODUS: 8M source population targeted; 12M refugees awaiting admission policies."
+            if = {
+                limit = {
+                    OR = {
+                        14 = { state_population_k > 0.010 }
+                        63 = { state_population_k > 939.010 }
+                        63 = { state_population_k < 938.990 }
+                        64 = { state_population_k > 648.010 }
+                        64 = { state_population_k < 647.990 }
+                        65 = { state_population_k > 911.010 }
+                        65 = { state_population_k < 910.990 }
+                        66 = { state_population_k > 927.010 }
+                        66 = { state_population_k < 926.990 }
+                        67 = { state_population_k > 832.010 }
+                        67 = { state_population_k < 831.990 }
+                        68 = { state_population_k > 682.010 }
+                        68 = { state_population_k < 681.990 }
+                        69 = { state_population_k > 1235.010 }
+                        69 = { state_population_k < 1234.990 }
+                        70 = { state_population_k > 875.010 }
+                        70 = { state_population_k < 874.990 }
+                        71 = { state_population_k > 951.010 }
+                        71 = { state_population_k < 950.990 }
+                    }
+                }
+                log = "DOT P2.3 EXODUS WARNING: source population deviates from target; check state population and add_manpower behavior. Do not replay automatically."
+            }
+            set_global_flag = terra_gallic_refugees_pending
+            VCT = { country_event = { id = terra_gallic_refugees.1 } }
+            LTH = { country_event = { id = terra_gallic_refugees.2 } }
+            CLM = { country_event = { id = terra_gallic_refugees.3 } }
+        }
+    }
+}

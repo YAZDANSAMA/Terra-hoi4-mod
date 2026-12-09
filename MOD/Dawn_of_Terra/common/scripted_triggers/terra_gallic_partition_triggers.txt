@@ -13,6 +13,7 @@ terra_gallic_partition_safe_holder = {
         tag = VCT
         tag = LTH
         tag = URS
+        AND = { tag = TRR is_subject_of = VCT }
         AND = {
             tag = LGL
             OR = { is_subject_of = VCT is_subject_of = LTH is_subject_of = URS }
@@ -95,23 +96,24 @@ terra_gallic_partition_auto_ready = {
     }
 }
 
-# v0.12: only the historical three-signatory war, while Gaul still owns its
-# original territory. A third-party war, subject, or occupation falls back to
-# vanilla peace. Country scope: LGL. No surrender threshold is changed.
-terra_gallic_scripted_peace_ready = {
-    tag = LGL
-    original_tag = LGL
-    date > 1029.1.1
-    is_subject = no
-    NOT = { has_global_flag = terra_gallic_partition_applied }
-    NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+# P1: Tara may participate only as Victoria's constituent subject.
+# No independent third party may occupy Gaul or enter the treaty.
+terra_gallic_p1_allowed_participant = {
+    OR = {
+        tag = VCT
+        tag = LTH
+        tag = URS
+        AND = { tag = TRR is_subject_of = VCT }
+    }
+}
+terra_gallic_p1_wartime_controller = {
+    OR = { tag = LGL terra_gallic_p1_allowed_participant = yes }
+}
+# Country scope: LGL. Shared by pre-capitulation and immediate fallback.
+terra_gallic_p1_signatories_ready = {
     has_war_with = VCT
     has_war_with = LTH
     has_war_with = URS
-    NOT = { any_enemy_country = { NOT = { OR = { tag = VCT tag = LTH tag = URS } } } }
-    NOT = { any_owned_state = { NOT = { VCT_gallic_initial_state = yes } } }
-    NOT = { any_country = { is_subject_of = LGL } }
-    NOT = { any_country = { NOT = { tag = LGL } is_in_faction_with = LGL } }
     country_exists = VCT
     VCT = {
         has_capitulated = no
@@ -133,14 +135,101 @@ terra_gallic_scripted_peace_ready = {
         NOT = { is_in_peace_conference = yes }
         NOT = { any_enemy_country = { NOT = { tag = LGL } } }
     }
-    65 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    66 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    68 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    64 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    70 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    71 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    14 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    63 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    67 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
-    69 = { is_owned_by = LGL controller = { OR = { tag = LGL tag = VCT tag = LTH tag = URS } } }
+}
+terra_gallic_p1_no_outside_participants = {
+    NOT = { any_enemy_country = { NOT = { terra_gallic_p1_allowed_participant = yes } } }
+    NOT = { any_country = { is_subject_of = LGL } }
+    NOT = { any_country = { NOT = { tag = LGL } is_in_faction_with = LGL } }
+    OR = {
+        NOT = { has_war_with = TRR }
+        AND = {
+            country_exists = TRR
+            TRR = {
+                is_subject_of = VCT
+                has_capitulated = no
+                NOT = { is_in_peace_conference = yes }
+                NOT = { any_enemy_country = { NOT = { tag = LGL } } }
+            }
+        }
+    }
+}
+terra_gallic_p1_original_territory = {
+    VCT_gallic_all_initial_owned = yes
+    NOT = { any_owned_state = { NOT = { VCT_gallic_initial_state = yes } } }
+    65 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    66 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    68 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    64 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    70 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    71 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    14 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    63 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    67 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+    69 = { is_owned_by = LGL controller = { terra_gallic_p1_wartime_controller = yes } }
+}
+terra_gallic_scripted_peace_ready = {
+    tag = LGL
+    original_tag = LGL
+    date > 1029.1.1
+    is_subject = no
+    NOT = { is_in_peace_conference = yes }
+    NOT = { has_global_flag = terra_gallic_partition_applied }
+    NOT = { has_global_flag = terra_gallic_partition_v011_verified }
+    NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+    NOT = { has_global_flag = terra_gallic_p1_attempted }
+    terra_gallic_p1_signatories_ready = yes
+    terra_gallic_p1_no_outside_participants = yes
+    terra_gallic_p1_original_territory = yes
+}
+# P2: actual land neighbours of Lingones (province 2565), verified on provinces.bmp.
+# Country scope, including Tara's advance as Victoria's constituent kingdom.
+terra_gallic_p2_near_lingones = {
+    has_war_with = LGL
+    OR = {
+        controls_province = 2042
+        controls_province = 2208
+        controls_province = 2226
+        controls_province = 2566
+        controls_province = 2567
+        controls_province = 4225
+        controls_province = 4595
+        controls_province = 4600
+        controls_province = 6322
+        # Fallback if the capital is captured between pulses.
+        controls_province = 2565
+    }
+}
+terra_gallic_p2_siege_actor = {
+    OR = {
+        AND = { tag = VCT OR = { terra_gallic_p2_near_lingones = yes AND = { country_exists = TRR TRR = { is_subject_of = VCT terra_gallic_p2_near_lingones = yes } } } }
+        AND = { OR = { tag = LTH tag = URS } terra_gallic_p2_near_lingones = yes }
+    }
+}
+
+# P2.1: only Victoria authorises the bombardment; any treaty army may reach the approaches.
+terra_gallic_p21_victorian_siege_ready = {
+    tag = VCT
+    has_war_with = LGL
+    OR = {
+        terra_gallic_p2_siege_actor = yes
+        LTH = { terra_gallic_p2_siege_actor = yes }
+        URS = { terra_gallic_p2_siege_actor = yes }
+    }
+}
+
+# P2.3: protect Gaul during the historical war, independently of siege/treaty readiness.
+terra_gallic_p23_guard_ready = {
+    tag = LGL
+    original_tag = LGL
+    date > 1029.1.1
+    has_capitulated = no
+    is_subject = no
+    NOT = { is_in_peace_conference = yes }
+    NOT = { has_global_flag = terra_gallic_partition_applied }
+    NOT = { has_global_flag = terra_gallic_partition_v011_verified }
+    NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+    NOT = { has_global_flag = terra_gallic_p1_attempted }
+    OR = { has_war_with = VCT has_war_with = LTH has_war_with = URS }
+    terra_gallic_p1_no_outside_participants = yes
+    terra_gallic_p1_original_territory = yes
 }

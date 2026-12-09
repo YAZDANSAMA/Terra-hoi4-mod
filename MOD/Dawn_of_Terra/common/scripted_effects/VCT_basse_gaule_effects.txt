@@ -1,0 +1,63 @@
+VCT_basse_gaule_form_effect = {
+    if = {
+        limit = { VCT_basse_gaule_can_establish = yes }
+        # Add local cores at ratification; preserve LGL cores. Capital first.
+        14 = { add_core_of = BGL }
+        64 = { add_core_of = BGL }
+        65 = { add_core_of = BGL }
+        66 = { add_core_of = BGL }
+        68 = { add_core_of = BGL }
+        70 = { add_core_of = BGL }
+        71 = { add_core_of = BGL }
+        BGL = {
+            transfer_state = 14
+            transfer_state = 64
+            transfer_state = 65
+            transfer_state = 66
+            transfer_state = 68
+            transfer_state = 70
+            transfer_state = 71
+            set_capital = { state = 14 remember_old_capital = no }
+            set_country_flag = BGL_imperial_charter
+            load_oob = "BGL_charter_template"
+        }
+        set_autonomy = { target = BGL autonomy_state = autonomy_terra_constituent_kingdom freedom_level = 0.11 end_wars = no end_civil_wars = no }
+        if = {
+            limit = { VCT_basse_gaule_registered = yes }
+            set_country_flag = VCT_basse_gaule_established
+            terra_victoria_empire_initialize = yes
+            log = "DOT BGL: constituent kingdom established; ownership and autonomy verified."
+        }
+        else = {
+            # Formation was attempted from seven VCT-owned/controlled states only.
+            # Restore any transferred state if the engine refuses the autonomy.
+            if = { limit = { 14 = { is_owned_by = BGL } } transfer_state = 14 }
+            if = { limit = { 64 = { is_owned_by = BGL } } transfer_state = 64 }
+            if = { limit = { 65 = { is_owned_by = BGL } } transfer_state = 65 }
+            if = { limit = { 66 = { is_owned_by = BGL } } transfer_state = 66 }
+            if = { limit = { 68 = { is_owned_by = BGL } } transfer_state = 68 }
+            if = { limit = { 70 = { is_owned_by = BGL } } transfer_state = 70 }
+            if = { limit = { 71 = { is_owned_by = BGL } } transfer_state = 71 }
+            14 = { remove_core_of = BGL }
+            64 = { remove_core_of = BGL }
+            65 = { remove_core_of = BGL }
+            66 = { remove_core_of = BGL }
+            68 = { remove_core_of = BGL }
+            70 = { remove_core_of = BGL }
+            71 = { remove_core_of = BGL }
+            log = "DOT BGL: formation verification failed; returned transferred territories to Victoria."
+        }
+    }
+}
+
+# Retain charter autonomy enforcement; regiment offers are suspended in B2.1.
+BGL_imperial_military_effect = {
+    if = {
+        limit = { tag = BGL has_country_flag = BGL_imperial_charter is_subject_of = VCT VCT = { has_country_flag = VCT_basse_gaule_established } }
+        if = {
+            limit = { NOT = { has_autonomy_state = autonomy_terra_constituent_kingdom } }
+            VCT = { set_autonomy = { target = BGL autonomy_state = autonomy_terra_constituent_kingdom freedom_level = 0.11 end_wars = no end_civil_wars = no } }
+        }
+        clr_country_flag = BGL_regiment_offer_pending
+    }
+}

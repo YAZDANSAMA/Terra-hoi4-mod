@@ -1,0 +1,45 @@
+# Two small, locked detachment templates. Each operator needs one suit.
+sub_units = {
+    VCT_steam_knight_detachment_7 = {
+        sprite = infantry
+        map_icon_category = infantry
+        priority = 600
+        ai_priority = 0
+        active = no
+        special_forces = yes
+        type = { infantry }
+        group = infantry
+        categories = { category_army category_front_line category_all_infantry }
+        combat_width = 2
+        manpower = 7
+        max_strength = 2
+        max_organisation = 35
+        default_morale = 0.2
+        training_time = 180
+        weight = 0.1
+        supply_consumption = 0.08
+        essential = { VCT_steam_knight_armour }
+        need = { VCT_steam_knight_armour = 7 }
+    }
+    VCT_steam_knight_detachment_8 = {
+        sprite = infantry
+        map_icon_category = infantry
+        priority = 600
+        ai_priority = 0
+        active = no
+        special_forces = yes
+        type = { infantry }
+        group = infantry
+        categories = { category_army category_front_line category_all_infantry }
+        combat_width = 2
+        manpower = 8
+        max_strength = 2
+        max_organisation = 35
+        default_morale = 0.2
+        training_time = 180
+        weight = 0.1
+        supply_consumption = 0.08
+        essential = { VCT_steam_knight_armour }
+        need = { VCT_steam_knight_armour = 8 }
+    }
+}

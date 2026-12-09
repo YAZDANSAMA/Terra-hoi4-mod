@@ -22,10 +22,11 @@ URS_autarky_spirit = {
     production_lack_of_resource_penalty_factor = URS_respen_var
     political_power_gain = URS_pptick_var
 
-    equipment_bonus = {
-        infantry_equipment = {
-            build_cost_ic = URS_eqbns_if_var
-        }
-    }
+    # Unsupported in dynamic modifiers; retained for future static idea migration.
+    # equipment_bonus = {
+    # infantry_equipment = {
+    # build_cost_ic = URS_eqbns_if_var
+    # }
+    # }
 }
 

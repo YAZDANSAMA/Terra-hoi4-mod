@@ -1,0 +1,29 @@
+VCT_basse_gaule_category = {
+    VCT_basse_gaule_establish = {
+        allowed = { original_tag = VCT }
+        visible = { NOT = { has_country_flag = VCT_basse_gaule_established } }
+        available = { VCT_basse_gaule_can_establish = yes }
+        cost = 0
+        ai_will_do = { base = 10 }
+        complete_effect = {
+            custom_effect_tooltip = VCT_basse_gaule_establish_tt
+            hidden_effect = { VCT_basse_gaule_form_effect = yes }
+        }
+    }
+    VCT_basse_gaule_active = {
+        allowed = { original_tag = VCT }
+        visible = { has_country_flag = VCT_basse_gaule_established VCT_basse_gaule_registered = yes }
+        available = { always = no }
+        cost = 0
+        ai_will_do = { base = 0 }
+        complete_effect = { }
+    }
+    VCT_basse_gaule_suspended = {
+        allowed = { original_tag = VCT }
+        visible = { has_country_flag = VCT_basse_gaule_established NOT = { VCT_basse_gaule_registered = yes } }
+        available = { always = no }
+        cost = 0
+        ai_will_do = { base = 0 }
+        complete_effect = { }
+    }
+}

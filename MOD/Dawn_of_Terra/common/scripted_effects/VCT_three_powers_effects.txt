@@ -1,0 +1,1166 @@
+# Country scope, one job per autonomous institution.
+VCT_tp_parl_rest = {
+    clr_country_flag = VCT_tp_parl_busy
+    set_variable = { VCT_tp_parl_days = 70 }
+}
+
+VCT_tp_parl_active = {
+    if = {
+        limit = { has_country_flag = VCT_tp_parl_imperial_agenda }
+        if = {
+            limit = { NOT = { VCT_tp_parl_imperial_agenda_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_imperial_agenda
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_imperial_agenda"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_imperial_agenda use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_imperial_agenda
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_imperial_agenda"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_industrial_powerhouse }
+        if = {
+            limit = { NOT = { VCT_tp_parl_industrial_powerhouse_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_industrial_powerhouse
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_industrial_powerhouse"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_industrial_powerhouse use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_industrial_powerhouse
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_industrial_powerhouse"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_industrial_expansion }
+        if = {
+            limit = { NOT = { VCT_tp_parl_industrial_expansion_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_industrial_expansion
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_industrial_expansion"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_industrial_expansion use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_industrial_expansion
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_industrial_expansion"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_originium_survey }
+        if = {
+            limit = { NOT = { VCT_tp_parl_originium_survey_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_originium_survey
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_originium_survey"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_originium_survey use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_originium_survey
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_originium_survey"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_national_infrastructure }
+        if = {
+            limit = { NOT = { VCT_tp_parl_national_infrastructure_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_national_infrastructure
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_national_infrastructure"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_national_infrastructure use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_national_infrastructure
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_national_infrastructure"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_imperial_railways }
+        if = {
+            limit = { NOT = { VCT_tp_parl_imperial_railways_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_imperial_railways
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_imperial_railways"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_imperial_railways use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_imperial_railways
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_imperial_railways"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_expand_royal_academy }
+        if = {
+            limit = { NOT = { VCT_tp_parl_expand_royal_academy_valid = yes } }
+            clr_country_flag = VCT_tp_parl_expand_royal_academy
+            set_variable = { VCT_tp_parl_expansion_wait_days = 0 }
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_expand_royal_academy (structural requirements)"
+        }
+        else = {
+            # A4.1: debate continues through temporary shortages; all costs checked before completion.
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days > 1 } }
+                subtract_from_variable = { VCT_tp_parl_days = 1 }
+            }
+            else_if = {
+                limit = { VCT_academy_expansion_affordable = yes }
+                complete_national_focus = { focus = VCT_expand_royal_academy use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_expand_royal_academy
+                set_variable = { VCT_tp_parl_expansion_wait_days = 0 }
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_expand_royal_academy"
+            }
+            else = {
+                # Bounded grace period: old saves without the new variable are initialized here.
+                if = {
+                    limit = { NOT = { has_variable = VCT_tp_parl_expansion_wait_days } }
+                    set_variable = { VCT_tp_parl_expansion_wait_days = 0 }
+                }
+                if = {
+                    limit = { check_variable = { VCT_tp_parl_expansion_wait_days < 1 } }
+                    log = "[GetDateText]: DOT VCT A4.1 EXPANSION: Parliament awaiting appropriation or factory capacity."
+                }
+                add_to_variable = { VCT_tp_parl_expansion_wait_days = 1 }
+                if = {
+                    limit = { check_variable = { VCT_tp_parl_expansion_wait_days > 29 } }
+                    clr_country_flag = VCT_tp_parl_expand_royal_academy
+                    set_variable = { VCT_tp_parl_expansion_wait_days = 0 }
+                    VCT_tp_parl_rest = yes
+                    log = "[GetDateText]: DOT VCT A4.1 EXPANSION: appropriation or factory capacity timed out; project cancelled."
+                }
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_increase_royal_research_funding }
+        if = {
+            limit = { NOT = { VCT_tp_parl_increase_royal_research_funding_valid = yes } }
+            clr_country_flag = VCT_tp_parl_increase_royal_research_funding
+            set_variable = { VCT_tp_parl_funding_wait_days = 0 }
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_increase_royal_research_funding (structural requirements)"
+        }
+        else = {
+            # A2: debate may continue without the payment in hand; payment is still checked before completion.
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days > 1 } }
+                subtract_from_variable = { VCT_tp_parl_days = 1 }
+            }
+            else_if = {
+                limit = { VCT_academy_funding_affordable = yes }
+                complete_national_focus = { focus = VCT_increase_royal_research_funding use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_increase_royal_research_funding
+                set_variable = { VCT_tp_parl_funding_wait_days = 0 }
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_increase_royal_research_funding"
+            }
+            else = {
+                # Bounded grace period: old saves without the new variable are initialized here.
+                if = {
+                    limit = { NOT = { has_variable = VCT_tp_parl_funding_wait_days } }
+                    set_variable = { VCT_tp_parl_funding_wait_days = 0 }
+                }
+                if = {
+                    limit = { check_variable = { VCT_tp_parl_funding_wait_days < 1 } }
+                    log = "[GetDateText]: DOT VCT A2 FUNDING: Parliament awaiting appropriation."
+                }
+                add_to_variable = { VCT_tp_parl_funding_wait_days = 1 }
+                if = {
+                    limit = { check_variable = { VCT_tp_parl_funding_wait_days > 29 } }
+                    clr_country_flag = VCT_tp_parl_increase_royal_research_funding
+                    set_variable = { VCT_tp_parl_funding_wait_days = 0 }
+                    VCT_tp_parl_rest = yes
+                    log = "[GetDateText]: DOT VCT A2 FUNDING: appropriation timed out; project cancelled."
+                }
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_recover_gallic_research }
+        if = {
+            limit = { NOT = { VCT_tp_parl_recover_gallic_research_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_recover_gallic_research
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_recover_gallic_research"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_recover_gallic_research use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_recover_gallic_research
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_recover_gallic_research"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_royal_academy_laboratories }
+        if = {
+            limit = { NOT = { VCT_tp_parl_royal_academy_laboratories_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_royal_academy_laboratories
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_royal_academy_laboratories"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_royal_academy_laboratories use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_royal_academy_laboratories
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_royal_academy_laboratories"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_royal_military_laboratories }
+        if = {
+            limit = { NOT = { VCT_tp_parl_royal_military_laboratories_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_royal_military_laboratories
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_royal_military_laboratories"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_royal_military_laboratories use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_royal_military_laboratories
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_royal_military_laboratories"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_advance_originium_engineering }
+        if = {
+            limit = { NOT = { VCT_tp_parl_advance_originium_engineering_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_advance_originium_engineering
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_advance_originium_engineering"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_advance_originium_engineering use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_advance_originium_engineering
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_advance_originium_engineering"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_laboratory_to_factory }
+        if = {
+            limit = { NOT = { VCT_tp_parl_laboratory_to_factory_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_laboratory_to_factory
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_laboratory_to_factory"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_laboratory_to_factory use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_laboratory_to_factory
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_laboratory_to_factory"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_gaulish_railway_engineering }
+        if = {
+            limit = { NOT = { VCT_tp_parl_gaulish_railway_engineering_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_gaulish_railway_engineering
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_gaulish_railway_engineering"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_gaulish_railway_engineering use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_gaulish_railway_engineering
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_gaulish_railway_engineering"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_gallic_imperial_arsenals }
+        if = {
+            limit = { NOT = { VCT_tp_parl_gallic_imperial_arsenals_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_gallic_imperial_arsenals
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_gallic_imperial_arsenals"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_gallic_imperial_arsenals use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_gallic_imperial_arsenals
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_gallic_imperial_arsenals"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_military_development }
+        if = {
+            limit = { NOT = { VCT_tp_parl_military_development_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_military_development
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_military_development"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_military_development use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_military_development
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_military_development"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_fredericks_reforms }
+        if = {
+            limit = { NOT = { VCT_tp_parl_fredericks_reforms_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_fredericks_reforms
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_fredericks_reforms"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_fredericks_reforms use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_fredericks_reforms
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_fredericks_reforms"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_officer_academies }
+        if = {
+            limit = { NOT = { VCT_tp_parl_officer_academies_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_officer_academies
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_officer_academies"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_officer_academies use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_officer_academies
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_officer_academies"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_standing_army }
+        if = {
+            limit = { NOT = { VCT_tp_parl_standing_army_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_standing_army
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_standing_army"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_standing_army use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_standing_army
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_standing_army"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_imperial_arsenals }
+        if = {
+            limit = { NOT = { VCT_tp_parl_imperial_arsenals_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_imperial_arsenals
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_imperial_arsenals"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_imperial_arsenals use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_imperial_arsenals
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_imperial_arsenals"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_logistical_readiness }
+        if = {
+            limit = { NOT = { VCT_tp_parl_logistical_readiness_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_logistical_readiness
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_logistical_readiness"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_logistical_readiness use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_logistical_readiness
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_logistical_readiness"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_elite_corps }
+        if = {
+            limit = { NOT = { VCT_tp_parl_elite_corps_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_elite_corps
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_elite_corps"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_elite_corps use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_elite_corps
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_elite_corps"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_continental_readiness }
+        if = {
+            limit = { NOT = { VCT_tp_parl_continental_readiness_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_continental_readiness
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_continental_readiness"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_continental_readiness use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_continental_readiness
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_continental_readiness"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_county_public_works }
+        if = {
+            limit = { NOT = { VCT_tp_parl_county_public_works_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_county_public_works
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_county_public_works"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_county_public_works use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_county_public_works
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_county_public_works"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_kantia_collieries }
+        if = {
+            limit = { NOT = { VCT_tp_parl_kantia_collieries_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_kantia_collieries
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_kantia_collieries"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_kantia_collieries use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_kantia_collieries
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_kantia_collieries"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_hornwell_ironworks }
+        if = {
+            limit = { NOT = { VCT_tp_parl_hornwell_ironworks_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_hornwell_ironworks
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_hornwell_ironworks"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_hornwell_ironworks use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_hornwell_ironworks
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_hornwell_ironworks"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_leedshire_workshops }
+        if = {
+            limit = { NOT = { VCT_tp_parl_leedshire_workshops_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_leedshire_workshops
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_leedshire_workshops"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_leedshire_workshops use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_leedshire_workshops
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_leedshire_workshops"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_imperial_standards }
+        if = {
+            limit = { NOT = { VCT_tp_parl_imperial_standards_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_imperial_standards
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_imperial_standards"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_imperial_standards use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_imperial_standards
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_imperial_standards"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_technical_colleges }
+        if = {
+            limit = { NOT = { VCT_tp_parl_technical_colleges_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_technical_colleges
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_technical_colleges"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_technical_colleges use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_technical_colleges
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_technical_colleges"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_electrical_laboratories }
+        if = {
+            limit = { NOT = { VCT_tp_parl_electrical_laboratories_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_electrical_laboratories
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_electrical_laboratories"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_electrical_laboratories use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_electrical_laboratories
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_electrical_laboratories"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_field_artillery_programme }
+        if = {
+            limit = { NOT = { VCT_tp_parl_field_artillery_programme_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_field_artillery_programme
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_field_artillery_programme"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_field_artillery_programme use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_field_artillery_programme
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_field_artillery_programme"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_parl_army_field_services }
+        if = {
+            limit = { NOT = { VCT_tp_parl_army_field_services_eligible = yes } }
+            clr_country_flag = VCT_tp_parl_army_field_services
+            VCT_tp_parl_rest = yes
+            log = "[GetDateText]: VCT Three Powers Parliament cancelled VCT_army_field_services"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_parl_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_parl_days < 1 } }
+                complete_national_focus = { focus = VCT_army_field_services use_side_message = yes originator_name = VCT_tp_parl_name }
+                clr_country_flag = VCT_tp_parl_army_field_services
+                VCT_tp_parl_rest = yes
+                log = "[GetDateText]: VCT Three Powers Parliament completion requested VCT_army_field_services"
+            }
+        }
+    }
+    else = { VCT_tp_parl_rest = yes }
+}
+
+VCT_tp_parl_tick = {
+    if = { limit = { has_country_flag = VCT_tp_parl_busy } VCT_tp_parl_active = yes }
+    else_if = { limit = { check_variable = { VCT_tp_parl_days > 0 } } subtract_from_variable = { VCT_tp_parl_days = 1 } }
+    else_if = {
+        limit = { OR = { VCT_tp_parl_imperial_agenda_eligible = yes VCT_tp_parl_industrial_powerhouse_eligible = yes VCT_tp_parl_industrial_expansion_eligible = yes VCT_tp_parl_originium_survey_eligible = yes VCT_tp_parl_national_infrastructure_eligible = yes VCT_tp_parl_imperial_railways_eligible = yes VCT_tp_parl_expand_royal_academy_eligible = yes VCT_tp_parl_increase_royal_research_funding_eligible = yes VCT_tp_parl_recover_gallic_research_eligible = yes VCT_tp_parl_royal_academy_laboratories_eligible = yes VCT_tp_parl_royal_military_laboratories_eligible = yes VCT_tp_parl_advance_originium_engineering_eligible = yes VCT_tp_parl_laboratory_to_factory_eligible = yes VCT_tp_parl_gaulish_railway_engineering_eligible = yes VCT_tp_parl_gallic_imperial_arsenals_eligible = yes VCT_tp_parl_military_development_eligible = yes VCT_tp_parl_fredericks_reforms_eligible = yes VCT_tp_parl_officer_academies_eligible = yes VCT_tp_parl_standing_army_eligible = yes VCT_tp_parl_imperial_arsenals_eligible = yes VCT_tp_parl_logistical_readiness_eligible = yes VCT_tp_parl_elite_corps_eligible = yes VCT_tp_parl_continental_readiness_eligible = yes VCT_tp_parl_county_public_works_eligible = yes VCT_tp_parl_kantia_collieries_eligible = yes VCT_tp_parl_hornwell_ironworks_eligible = yes VCT_tp_parl_leedshire_workshops_eligible = yes VCT_tp_parl_imperial_standards_eligible = yes VCT_tp_parl_technical_colleges_eligible = yes VCT_tp_parl_electrical_laboratories_eligible = yes VCT_tp_parl_field_artillery_programme_eligible = yes VCT_tp_parl_army_field_services_eligible = yes } }
+        random_list = {
+        5 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_county_public_works_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_county_public_works_eligible = yes }
+                set_country_flag = VCT_tp_parl_county_public_works
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_county_public_works"
+            }
+        }
+        5 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_kantia_collieries_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_kantia_collieries_eligible = yes }
+                set_country_flag = VCT_tp_parl_kantia_collieries
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_kantia_collieries"
+            }
+        }
+        5 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_hornwell_ironworks_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_hornwell_ironworks_eligible = yes }
+                set_country_flag = VCT_tp_parl_hornwell_ironworks
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_hornwell_ironworks"
+            }
+        }
+        5 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_leedshire_workshops_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_leedshire_workshops_eligible = yes }
+                set_country_flag = VCT_tp_parl_leedshire_workshops
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_leedshire_workshops"
+            }
+        }
+        4 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_imperial_standards_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_imperial_standards_eligible = yes }
+                set_country_flag = VCT_tp_parl_imperial_standards
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_imperial_standards"
+            }
+        }
+        5 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_technical_colleges_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_technical_colleges_eligible = yes }
+                set_country_flag = VCT_tp_parl_technical_colleges
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_technical_colleges"
+            }
+        }
+        5 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_electrical_laboratories_eligible = yes } }
+            modifier = { factor = 0.5 has_war = yes }
+            if = { limit = { VCT_tp_parl_electrical_laboratories_eligible = yes }
+                set_country_flag = VCT_tp_parl_electrical_laboratories
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_electrical_laboratories"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_imperial_agenda_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_imperial_agenda_eligible = yes }
+                set_country_flag = VCT_tp_parl_imperial_agenda
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_imperial_agenda"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_industrial_powerhouse_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_industrial_powerhouse_eligible = yes }
+                set_country_flag = VCT_tp_parl_industrial_powerhouse
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_industrial_powerhouse"
+            }
+        }
+        15 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_industrial_expansion_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_industrial_expansion_eligible = yes }
+                set_country_flag = VCT_tp_parl_industrial_expansion
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_industrial_expansion"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_originium_survey_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_originium_survey_eligible = yes }
+                set_country_flag = VCT_tp_parl_originium_survey
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_originium_survey"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_national_infrastructure_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_national_infrastructure_eligible = yes }
+                set_country_flag = VCT_tp_parl_national_infrastructure
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_national_infrastructure"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_imperial_railways_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_imperial_railways_eligible = yes }
+                set_country_flag = VCT_tp_parl_imperial_railways
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_imperial_railways"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_expand_royal_academy_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_expand_royal_academy_eligible = yes }
+                set_country_flag = VCT_tp_parl_expand_royal_academy
+                set_variable = { VCT_tp_parl_expansion_wait_days = 0 }
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 28 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_expand_royal_academy"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_increase_royal_research_funding_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_increase_royal_research_funding_eligible = yes }
+                set_country_flag = VCT_tp_parl_increase_royal_research_funding
+                set_variable = { VCT_tp_parl_funding_wait_days = 0 }
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_increase_royal_research_funding"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_recover_gallic_research_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_recover_gallic_research_eligible = yes }
+                set_country_flag = VCT_tp_parl_recover_gallic_research
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_recover_gallic_research"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_royal_academy_laboratories_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_royal_academy_laboratories_eligible = yes }
+                set_country_flag = VCT_tp_parl_royal_academy_laboratories
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 126 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_royal_academy_laboratories"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_royal_military_laboratories_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_royal_military_laboratories_eligible = yes }
+                set_country_flag = VCT_tp_parl_royal_military_laboratories
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_royal_military_laboratories"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_advance_originium_engineering_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_advance_originium_engineering_eligible = yes }
+                set_country_flag = VCT_tp_parl_advance_originium_engineering
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_advance_originium_engineering"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_laboratory_to_factory_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_laboratory_to_factory_eligible = yes }
+                set_country_flag = VCT_tp_parl_laboratory_to_factory
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_laboratory_to_factory"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_gaulish_railway_engineering_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_gaulish_railway_engineering_eligible = yes }
+                set_country_flag = VCT_tp_parl_gaulish_railway_engineering
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_gaulish_railway_engineering"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_gallic_imperial_arsenals_eligible = yes } }
+            
+            if = { limit = { VCT_tp_parl_gallic_imperial_arsenals_eligible = yes }
+                set_country_flag = VCT_tp_parl_gallic_imperial_arsenals
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_gallic_imperial_arsenals"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_military_development_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_military_development_eligible = yes }
+                set_country_flag = VCT_tp_parl_military_development
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_military_development"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_fredericks_reforms_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_fredericks_reforms_eligible = yes }
+                set_country_flag = VCT_tp_parl_fredericks_reforms
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_fredericks_reforms"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_officer_academies_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_officer_academies_eligible = yes }
+                set_country_flag = VCT_tp_parl_officer_academies
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_officer_academies"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_standing_army_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_standing_army_eligible = yes }
+                set_country_flag = VCT_tp_parl_standing_army
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_standing_army"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_imperial_arsenals_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_imperial_arsenals_eligible = yes }
+                set_country_flag = VCT_tp_parl_imperial_arsenals
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_imperial_arsenals"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_logistical_readiness_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_logistical_readiness_eligible = yes }
+                set_country_flag = VCT_tp_parl_logistical_readiness
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_logistical_readiness"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_elite_corps_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_elite_corps_eligible = yes }
+                set_country_flag = VCT_tp_parl_elite_corps
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_elite_corps"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_continental_readiness_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_continental_readiness_eligible = yes }
+                set_country_flag = VCT_tp_parl_continental_readiness
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 70 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_continental_readiness"
+            }
+        }
+        
+        6 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_field_artillery_programme_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_field_artillery_programme_eligible = yes }
+                set_country_flag = VCT_tp_parl_field_artillery_programme
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_field_artillery_programme"
+            }
+        }
+        6 = {
+            modifier = { factor = 0 NOT = { VCT_tp_parl_army_field_services_eligible = yes } }
+            modifier = { factor = 2 has_war = yes }
+            if = { limit = { VCT_tp_parl_army_field_services_eligible = yes }
+                set_country_flag = VCT_tp_parl_army_field_services
+                set_country_flag = VCT_tp_parl_busy
+                set_variable = { VCT_tp_parl_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Parliament started VCT_army_field_services"
+            }
+        }
+        }
+    }
+}
+
+VCT_tp_duke_rest = {
+    clr_country_flag = VCT_tp_duke_busy
+    set_variable = { VCT_tp_duke_days = 105 }
+        if = { limit = { has_country_flag = VCT_tp_oversight } set_variable = { VCT_tp_duke_days = 140 } }
+        if = { limit = { has_country_flag = VCT_tp_compact } set_variable = { VCT_tp_duke_days = 175 } }
+}
+
+VCT_tp_duke_active = {
+    if = {
+        limit = { has_country_flag = VCT_tp_duke_ducal_council }
+        if = {
+            limit = { NOT = { VCT_tp_duke_ducal_council_eligible = yes } }
+            clr_country_flag = VCT_tp_duke_ducal_council
+            VCT_tp_duke_rest = yes
+            log = "[GetDateText]: VCT Three Powers Grand Dukes cancelled VCT_ducal_council"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_duke_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_duke_days < 1 } }
+                complete_national_focus = { focus = VCT_ducal_council use_side_message = no originator_name = VCT_tp_duke_name }
+                clr_country_flag = VCT_tp_duke_ducal_council
+                VCT_tp_duke_rest = yes
+                log = "[GetDateText]: VCT Three Powers Grand Dukes completion requested VCT_ducal_council"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_duke_ducal_estates }
+        if = {
+            limit = { NOT = { VCT_tp_duke_ducal_estates_eligible = yes } }
+            clr_country_flag = VCT_tp_duke_ducal_estates
+            VCT_tp_duke_rest = yes
+            log = "[GetDateText]: VCT Three Powers Grand Dukes cancelled VCT_ducal_estates"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_duke_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_duke_days < 1 } }
+                complete_national_focus = { focus = VCT_ducal_estates use_side_message = no originator_name = VCT_tp_duke_name }
+                clr_country_flag = VCT_tp_duke_ducal_estates
+                VCT_tp_duke_rest = yes
+                log = "[GetDateText]: VCT Three Powers Grand Dukes completion requested VCT_ducal_estates"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_duke_ducal_investments }
+        if = {
+            limit = { NOT = { VCT_tp_duke_ducal_investments_eligible = yes } }
+            clr_country_flag = VCT_tp_duke_ducal_investments
+            VCT_tp_duke_rest = yes
+            log = "[GetDateText]: VCT Three Powers Grand Dukes cancelled VCT_ducal_investments"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_duke_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_duke_days < 1 } }
+                complete_national_focus = { focus = VCT_ducal_investments use_side_message = no originator_name = VCT_tp_duke_name }
+                clr_country_flag = VCT_tp_duke_ducal_investments
+                VCT_tp_duke_rest = yes
+                log = "[GetDateText]: VCT Three Powers Grand Dukes completion requested VCT_ducal_investments"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_duke_ducal_lobby }
+        if = {
+            limit = { NOT = { VCT_tp_duke_ducal_lobby_eligible = yes } }
+            clr_country_flag = VCT_tp_duke_ducal_lobby
+            VCT_tp_duke_rest = yes
+            log = "[GetDateText]: VCT Three Powers Grand Dukes cancelled VCT_ducal_lobby"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_duke_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_duke_days < 1 } }
+                complete_national_focus = { focus = VCT_ducal_lobby use_side_message = no originator_name = VCT_tp_duke_name }
+                clr_country_flag = VCT_tp_duke_ducal_lobby
+                VCT_tp_duke_rest = yes
+                log = "[GetDateText]: VCT Three Powers Grand Dukes completion requested VCT_ducal_lobby"
+            }
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = VCT_tp_duke_ducal_spoils }
+        if = {
+            limit = { NOT = { VCT_tp_duke_ducal_spoils_eligible = yes } }
+            clr_country_flag = VCT_tp_duke_ducal_spoils
+            VCT_tp_duke_rest = yes
+            log = "[GetDateText]: VCT Three Powers Grand Dukes cancelled VCT_ducal_spoils"
+        }
+        else = {
+            subtract_from_variable = { VCT_tp_duke_days = 1 }
+            if = {
+                limit = { check_variable = { VCT_tp_duke_days < 1 } }
+                complete_national_focus = { focus = VCT_ducal_spoils use_side_message = no originator_name = VCT_tp_duke_name }
+                clr_country_flag = VCT_tp_duke_ducal_spoils
+                VCT_tp_duke_rest = yes
+                log = "[GetDateText]: VCT Three Powers Grand Dukes completion requested VCT_ducal_spoils"
+            }
+        }
+    }
+    else = { VCT_tp_duke_rest = yes }
+}
+
+VCT_tp_duke_tick = {
+    if = { limit = { has_country_flag = VCT_tp_duke_busy } VCT_tp_duke_active = yes }
+    else_if = { limit = { check_variable = { VCT_tp_duke_days > 0 } } subtract_from_variable = { VCT_tp_duke_days = 1 } }
+    else_if = {
+        limit = { OR = { VCT_tp_duke_ducal_council_eligible = yes VCT_tp_duke_ducal_estates_eligible = yes VCT_tp_duke_ducal_investments_eligible = yes VCT_tp_duke_ducal_lobby_eligible = yes VCT_tp_duke_ducal_spoils_eligible = yes } }
+        random_list = {
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_duke_ducal_council_eligible = yes } }
+            
+            if = { limit = { VCT_tp_duke_ducal_council_eligible = yes }
+                set_country_flag = VCT_tp_duke_ducal_council
+                set_country_flag = VCT_tp_duke_busy
+                set_variable = { VCT_tp_duke_days = 84 }
+                log = "[GetDateText]: VCT Three Powers Grand Dukes started VCT_ducal_council"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_duke_ducal_estates_eligible = yes } }
+            
+            if = { limit = { VCT_tp_duke_ducal_estates_eligible = yes }
+                set_country_flag = VCT_tp_duke_ducal_estates
+                set_country_flag = VCT_tp_duke_busy
+                set_variable = { VCT_tp_duke_days = 105 }
+                log = "[GetDateText]: VCT Three Powers Grand Dukes started VCT_ducal_estates"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_duke_ducal_investments_eligible = yes } }
+            
+            if = { limit = { VCT_tp_duke_ducal_investments_eligible = yes }
+                set_country_flag = VCT_tp_duke_ducal_investments
+                set_country_flag = VCT_tp_duke_busy
+                set_variable = { VCT_tp_duke_days = 105 }
+                log = "[GetDateText]: VCT Three Powers Grand Dukes started VCT_ducal_investments"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_duke_ducal_lobby_eligible = yes } }
+            
+            if = { limit = { VCT_tp_duke_ducal_lobby_eligible = yes }
+                set_country_flag = VCT_tp_duke_ducal_lobby
+                set_country_flag = VCT_tp_duke_busy
+                set_variable = { VCT_tp_duke_days = 105 }
+                log = "[GetDateText]: VCT Three Powers Grand Dukes started VCT_ducal_lobby"
+            }
+        }
+        10 = {
+            modifier = { factor = 0 NOT = { VCT_tp_duke_ducal_spoils_eligible = yes } }
+            
+            if = { limit = { VCT_tp_duke_ducal_spoils_eligible = yes }
+                set_country_flag = VCT_tp_duke_ducal_spoils
+                set_country_flag = VCT_tp_duke_busy
+                set_variable = { VCT_tp_duke_days = 126 }
+                log = "[GetDateText]: VCT Three Powers Grand Dukes started VCT_ducal_spoils"
+            }
+        }
+        }
+    }
+}

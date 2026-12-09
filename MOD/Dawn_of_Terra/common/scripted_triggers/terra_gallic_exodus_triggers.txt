@@ -1,0 +1,58 @@
+# Fixed destinations: original core states only. All must be safe before any population changes.
+terra_gallic_exodus_vct_destination = {
+    is_owned_by = VCT
+    is_controlled_by = VCT
+    is_core_of = VCT
+    NOT = { VCT_gallic_initial_state = yes }
+}
+terra_gallic_exodus_lth_destination = {
+    is_owned_by = LTH
+    is_controlled_by = LTH
+    is_core_of = LTH
+    NOT = { VCT_gallic_initial_state = yes }
+}
+terra_gallic_exodus_clm_destination = {
+    is_owned_by = CLM
+    is_controlled_by = CLM
+    is_core_of = CLM
+    NOT = { VCT_gallic_initial_state = yes }
+}
+# Country scope: VCT. Require all fixed destinations and source floors.
+terra_gallic_exodus_ready = {
+    tag = VCT
+    has_global_flag = terra_gallic_partition_v011_verified
+    has_global_flag = terra_gallic_exodus_pending
+    NOT = { has_global_flag = terra_gallic_exodus_applied }
+    country_exists = CLM
+    country_exists = LTH
+    20 = { terra_gallic_exodus_vct_destination = yes }
+    18 = { terra_gallic_exodus_vct_destination = yes }
+    1 = { terra_gallic_exodus_vct_destination = yes }
+    15 = { terra_gallic_exodus_vct_destination = yes }
+    19 = { terra_gallic_exodus_vct_destination = yes }
+    43 = { terra_gallic_exodus_lth_destination = yes }
+    42 = { terra_gallic_exodus_lth_destination = yes }
+    44 = { terra_gallic_exodus_lth_destination = yes }
+    161 = { terra_gallic_exodus_clm_destination = yes }
+    162 = { terra_gallic_exodus_clm_destination = yes }
+    163 = { terra_gallic_exodus_clm_destination = yes }
+    63 = { NOT = { state_population_k < 939 } }
+    64 = { NOT = { state_population_k < 648 } }
+    65 = { NOT = { state_population_k < 911 } }
+    66 = { NOT = { state_population_k < 927 } }
+    67 = { NOT = { state_population_k < 832 } }
+    68 = { NOT = { state_population_k < 682 } }
+    69 = { NOT = { state_population_k < 1235 } }
+    70 = { NOT = { state_population_k < 875 } }
+    71 = { NOT = { state_population_k < 951 } }
+    14 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+    63 = { is_owned_by = LTH is_controlled_by = LTH }
+    64 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+    65 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+    66 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+    67 = { is_owned_by = LTH is_controlled_by = LTH }
+    68 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+    69 = { is_owned_by = URS is_controlled_by = URS }
+    70 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+    71 = { OR = { AND = { is_owned_by = VCT is_controlled_by = VCT } AND = { is_owned_by = BGL is_controlled_by = BGL } } }
+}

@@ -1,0 +1,8 @@
+# Legacy event ID retained for queued B2 events; no popup or transfer.
+add_namespace = dot_bgl_regiments
+country_event = {
+    id = dot_bgl_regiments.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { BGL = { clr_country_flag = BGL_regiment_offer_pending } }
+}

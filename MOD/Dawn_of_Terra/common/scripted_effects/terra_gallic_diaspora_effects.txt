@@ -1,0 +1,91 @@
+# Snapshot the live owned-core population immediately before adding any refugees.
+terra_gallic_diaspora_snapshot = {
+    set_temp_variable = { dot_gallic_core_k = 0 }
+    every_owned_state = {
+        limit = { is_core_of = PREV }
+        add_to_temp_variable = { dot_gallic_core_k = state_population_k }
+    }
+    set_variable = { dot_gallic_baseline_k = dot_gallic_core_k }
+}
+
+# Country scope. Called once after actual population settlement. Values in thousands.
+terra_gallic_diaspora_initialize = {
+    if = {
+        limit = { NOT = { has_country_flag = terra_gallic_diaspora_initialized } check_variable = { dot_gallic_arrivals_k > 0 } }
+        set_variable = { dot_gallic_pressure = 1 }
+        if = {
+            limit = { check_variable = { dot_gallic_baseline_k > 0 } }
+            set_variable = { dot_gallic_pressure = dot_gallic_arrivals_k }
+            divide_variable = { dot_gallic_pressure = dot_gallic_baseline_k }
+        }
+        set_variable = { dot_gallic_tier = 1 }
+        if = { limit = { NOT = { check_variable = { dot_gallic_pressure < 0.5 } } } set_variable = { dot_gallic_tier = 3 } }
+        else_if = { limit = { NOT = { check_variable = { dot_gallic_pressure < 0.25 } } } set_variable = { dot_gallic_tier = 2 } }
+        set_variable = { dot_gallic_stage = 0 }
+        set_country_flag = terra_gallic_diaspora_initialized
+        set_country_flag = terra_gallic_diaspora_active
+        terra_gallic_diaspora_refresh = yes
+        log = "DOT P2.5 INTEGRATION: [This.GetName] initialized. Arrivals in thousands: [?dot_gallic_arrivals_k]; baseline: [?dot_gallic_baseline_k]; ratio: [?dot_gallic_pressure]; tier: [?dot_gallic_tier]"
+    }
+}
+
+# Country scope; rebuild exactly one crisis spirit from stage and intake tier.
+terra_gallic_diaspora_refresh = {
+    if = { limit = { has_idea = terra_gallic_diaspora_housing_moderate } remove_ideas = terra_gallic_diaspora_housing_moderate }
+    if = { limit = { has_idea = terra_gallic_diaspora_housing_high } remove_ideas = terra_gallic_diaspora_housing_high }
+    if = { limit = { has_idea = terra_gallic_diaspora_housing_severe } remove_ideas = terra_gallic_diaspora_housing_severe }
+    if = { limit = { has_idea = terra_gallic_diaspora_health_moderate } remove_ideas = terra_gallic_diaspora_health_moderate }
+    if = { limit = { has_idea = terra_gallic_diaspora_health_high } remove_ideas = terra_gallic_diaspora_health_high }
+    if = { limit = { has_idea = terra_gallic_diaspora_health_severe } remove_ideas = terra_gallic_diaspora_health_severe }
+    if = { limit = { has_idea = terra_gallic_diaspora_employment_moderate } remove_ideas = terra_gallic_diaspora_employment_moderate }
+    if = { limit = { has_idea = terra_gallic_diaspora_employment_high } remove_ideas = terra_gallic_diaspora_employment_high }
+    if = { limit = { has_idea = terra_gallic_diaspora_employment_severe } remove_ideas = terra_gallic_diaspora_employment_severe }
+    if = { limit = { has_country_flag = terra_gallic_diaspora_active }
+        if = { limit = { check_variable = { dot_gallic_stage = 0 } check_variable = { dot_gallic_tier = 1 } } add_ideas = terra_gallic_diaspora_housing_moderate }
+        if = { limit = { check_variable = { dot_gallic_stage = 0 } check_variable = { dot_gallic_tier = 2 } } add_ideas = terra_gallic_diaspora_housing_high }
+        if = { limit = { check_variable = { dot_gallic_stage = 0 } check_variable = { dot_gallic_tier = 3 } } add_ideas = terra_gallic_diaspora_housing_severe }
+        if = { limit = { check_variable = { dot_gallic_stage = 1 } check_variable = { dot_gallic_tier = 1 } } add_ideas = terra_gallic_diaspora_health_moderate }
+        if = { limit = { check_variable = { dot_gallic_stage = 1 } check_variable = { dot_gallic_tier = 2 } } add_ideas = terra_gallic_diaspora_health_high }
+        if = { limit = { check_variable = { dot_gallic_stage = 1 } check_variable = { dot_gallic_tier = 3 } } add_ideas = terra_gallic_diaspora_health_severe }
+        if = { limit = { check_variable = { dot_gallic_stage = 2 } check_variable = { dot_gallic_tier = 1 } } add_ideas = terra_gallic_diaspora_employment_moderate }
+        if = { limit = { check_variable = { dot_gallic_stage = 2 } check_variable = { dot_gallic_tier = 2 } } add_ideas = terra_gallic_diaspora_employment_high }
+        if = { limit = { check_variable = { dot_gallic_stage = 2 } check_variable = { dot_gallic_tier = 3 } } add_ideas = terra_gallic_diaspora_employment_severe }
+    }
+}
+
+# Public focus/decision hook, country scope; idempotent and ordered.
+terra_gallic_diaspora_complete_housing = {
+    if = {
+        limit = { terra_gallic_diaspora_can_housing = yes }
+        set_variable = { dot_gallic_stage = 1 }
+        terra_gallic_diaspora_refresh = yes
+        log = "DOT P2.5 INTEGRATION: [This.GetName] completed housing."
+    }
+}
+
+# Public focus/decision hook, country scope; idempotent and ordered.
+terra_gallic_diaspora_complete_health = {
+    if = {
+        limit = { terra_gallic_diaspora_can_health = yes }
+        set_variable = { dot_gallic_stage = 2 }
+        terra_gallic_diaspora_refresh = yes
+        log = "DOT P2.5 INTEGRATION: [This.GetName] completed health."
+    }
+}
+
+# Public focus/decision hook, country scope; idempotent and ordered.
+terra_gallic_diaspora_complete_employment = {
+    if = {
+        limit = { terra_gallic_diaspora_can_employment = yes }
+        set_variable = { dot_gallic_stage = 3 }
+        clr_country_flag = terra_gallic_diaspora_active
+        set_country_flag = terra_gallic_diaspora_integrated
+        if = { limit = { original_tag = VCT } add_ideas = terra_gallic_diaspora_legacy_vct }
+        if = { limit = { original_tag = LTH } add_ideas = terra_gallic_diaspora_legacy_lth }
+        if = { limit = { original_tag = CLM } add_ideas = terra_gallic_diaspora_legacy_clm }
+        if = { limit = { original_tag = BGL } add_ideas = terra_gallic_diaspora_legacy_bgl }
+        terra_gallic_diaspora_refresh = yes
+        log = "DOT P2.5 INTEGRATION: [This.GetName] completed employment."
+    }
+}
+

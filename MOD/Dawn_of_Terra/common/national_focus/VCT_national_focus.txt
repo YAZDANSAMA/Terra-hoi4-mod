@@ -1,5 +1,5 @@
-# Dawn of Terra | Victoria v0.9 | Expanded Gallic post-war administration
-# Targets 0.0.79-merged / descriptor remains 1.19.*. Runtime not validated.
+# Dawn of Terra | Victoria Military M1 | Development A4.1 baseline
+# Military-only revision; existing Three Powers architecture preserved. Runtime not validated.
 focus_tree = {
 	id = VCT_national_focus
 	country = {
@@ -13,52 +13,99 @@ focus_tree = {
 
 	focus = {
 		id = VCT_imperial_agenda
-		icon = GFX_goal_generic_national_unity
-		x = 4
+		icon = GFX_focus_generic_improve_the_administration_2
+		x = 7
 		y = 0
 		cost = 5
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_imperial_agenda } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_imperial_agenda days = 2 } } }
 		ai_will_do = { factor = 20 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_agenda } }
+					set_country_flag = VCT_herald_recorded_imperial_agenda
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_imperial_agenda }
+						set_country_flag = VCT_herald_parl_imperial_agenda
+					}
+					else = { set_country_flag = VCT_herald_crown_imperial_agenda }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.1
+				}
+			}
 		}
 	}
 	# Civilian industry, roads, railways and resources
 
 	focus = {
 		id = VCT_industrial_powerhouse
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 2
+		icon = GFX_focus_generic_economic_recovery
+		x = 4
 		y = 1
 		cost = 5
 		prerequisite = { focus = VCT_imperial_agenda }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_industrial_powerhouse } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_industrial_powerhouse days = 2 } } }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_political_power = 25
+			add_ideas = VCT_development_industrial_credit
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_industrial_powerhouse } }
+					set_country_flag = VCT_herald_recorded_industrial_powerhouse
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_industrial_powerhouse }
+						set_country_flag = VCT_herald_parl_industrial_powerhouse
+					}
+					else = { set_country_flag = VCT_herald_crown_industrial_powerhouse }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.2
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_industrial_expansion
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 2
+		icon = GFX_focus_generic_industry_investment
+		x = 6
 		y = 2
 		cost = 6
 		prerequisite = { focus = VCT_industrial_powerhouse }
 		available = {
+			custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_industrial_expansion } }
 			any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT }
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_industrial_expansion days = 2 } } }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
+			if = {
+				limit = { owns_state = 16 controls_state = 16 16 = { is_core_of = ROOT } }
+				16 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { owns_state = 18 controls_state = 18 18 = { is_core_of = ROOT } }
+				18 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			random_owned_controlled_state = {
@@ -72,181 +119,554 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_industrial_expansion } }
+					set_country_flag = VCT_herald_recorded_industrial_expansion
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_industrial_expansion }
+						set_country_flag = VCT_herald_parl_industrial_expansion
+					}
+					else = { set_country_flag = VCT_herald_crown_industrial_expansion }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.3
 				}
 			}
 		}
 	}
 	focus = {
 		id = VCT_originium_survey
-		icon = GFX_focus_generic_resource_extraction
-		x = 0
+		icon = GFX_focus_generic_mineral_prospecting
+		x = 6
 		y = 3
 		cost = 5
 		prerequisite = { focus = VCT_industrial_expansion }
 		available = {
+			custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_originium_survey } }
 			owns_state = 16
 			controls_state = 16
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_originium_survey days = 2 } } }
 		ai_will_do = { factor = 6 }
 		completion_reward = {
 			16 = { add_resource = { type = originium amount = 4 state = 16 } }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_originium_survey } }
+					set_country_flag = VCT_herald_recorded_originium_survey
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_originium_survey }
+						set_country_flag = VCT_herald_parl_originium_survey
+					}
+					else = { set_country_flag = VCT_herald_crown_originium_survey }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.4
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_national_infrastructure
-		icon = GFX_focus_generic_road_investment
-		x = 2
-		y = 3
+		icon = GFX_focus_generic_improve_roads
+		x = 1
+		y = 2
 		cost = 5
-		prerequisite = { focus = VCT_industrial_expansion }
+		prerequisite = { focus = VCT_industrial_powerhouse }
 		available = {
+			custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_national_infrastructure } }
 			owns_state = 20
 			controls_state = 20
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_national_infrastructure days = 2 } } }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
-			20 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			if = {
+                limit = { owns_state = 20 controls_state = 20 20 = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+                20 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            else_if = {
+                limit = { owns_state = 18 controls_state = 18 18 = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+                18 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_national_infrastructure } }
+					set_country_flag = VCT_herald_recorded_national_infrastructure
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_national_infrastructure }
+						set_country_flag = VCT_herald_parl_national_infrastructure
+					}
+					else = { set_country_flag = VCT_herald_crown_national_infrastructure }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.5
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_imperial_railways
-		icon = GFX_focus_generic_road_investment
-		x = 4
+		icon = GFX_focus_generic_railroad
+		x = 0
 		y = 3
 		cost = 6
-		prerequisite = { focus = VCT_industrial_expansion }
+		prerequisite = { focus = VCT_national_infrastructure }
 		available = {
+			custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_imperial_railways } }
 			owns_state = 16
 			controls_state = 16
+			owns_state = 18
+			controls_state = 18
 			owns_state = 20
 			controls_state = 20
 			can_build_railway = {
 				build_only_on_allied = yes
-				start_state = 16
-				target_state = 20
+				path = { 2385 8075 8073 5944 5941 }
 			}
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_imperial_railways days = 2 } } }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
 			build_railway = {
-				level = 1
+				level = 5
 				build_only_on_allied = yes
-				start_state = 16
-				target_state = 20
+				path = { 2385 8075 8073 5944 5941 }
 			}
-		}
-	}
-
-	# Civilian and military research
-
-	focus = {
-		id = VCT_scientific_development
-		icon = GFX_goal_generic_scientific_exchange
-		x = 6
-		y = 1
-		cost = 5
-		prerequisite = { focus = VCT_imperial_agenda }
-		ai_will_do = { factor = 8 }
-		completion_reward = {
-			add_political_power = 25
-		}
-	}
-	focus = {
-		id = VCT_industrial_research
-		icon = GFX_goal_generic_scientific_exchange
-		x = 6
-		y = 2
-		cost = 6
-		prerequisite = { focus = VCT_scientific_development }
-		available = {
-			has_idea = VCT_victorian_industrial_supremacy
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		bypass = { has_idea = VCT_focus_industrial_research }
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			if = {
-				limit = {
-					has_idea = VCT_victorian_industrial_supremacy
-				}
-				swap_ideas = {
-					remove_idea = VCT_victorian_industrial_supremacy
-					add_idea = VCT_focus_industrial_research
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_railways } }
+					set_country_flag = VCT_herald_recorded_imperial_railways
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_imperial_railways }
+						set_country_flag = VCT_herald_parl_imperial_railways
+					}
+					else = { set_country_flag = VCT_herald_crown_imperial_railways }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.6
 				}
 			}
 		}
 	}
-	focus = {
-		id = VCT_research_network
-		icon = GFX_goal_generic_scientific_exchange
-		x = 6
-		y = 3
-		cost = 6
-		prerequisite = { focus = VCT_industrial_research }
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_ideas = VCT_focus_research_network
-		}
-	}
-	focus = {
-		id = VCT_military_research_programme
-		icon = GFX_goal_generic_scientific_exchange
-		x = 8
-		y = 3
-		cost = 6
-		prerequisite = { focus = VCT_research_network }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			add_ideas = VCT_focus_military_research
-		}
-	}
 
-	focus = {
-		id = VCT_imperial_research_capacity
-		icon = GFX_goal_generic_scientific_exchange
-		x = 7
-		y = 4
-		cost = 8
-		prerequisite = { focus = VCT_research_network }
-		prerequisite = { focus = VCT_military_research_programme }
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_research_slot = 1
-		}
-	}
+	# Royal Academy of Sciences — Phase II, research revision R1
+
+    focus = {
+        id = VCT_expand_royal_academy
+        icon = GFX_focus_generic_education
+        x = 14
+        y = 1
+        cost = 2
+        prerequisite = { focus = VCT_imperial_agenda }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_expand_royal_academy } }
+            VCT_academy_expansion_affordable = yes
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_expand_royal_academy days = 2 } } }
+        ai_will_do = { factor = 8 }
+        completion_reward = {
+            add_political_power = -50
+            add_timed_idea = { idea = VCT_royal_academy_construction days = 50 }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_expand_royal_academy } }
+                    set_country_flag = VCT_herald_recorded_expand_royal_academy
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_expand_royal_academy }
+                        set_country_flag = VCT_herald_parl_expand_royal_academy
+                    }
+                    else = { set_country_flag = VCT_herald_crown_expand_royal_academy }
+                    # Herald popup remains disabled; victoria_herald.7
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_increase_royal_research_funding
+        icon = GFX_focus_research
+        x = 14
+        y = 2
+        cost = 5
+        prerequisite = { focus = VCT_expand_royal_academy }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_increase_royal_research_funding } }
+            VCT_academy_funding_affordable = yes
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_increase_royal_research_funding days = 2 } } }
+        ai_will_do = { factor = 7 }
+        completion_reward = {
+            add_political_power = -25
+            add_ideas = VCT_royal_research_funding
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_increase_royal_research_funding } }
+                    set_country_flag = VCT_herald_recorded_increase_royal_research_funding
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_increase_royal_research_funding }
+                        set_country_flag = VCT_herald_parl_increase_royal_research_funding
+                    }
+                    else = { set_country_flag = VCT_herald_crown_increase_royal_research_funding }
+                    # Herald popup remains disabled; victoria_herald.8
+                }
+            }
+        }
+    }
+
+
+
+    focus = {
+        id = VCT_royal_academy_laboratories
+        icon = GFX_focus_generic_university_2
+        x = 12
+        y = 4
+        cost = 9
+        prerequisite = { focus = VCT_technical_colleges }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_royal_academy_laboratories } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_royal_academy_laboratories days = 2 } } }
+        ai_will_do = { factor = 6 }
+        completion_reward = {
+            add_research_slot = 1
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_royal_academy_laboratories } }
+                    set_country_flag = VCT_herald_recorded_royal_academy_laboratories
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_royal_academy_laboratories }
+                        set_country_flag = VCT_herald_parl_royal_academy_laboratories
+                    }
+                    else = { set_country_flag = VCT_herald_crown_royal_academy_laboratories }
+                    # Herald popup remains disabled; victoria_herald.11
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_royal_military_laboratories
+        icon = GFX_goal_generic_scientific_exchange
+        x = 16
+        y = 3
+        cost = 6
+        prerequisite = { focus = VCT_increase_royal_research_funding }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_royal_military_laboratories } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_royal_military_laboratories days = 2 } } }
+        ai_will_do = { factor = 6 }
+        completion_reward = {
+            add_ideas = VCT_royal_military_research
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_royal_military_laboratories } }
+                    set_country_flag = VCT_herald_recorded_royal_military_laboratories
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_royal_military_laboratories }
+                        set_country_flag = VCT_herald_parl_royal_military_laboratories
+                    }
+                    else = { set_country_flag = VCT_herald_crown_royal_military_laboratories }
+                    # Actor recorded; no Herald popup in R2.
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_advance_originium_engineering
+        icon = GFX_focus_generic_modernize_industry
+        x = 14
+        y = 3
+        cost = 6
+        prerequisite = { focus = VCT_increase_royal_research_funding }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_advance_originium_engineering } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_advance_originium_engineering days = 2 } } }
+        ai_will_do = { factor = 6 }
+        completion_reward = {
+            add_ideas = VCT_originium_engineering
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_advance_originium_engineering } }
+                    set_country_flag = VCT_herald_recorded_advance_originium_engineering
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_advance_originium_engineering }
+                        set_country_flag = VCT_herald_parl_advance_originium_engineering
+                    }
+                    else = { set_country_flag = VCT_herald_crown_advance_originium_engineering }
+                    # Actor recorded; no Herald popup in R2.
+                }
+            }
+        }
+    }
+
+
+
+
+
+
+
+    # A4 — regional industrial and applied-science expansion
+
+    focus = {
+        id = VCT_county_public_works
+        icon = GFX_focus_generic_road_investment
+        x = 2
+        y = 3
+        cost = 6
+        prerequisite = { focus = VCT_national_infrastructure }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_county_public_works } }
+            owns_state = 17 controls_state = 17 17 = { is_core_of = ROOT }
+            owns_state = 19 controls_state = 19 19 = { is_core_of = ROOT }
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_county_public_works days = 2 } } }
+        ai_will_do = { factor = 5 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            if = {
+                limit = { owns_state = 17 controls_state = 17 17 = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+                17 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            else_if = {
+                limit = { owns_state = 15 controls_state = 15 15 = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+                15 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            if = {
+                limit = { owns_state = 19 controls_state = 19 19 = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+                19 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            else_if = {
+                limit = { owns_state = 1 controls_state = 1 1 = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+                1 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+            }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_county_public_works } }
+                    set_country_flag = VCT_herald_recorded_county_public_works
+                    if = { limit = { has_country_flag = VCT_tp_parl_county_public_works } set_country_flag = VCT_herald_parl_county_public_works }
+                    else = { set_country_flag = VCT_herald_crown_county_public_works }
+                    # Herald popup remains disabled; victoria_herald.65
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_kantia_collieries
+        icon = GFX_focus_generic_coal_mining
+        x = 4
+        y = 3
+        cost = 5
+        prerequisite = { focus = VCT_industrial_expansion }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_kantia_collieries } }
+            owns_state = 15 controls_state = 15 15 = { is_core_of = ROOT }
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_kantia_collieries days = 2 } } }
+        ai_will_do = { factor = 5 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            15 = { add_resource = { type = coal amount = 4 state = 15 } }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_kantia_collieries } }
+                    set_country_flag = VCT_herald_recorded_kantia_collieries
+                    if = { limit = { has_country_flag = VCT_tp_parl_kantia_collieries } set_country_flag = VCT_herald_parl_kantia_collieries }
+                    else = { set_country_flag = VCT_herald_crown_kantia_collieries }
+                    # Herald popup remains disabled; victoria_herald.66
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_hornwell_ironworks
+        icon = GFX_focus_generic_steel
+        x = 8
+        y = 3
+        cost = 5
+        prerequisite = { focus = VCT_industrial_expansion }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_hornwell_ironworks } }
+            owns_state = 19 controls_state = 19 19 = { is_core_of = ROOT }
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_hornwell_ironworks days = 2 } } }
+        ai_will_do = { factor = 5 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            19 = { add_resource = { type = steel amount = 4 state = 19 } }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_hornwell_ironworks } }
+                    set_country_flag = VCT_herald_recorded_hornwell_ironworks
+                    if = { limit = { has_country_flag = VCT_tp_parl_hornwell_ironworks } set_country_flag = VCT_herald_parl_hornwell_ironworks }
+                    else = { set_country_flag = VCT_herald_crown_hornwell_ironworks }
+                    # Herald popup remains disabled; victoria_herald.67
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_leedshire_workshops
+        icon = GFX_focus_generic_industry_2
+        x = 10
+        y = 3
+        cost = 6
+        prerequisite = { focus = VCT_industrial_expansion }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_leedshire_workshops } }
+            owns_state = 1 controls_state = 1 1 = { is_core_of = ROOT }
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_leedshire_workshops days = 2 } } }
+        ai_will_do = { factor = 5 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            1 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_leedshire_workshops } }
+                    set_country_flag = VCT_herald_recorded_leedshire_workshops
+                    if = { limit = { has_country_flag = VCT_tp_parl_leedshire_workshops } set_country_flag = VCT_herald_parl_leedshire_workshops }
+                    else = { set_country_flag = VCT_herald_crown_leedshire_workshops }
+                    # Herald popup remains disabled; victoria_herald.68
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_imperial_standards
+        icon = GFX_goal_generic_production
+        x = 10
+        y = 4
+        cost = 6
+        prerequisite = { focus = VCT_leedshire_workshops }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_imperial_standards } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_imperial_standards days = 2 } } }
+        ai_will_do = { factor = 4 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            add_ideas = VCT_dev_standardisation
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_standards } }
+                    set_country_flag = VCT_herald_recorded_imperial_standards
+                    if = { limit = { has_country_flag = VCT_tp_parl_imperial_standards } set_country_flag = VCT_herald_parl_imperial_standards }
+                    else = { set_country_flag = VCT_herald_crown_imperial_standards }
+                    # Herald popup remains disabled; victoria_herald.69
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_technical_colleges
+        icon = GFX_focus_generic_university_1
+        x = 12
+        y = 3
+        cost = 5
+        prerequisite = { focus = VCT_increase_royal_research_funding }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_technical_colleges } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_technical_colleges days = 2 } } }
+        ai_will_do = { factor = 5 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            add_ideas = VCT_dev_technical_colleges
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_technical_colleges } }
+                    set_country_flag = VCT_herald_recorded_technical_colleges
+                    if = { limit = { has_country_flag = VCT_tp_parl_technical_colleges } set_country_flag = VCT_herald_parl_technical_colleges }
+                    else = { set_country_flag = VCT_herald_crown_technical_colleges }
+                    # Herald popup remains disabled; victoria_herald.70
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_electrical_laboratories
+        icon = GFX_focus_generic_radio_communication
+        x = 14
+        y = 4
+        cost = 6
+        prerequisite = { focus = VCT_technical_colleges }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_electrical_laboratories } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_electrical_laboratories days = 2 } } }
+        ai_will_do = { factor = 5 modifier = { factor = 0.5 has_war = yes } }
+        completion_reward = {
+            add_ideas = VCT_dev_electrical_laboratories
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_electrical_laboratories } }
+                    set_country_flag = VCT_herald_recorded_electrical_laboratories
+                    if = { limit = { has_country_flag = VCT_tp_parl_electrical_laboratories } set_country_flag = VCT_herald_parl_electrical_laboratories }
+                    else = { set_country_flag = VCT_herald_crown_electrical_laboratories }
+                    # Herald popup remains disabled; victoria_herald.71
+                }
+            }
+        }
+    }
+
 	# II. VICTORIA'S DREAM
 
 	focus = {
 		id = VCT_imperial_ambitions
 		icon = GFX_goal_generic_national_unity
-		x = 13
+		x = 19
 		y = 0
 		cost = 5
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_political_power = 50
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_ambitions } }
+					set_country_flag = VCT_herald_recorded_imperial_ambitions
+					set_country_flag = VCT_herald_crown_imperial_ambitions
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.12
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_gallic_question
 		icon = GFX_goal_generic_major_war
-		x = 13
+		x = 19
 		y = 1
 		cost = 5
 		prerequisite = { focus = VCT_imperial_ambitions }
@@ -263,16 +683,50 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_war_support = 0.15
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_gallic_question } }
+					set_country_flag = VCT_herald_recorded_gallic_question
+					set_country_flag = VCT_herald_crown_gallic_question
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.13
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_awaken_the_steam_knights
+		icon = GFX_goal_generic_special_forces
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = VCT_gallic_question }
+		available = {
+			is_subject = no
+			country_exists = LGL
+			country_exists = LTH
+			LGL = { has_war_with = LTH has_capitulated = no is_subject = no }
+			NOT = { has_war_with = LGL }
+			NOT = { is_in_faction_with = LGL }
+			NOT = { has_wargoal_against = LGL }
+			custom_trigger_tooltip = { tooltip = VCT_steam_knight_home_states_tt VCT_steam_knight_home_states_safe = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			custom_effect_tooltip = VCT_steam_knights_dispatch_tt
+			hidden_effect = { VCT_mobilize_steam_knights = yes }
 		}
 	}
 	focus = {
 		id = VCT_intervene_against_gaul
 		icon = GFX_goal_generic_army_doctrines
-		x = 13
-		y = 2
-		# Vanilla 7 days per cost point; floor(25.72 * 7) = 180 days.
-		cost = 25.72
-		prerequisite = { focus = VCT_gallic_question }
+		x = 19
+		y = 3
+		# SK1 splits the former 180-day preparation into 35 + 145 nominal days.
+		cost = 20.72
+		prerequisite = { focus = VCT_awaken_the_steam_knights }
 		available = {
 			is_subject = no
 			country_exists = LGL
@@ -293,6 +747,14 @@ focus_tree = {
 				add_opinion_modifier = { target = VCT modifier = VCT_focus_gallic_hostility }
 			}
 			create_wargoal = { type = annex_everything target = LGL }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_intervene_against_gaul } }
+					set_country_flag = VCT_herald_recorded_intervene_against_gaul
+					set_country_flag = VCT_herald_crown_intervene_against_gaul
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.14
+				}
+			}
 		}
 	}
 
@@ -301,9 +763,9 @@ focus_tree = {
 	focus = {
 		id = VCT_gallic_settlement
 		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 3
-		cost = 5
+		x = 19
+		y = 4
+		cost = 2
 		prerequisite = { focus = VCT_intervene_against_gaul }
 		available = { VCT_gallic_postwar_available = yes }
 		cancel_if_invalid = yes
@@ -312,60 +774,26 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = VCT_gallic_administration_burden
 			add_political_power = -25
-		}
-	}
-
-	focus = {
-		id = VCT_gallic_displacement_decree
-		icon = GFX_goal_generic_national_unity
-		x = 9
-		y = 6
-		cost = 5
-		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
-		available = { VCT_gallic_postwar_available = yes NOT = { has_completed_focus = VCT_gallic_provincial_settlement } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 0 }
-		completion_reward = {
-			add_stability = -0.03
-			add_political_power = -25
-			add_ideas = VCT_gallic_displacement_crisis
-			every_owned_state = {
-				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
-				add_resistance = 10
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_gallic_settlement } }
+					set_country_flag = VCT_herald_recorded_gallic_settlement
+					set_country_flag = VCT_herald_crown_gallic_settlement
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.15
+				}
 			}
 		}
 	}
 
-	focus = {
-		id = VCT_gallic_displacement_relief
-		icon = GFX_goal_generic_national_unity
-		x = 9
-		y = 7
-		cost = 6
-		prerequisite = { focus = VCT_gallic_displacement_decree }
-		available = { has_idea = VCT_gallic_displacement_crisis }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 8 }
-		completion_reward = {
-			add_political_power = -25
-			remove_ideas = VCT_gallic_displacement_crisis
-			add_stability = 0.01
-			every_owned_state = {
-				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
-				add_compliance = 5
-			}
-		}
-	}
+
 
 	focus = {
 		id = VCT_gallic_civil_administration
 		icon = GFX_focus_generic_road_investment
-		x = 13
+		x = 22
 		y = 5
-		cost = 6
-		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
+		cost = 3
+		prerequisite = { focus = VCT_gallic_settlement }
 		available = { VCT_gallic_postwar_available = yes }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -376,535 +804,306 @@ focus_tree = {
 				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
 				add_compliance = 10
 			}
-		}
-	}
-
-	focus = {
-		id = VCT_gallic_disarmament
-		icon = GFX_goal_generic_national_unity
-		x = 15
-		y = 9
-		cost = 6
-		prerequisite = { focus = VCT_gallic_public_order_review }
-		available = { VCT_gallic_postwar_available = yes }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 8 }
-		completion_reward = {
-			add_political_power = -25
-			every_owned_state = {
-				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
-				add_resistance = -5
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_gallic_civil_administration } }
+					set_country_flag = VCT_herald_recorded_gallic_civil_administration
+					set_country_flag = VCT_herald_crown_gallic_civil_administration
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.18
+				}
 			}
 		}
 	}
 
-	focus = {
-		id = VCT_gallic_parliament
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 14
-		cost = 6
-		prerequisite = { focus = VCT_gallic_language_guarantees }
-		available = { VCT_gallic_postwar_available = yes }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 8 }
-		completion_reward = {
-			add_ideas = VCT_gallic_parliamentary_dispute
-			add_political_power = -25
-			set_country_flag = VCT_gallic_parliamentary_seats
-			add_ideas = VCT_gallic_parliamentary_representation
-			every_owned_state = {
-				limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } }
-				add_compliance = 10
-			}
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_provincial_settlement
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 16
-		cost = 6
-		prerequisite = { focus = VCT_gallic_parliamentary_charter }
-		available = { VCT_gallic_postwar_available = yes VCT_gallic_regional_records_complete = yes NOT = { has_idea = VCT_gallic_displacement_crisis }
-			NOT = { any_owned_state = { VCT_gallic_initial_state = yes NOT = { is_core_of = ROOT } OR = { NOT = { is_controlled_by = ROOT } resistance > 24.99 compliance < 35 } } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 8 }
-		completion_reward = {
-			add_stability = 0.02
-			add_political_power = 25
-		}
-	}
+
 
 	# Gallic settlement expansion v0.9 — regional and civil administration.
-	focus = {
-		id = VCT_gallic_ceasefire_proclamation
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 4
-		cost = 5
-		prerequisite = { focus = VCT_gallic_settlement }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = 15
-			country_event = { id = victoria_gallic_admin.1 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_partition_recognition
-		icon = GFX_goal_generic_national_unity
-		x = 9
-		y = 5
-		cost = 6
-		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
-		available = { VCT_gallic_postwar_available = yes NOT = { VCT_gallic_all_initial_owned = yes } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 4 }
-		completion_reward = {
-			add_political_power = -25
-			set_country_flag = VCT_gallic_partition_recognised
-			country_event = { id = victoria_gallic_admin.2 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_end_of_empire
-		icon = GFX_goal_generic_national_unity
-		x = 17
-		y = 5
-		cost = 5
-		prerequisite = { focus = VCT_gallic_ceasefire_proclamation }
-		available = { VCT_gallic_postwar_available = yes OR = { NOT = { country_exists = LGL } AND = { country_exists = LGL LGL = { is_subject = yes } } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 4 }
-		completion_reward = {
-			add_political_power = 25
-			add_war_support = -0.02
-			set_country_flag = VCT_gallic_empire_defeat_declared
-			country_event = { id = victoria_gallic_admin.3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_provisional_budget
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 6
-		cost = 7
-		prerequisite = { focus = VCT_gallic_civil_administration }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -40
-			add_stability = -0.01
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_civil_police
-		icon = GFX_goal_generic_national_unity
-		x = 15
-		y = 7
-		cost = 8
-		prerequisite = { focus = VCT_gallic_provisional_budget }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -30
-			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 2 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_public_order_review
-		icon = GFX_goal_generic_national_unity
-		x = 15
-		y = 8
-		cost = 7
-		prerequisite = { focus = VCT_gallic_civil_police }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -20
-			if = { limit = { any_owned_state = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } resistance > 39.99 } } country_event = { id = victoria_gallic_admin.4 } }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_reconstruction_board
-		icon = GFX_focus_generic_road_investment
-		x = 11
-		y = 7
-		cost = 7
-		prerequisite = { focus = VCT_gallic_provisional_budget }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -30
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_public_services
-		icon = GFX_focus_generic_road_investment
-		x = 11
-		y = 8
-		cost = 8
-		prerequisite = { focus = VCT_gallic_reconstruction_board }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -30
-			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_compensation
-		icon = GFX_goal_generic_national_unity
-		x = 11
-		y = 9
-		cost = 8
-		prerequisite = { focus = VCT_gallic_public_services }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -40
-			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_regional_commission
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 10
-		cost = 6
-		prerequisite = { focus = VCT_gallic_disarmament }
-		prerequisite = { focus = VCT_gallic_compensation }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -25
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_14
-		icon = GFX_focus_generic_road_investment
-		x = 4
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 14 controls_state = 14 14 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			14 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_63
-		icon = GFX_focus_generic_road_investment
-		x = 6
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 63 controls_state = 63 63 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			63 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_64
-		icon = GFX_focus_generic_road_investment
-		x = 8
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 64 controls_state = 64 64 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			64 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_65
-		icon = GFX_focus_generic_road_investment
-		x = 10
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 65 controls_state = 65 65 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			65 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_66
-		icon = GFX_focus_generic_road_investment
-		x = 12
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 66 controls_state = 66 66 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			66 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_67
-		icon = GFX_focus_generic_road_investment
-		x = 14
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 67 controls_state = 67 67 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			67 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_68
-		icon = GFX_focus_generic_road_investment
-		x = 16
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 68 controls_state = 68 68 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			68 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_69
-		icon = GFX_focus_generic_road_investment
-		x = 18
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 69 controls_state = 69 69 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			69 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_70
-		icon = GFX_focus_generic_road_investment
-		x = 20
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 70 controls_state = 70 70 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			70 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_region_71
-		icon = GFX_focus_generic_road_investment
-		x = 22
-		y = 11
-		cost = 7
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes owns_state = 71 controls_state = 71 71 = { NOT = { is_core_of = ROOT } NOT = { has_state_flag = VCT_gallic_regional_record } } }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 7 }
-		completion_reward = {
-			add_political_power = -15
-			71 = { set_state_flag = VCT_gallic_regional_record add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_municipal_councils
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 12
-		cost = 8
-		prerequisite = { focus = VCT_gallic_regional_commission }
-		available = { VCT_gallic_postwar_available = yes VCT_gallic_regional_records_complete = yes }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -35
-			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_language_guarantees
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 13
-		cost = 7
-		prerequisite = { focus = VCT_gallic_municipal_councils }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -25
-			every_owned_state = { limit = { VCT_gallic_initial_state = yes is_controlled_by = ROOT NOT = { is_core_of = ROOT } } add_compliance = 3 }
-		}
-	}
 
-	focus = {
-		id = VCT_gallic_parliamentary_charter
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 15
-		cost = 8
-		prerequisite = { focus = VCT_gallic_parliament }
-		available = { VCT_gallic_postwar_available = yes  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		ai_will_do = { factor = 6 }
-		completion_reward = {
-			add_political_power = -50
-			remove_ideas = VCT_gallic_parliamentary_dispute
-			add_stability = 0.01
-		}
-	}
+
 
 	focus = {
 		id = VCT_gallic_ratify_settlement
-		icon = GFX_goal_generic_national_unity
-		x = 13
-		y = 17
-		cost = 8
-		prerequisite = { focus = VCT_gallic_provincial_settlement }
-		available = { VCT_gallic_postwar_available = yes VCT_gallic_regional_records_complete = yes NOT = { has_idea = VCT_gallic_displacement_crisis } NOT = { any_owned_state = { VCT_gallic_initial_state = yes NOT = { is_core_of = ROOT } OR = { NOT = { is_controlled_by = ROOT } resistance > 24.99 compliance < 35 } } } }
+		icon = GFX_goal_generic_improve_relations
+		x = 22
+		y = 6
+		cost = 2
+		prerequisite = { focus = VCT_gallic_civil_administration }
+
+		available = { VCT_gallic_postwar_available = yes VCT_basse_gaule_all_held = yes }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		ai_will_do = { factor = 6 }
 		completion_reward = {
-			add_political_power = 40
+			add_political_power = 10
 			remove_ideas = VCT_gallic_administration_burden
+			remove_ideas = VCT_gallic_parliamentary_dispute
 			set_country_flag = VCT_gallic_settlement_ratified
 			country_event = { id = victoria_gallic_admin.5 }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_gallic_ratify_settlement } }
+					set_country_flag = VCT_herald_recorded_gallic_ratify_settlement
+					set_country_flag = VCT_herald_crown_gallic_ratify_settlement
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.45
+				}
+			}
 		}
 	}
+
+
+	# Post-war Gallic scientific and industrial inheritance — R2.4
+
+    focus = {
+        id = VCT_recover_gallic_research
+        icon = GFX_goal_generic_scientific_exchange
+        x = 17
+        y = 6
+        cost = 6
+        prerequisite = { focus = VCT_royal_academy_laboratories }
+        prerequisite = { focus = VCT_gallic_settlement }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_recover_gallic_research } }
+            VCT_academy_gallic_access = yes
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_recover_gallic_research days = 2 } } }
+        ai_will_do = { factor = 5 }
+        completion_reward = {
+            add_ideas = VCT_gallic_scientific_legacy
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_recover_gallic_research } }
+                    set_country_flag = VCT_herald_recorded_recover_gallic_research
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_recover_gallic_research }
+                        set_country_flag = VCT_herald_parl_recover_gallic_research
+                    }
+                    else = { set_country_flag = VCT_herald_crown_recover_gallic_research }
+                    # Herald popup remains disabled; victoria_herald.9
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_gaulish_railway_engineering
+        icon = GFX_focus_generic_road_investment
+        x = 15
+        y = 7
+        cost = 6
+        prerequisite = { focus = VCT_recover_gallic_research }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_gaulish_railway_engineering } }
+            VCT_academy_gallic_access = yes
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_gaulish_railway_engineering days = 2 } } }
+        ai_will_do = { factor = 6 }
+        completion_reward = {
+            add_ideas = VCT_gaulish_railway_engineering_spirit
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_gaulish_railway_engineering } }
+                    set_country_flag = VCT_herald_recorded_gaulish_railway_engineering
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_gaulish_railway_engineering }
+                        set_country_flag = VCT_herald_parl_gaulish_railway_engineering
+                    }
+                    else = { set_country_flag = VCT_herald_crown_gaulish_railway_engineering }
+                    # Actor recorded; no Herald popup in R2.2.
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_laboratory_to_factory
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 19
+        y = 7
+        cost = 6
+        prerequisite = { focus = VCT_recover_gallic_research }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_laboratory_to_factory } }
+            
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_laboratory_to_factory days = 2 } } }
+        ai_will_do = { factor = 6 }
+        completion_reward = {
+            add_ideas = VCT_laboratory_to_factory_spirit
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_laboratory_to_factory } }
+                    set_country_flag = VCT_herald_recorded_laboratory_to_factory
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_laboratory_to_factory }
+                        set_country_flag = VCT_herald_parl_laboratory_to_factory
+                    }
+                    else = { set_country_flag = VCT_herald_crown_laboratory_to_factory }
+                    # Actor recorded; no Herald popup in R2.
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = VCT_gallic_imperial_arsenals
+        icon = GFX_goal_generic_construct_military
+        x = 17
+        y = 8
+        cost = 6
+        prerequisite = { focus = VCT_laboratory_to_factory }
+        prerequisite = { focus = VCT_gaulish_railway_engineering }
+        available = {
+            custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_gallic_imperial_arsenals } }
+            VCT_academy_gallic_access = yes
+        }
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_gallic_imperial_arsenals days = 2 } } }
+        ai_will_do = { factor = 6 }
+        completion_reward = {
+            add_ideas = VCT_gallic_imperial_arsenals_spirit
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_herald_recorded_gallic_imperial_arsenals } }
+                    set_country_flag = VCT_herald_recorded_gallic_imperial_arsenals
+                    if = {
+                        limit = { has_country_flag = VCT_tp_parl_gallic_imperial_arsenals }
+                        set_country_flag = VCT_herald_parl_gallic_imperial_arsenals
+                    }
+                    else = { set_country_flag = VCT_herald_crown_gallic_imperial_arsenals }
+                    # Actor recorded; no Herald popup in R2.2.
+                }
+            }
+        }
+    }
+
 
 	# III. MILITARY DEVELOPMENT
 
 	focus = {
 		id = VCT_military_development
 		icon = GFX_goal_generic_army_doctrines
-		x = 21
+		x = 26
 		y = 0
 		cost = 5
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_military_development } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_military_development days = 2 } } }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			army_experience = 10
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_military_development } }
+					set_country_flag = VCT_herald_recorded_military_development
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_military_development }
+						set_country_flag = VCT_herald_parl_military_development
+					}
+					else = { set_country_flag = VCT_herald_crown_military_development }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.46
+				}
+			}
 		}
 	}
 
 	focus = {
 		id = VCT_fredericks_reforms
-		icon = GFX_goal_generic_army_doctrines
-		x = 21
+		icon = GFX_focus_generic_military_mission
+		x = 26
 		y = 1
 		cost = 5
+
 		prerequisite = { focus = VCT_military_development }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_fredericks_reforms } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_fredericks_reforms days = 2 } } }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			army_experience = 15
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_fredericks_reforms } }
+					set_country_flag = VCT_herald_recorded_fredericks_reforms
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_fredericks_reforms }
+						set_country_flag = VCT_herald_parl_fredericks_reforms
+					}
+					else = { set_country_flag = VCT_herald_crown_fredericks_reforms }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.47
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_officer_academies
-		icon = GFX_goal_generic_army_doctrines
-		x = 21
+		icon = GFX_focus_generic_military_academy
+		x = 26
 		y = 2
 		cost = 6
+
 		prerequisite = { focus = VCT_fredericks_reforms }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_officer_academies } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_officer_academies days = 2 } } }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			army_experience = 20
 			add_command_power = 15
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_officer_academies } }
+					set_country_flag = VCT_herald_recorded_officer_academies
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_officer_academies }
+						set_country_flag = VCT_herald_parl_officer_academies
+					}
+					else = { set_country_flag = VCT_herald_crown_officer_academies }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.48
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_standing_army
-		icon = GFX_goal_generic_army_doctrines
-		x = 21
+		icon = GFX_focus_generic_advanced_military_studies
+		x = 26
 		y = 3
 		cost = 6
+
 		prerequisite = { focus = VCT_officer_academies }
 		available = {
+			custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_standing_army } }
 			has_idea = VCT_fredericks_military_reforms
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_standing_army days = 2 } } }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			if = {
@@ -916,136 +1115,255 @@ focus_tree = {
 					add_idea = VCT_focus_professional_army
 				}
 			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_standing_army } }
+					set_country_flag = VCT_herald_recorded_standing_army
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_standing_army }
+						set_country_flag = VCT_herald_parl_standing_army
+					}
+					else = { set_country_flag = VCT_herald_crown_standing_army }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.49
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_imperial_arsenals
-		icon = GFX_goal_generic_construct_military
-		x = 19
-		y = 4
+		icon = GFX_focus_generic_military_industry
+		x = 24
+		y = 2
 		cost = 6
-		prerequisite = { focus = VCT_standing_army }
+
+		prerequisite = { focus = VCT_fredericks_reforms }
 		available = {
+			custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_imperial_arsenals } }
 			any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT }
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_imperial_arsenals days = 2 } } }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 16 controls_state = 16 16 = { is_core_of = ROOT } }
+				16 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 20 controls_state = 20 20 = { is_core_of = ROOT } }
+				20 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
 			}
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_arsenals } }
+					set_country_flag = VCT_herald_recorded_imperial_arsenals
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_imperial_arsenals }
+						set_country_flag = VCT_herald_parl_imperial_arsenals
+					}
+					else = { set_country_flag = VCT_herald_crown_imperial_arsenals }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.50
 				}
 			}
 		}
 	}
 	focus = {
 		id = VCT_logistical_readiness
-		icon = GFX_goal_generic_army_doctrines
-		x = 21
-		y = 4
+		icon = GFX_focus_generic_supply_line
+		x = 28
+		y = 2
 		cost = 5
-		prerequisite = { focus = VCT_standing_army }
+
+		prerequisite = { focus = VCT_fredericks_reforms }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_logistical_readiness } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_logistical_readiness days = 2 } } }
 		ai_will_do = { factor = 6 }
 		completion_reward = {
-			army_experience = 15
-			add_command_power = 20
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = VCT }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_logistical_readiness } }
+					set_country_flag = VCT_herald_recorded_logistical_readiness
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_logistical_readiness }
+						set_country_flag = VCT_herald_parl_logistical_readiness
+					}
+					else = { set_country_flag = VCT_herald_crown_logistical_readiness }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.51
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_elite_corps
-		icon = GFX_goal_generic_army_doctrines
-		x = 23
+		icon = GFX_goal_generic_special_forces
+		x = 24
 		y = 4
 		cost = 5
+
 		prerequisite = { focus = VCT_standing_army }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_elite_corps } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_elite_corps days = 2 } } }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
 			army_experience = 20
+			add_command_power = 10
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_elite_corps } }
+					set_country_flag = VCT_herald_recorded_elite_corps
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_elite_corps }
+						set_country_flag = VCT_herald_parl_elite_corps
+					}
+					else = { set_country_flag = VCT_herald_crown_elite_corps }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.52
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_continental_readiness
-		icon = GFX_goal_generic_army_doctrines
-		x = 21
-		y = 5
+		icon = GFX_focus_generic_army_attack
+		x = 28
+		y = 4
 		cost = 5
-		prerequisite = { focus = VCT_logistical_readiness }
-		prerequisite = { focus = VCT_elite_corps }
+		prerequisite = { focus = VCT_standing_army }
+		prerequisite = { focus = VCT_army_field_services }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_continental_readiness } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_continental_readiness days = 2 } } }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
-			add_war_support = 0.03
+			army_experience = 15
 			add_command_power = 10
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_continental_readiness } }
+					set_country_flag = VCT_herald_recorded_continental_readiness
+					if = {
+						limit = { has_country_flag = VCT_tp_parl_continental_readiness }
+						set_country_flag = VCT_herald_parl_continental_readiness
+					}
+					else = { set_country_flag = VCT_herald_crown_continental_readiness }
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.53
+				}
+			}
 		}
 	}
+	focus = {
+		id = VCT_field_artillery_programme
+		icon = GFX_goal_generic_army_artillery2
+		x = 24
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_imperial_arsenals }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_field_artillery_programme } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_field_artillery_programme days = 2 } } }
+		ai_will_do = { factor = 6 modifier = { factor = 2 has_war = yes } }
+		completion_reward = {
+			add_tech_bonus = { name = VCT_field_artillery_programme bonus = 0.5 uses = 1 category = artillery }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_field_artillery_programme } }
+					set_country_flag = VCT_herald_recorded_field_artillery_programme
+					if = { limit = { has_country_flag = VCT_tp_parl_field_artillery_programme } set_country_flag = VCT_herald_parl_field_artillery_programme }
+					else = { set_country_flag = VCT_herald_crown_field_artillery_programme }
+					# Herald popup remains disabled; victoria_herald.72
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VCT_army_field_services
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 28
+		y = 3
+		cost = 6
+		prerequisite = { focus = VCT_logistical_readiness }
+		available = { custom_trigger_tooltip = { tooltip = VCT_tp_reserved_tt NOT = { has_country_flag = VCT_tp_parl_army_field_services } } }
+		select_effect = { hidden_effect = { set_country_flag = { flag = VCT_tp_native_army_field_services days = 2 } } }
+		ai_will_do = { factor = 6 modifier = { factor = 2 has_war = yes } }
+		completion_reward = {
+			add_tech_bonus = { name = VCT_army_field_services bonus = 0.5 uses = 1 category = support_tech }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_army_field_services } }
+					set_country_flag = VCT_herald_recorded_army_field_services
+					if = { limit = { has_country_flag = VCT_tp_parl_army_field_services } set_country_flag = VCT_herald_parl_army_field_services }
+					else = { set_country_flag = VCT_herald_crown_army_field_services }
+					# Herald popup remains disabled; victoria_herald.73
+				}
+			}
+		}
+	}
+
 	# IV. IMPERIAL RELATIONS
 
 	focus = {
 		id = VCT_imperial_foreign_policy
 		icon = GFX_goal_generic_improve_relations
-		x = 31
+		x = 36
 		y = 0
 		cost = 5
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_political_power = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_foreign_policy } }
+					set_country_flag = VCT_herald_recorded_imperial_foreign_policy
+					set_country_flag = VCT_herald_crown_imperial_foreign_policy
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.54
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_crown_and_parliament
 		icon = GFX_goal_generic_national_unity
-		x = 29
+		x = 34
 		y = 1
 		cost = 5
 		prerequisite = { focus = VCT_imperial_foreign_policy }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
 			add_political_power = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_crown_and_parliament } }
+					set_country_flag = VCT_herald_recorded_crown_and_parliament
+					set_country_flag = VCT_herald_crown_crown_and_parliament
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.55
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_relations_leithanien
 		icon = GFX_goal_generic_improve_relations
-		x = 33
+		x = 38
 		y = 1
 		cost = 5
 		prerequisite = { focus = VCT_imperial_foreign_policy }
@@ -1059,12 +1377,20 @@ focus_tree = {
 		completion_reward = {
 			add_opinion_modifier = { target = LTH modifier = VCT_focus_diplomatic_outreach }
 			LTH = { add_opinion_modifier = { target = VCT modifier = VCT_focus_diplomatic_outreach } }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_relations_leithanien } }
+					set_country_flag = VCT_herald_recorded_relations_leithanien
+					set_country_flag = VCT_herald_crown_relations_leithanien
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.56
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_relations_ursus
 		icon = GFX_goal_generic_improve_relations
-		x = 35
+		x = 40
 		y = 1
 		cost = 5
 		prerequisite = { focus = VCT_imperial_foreign_policy }
@@ -1078,12 +1404,20 @@ focus_tree = {
 		completion_reward = {
 			add_opinion_modifier = { target = URS modifier = VCT_focus_diplomatic_outreach }
 			URS = { add_opinion_modifier = { target = VCT modifier = VCT_focus_diplomatic_outreach } }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_relations_ursus } }
+					set_country_flag = VCT_herald_recorded_relations_ursus
+					set_country_flag = VCT_herald_crown_relations_ursus
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.57
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_convene_parliament
 		icon = GFX_goal_generic_national_unity
-		x = 29
+		x = 34
 		y = 2
 		cost = 5
 		prerequisite = { focus = VCT_crown_and_parliament }
@@ -1091,12 +1425,20 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 35
 			add_stability = 0.01
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_convene_parliament } }
+					set_country_flag = VCT_herald_recorded_convene_parliament
+					set_country_flag = VCT_herald_crown_convene_parliament
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.58
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_imperial_consensus
-		icon = GFX_goal_generic_national_unity
-		x = 29
+		icon = GFX_goal_generic_improve_relations
+		x = 34
 		y = 3
 		cost = 6
 		prerequisite = { focus = VCT_convene_parliament }
@@ -1116,24 +1458,40 @@ focus_tree = {
 					add_idea = VCT_focus_parliament_consensus
 				}
 			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_imperial_consensus } }
+					set_country_flag = VCT_herald_recorded_imperial_consensus
+					set_country_flag = VCT_herald_crown_imperial_consensus
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.59
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_royal_land_question
 		icon = GFX_goal_generic_national_unity
-		x = 29
+		x = 34
 		y = 4
 		cost = 5
 		prerequisite = { focus = VCT_imperial_consensus }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_political_power = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_royal_land_question } }
+					set_country_flag = VCT_herald_recorded_royal_land_question
+					set_country_flag = VCT_herald_crown_royal_land_question
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.60
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_charter_the_estates
 		icon = GFX_goal_generic_national_unity
-		x = 27
+		x = 32
 		y = 5
 		cost = 6
 		prerequisite = { focus = VCT_royal_land_question }
@@ -1154,12 +1512,20 @@ focus_tree = {
 					add_idea = VCT_focus_chartered_estates
 				}
 			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_charter_the_estates } }
+					set_country_flag = VCT_herald_recorded_charter_the_estates
+					set_country_flag = VCT_herald_crown_charter_the_estates
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.61
+				}
+			}
 		}
 	}
 	focus = {
 		id = VCT_reform_land_administration
 		icon = GFX_goal_generic_national_unity
-		x = 31
+		x = 36
 		y = 5
 		cost = 6
 		prerequisite = { focus = VCT_royal_land_question }
@@ -1181,6 +1547,14 @@ focus_tree = {
 				}
 			}
 			add_stability = -0.02
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = VCT_herald_recorded_reform_land_administration } }
+					set_country_flag = VCT_herald_recorded_reform_land_administration
+					set_country_flag = VCT_herald_crown_reform_land_administration
+					# v0.14.1 diagnostic: popup disabled; victoria_herald.62
+				}
+			}
 		}
 	}
 
@@ -1320,4 +1694,162 @@ focus_tree = {
 	# add_political_power = 25
 	# }
 	# }
+
+	# V. THREE POWERS — Royal oversight and independent ducal agenda
+
+    focus = {
+        id = VCT_royal_ducal_oversight
+        icon = GFX_goal_generic_national_unity
+        x = 36
+        y = 2
+        cost = 10
+        prerequisite = { focus = VCT_crown_and_parliament }
+        ai_will_do = { factor = 3 }
+        completion_reward = {
+            add_political_power = -25
+            add_to_variable = { VCT_tp_influence = -5 }
+            set_country_flag = VCT_tp_oversight
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_royal_ducal_oversight } }
+        			set_country_flag = VCT_herald_recorded_royal_ducal_oversight
+        			set_country_flag = VCT_herald_crown_royal_ducal_oversight
+        			# v0.14.1 diagnostic: popup disabled; victoria_herald.63
+        		}
+        	}
+        }
+    }
+
+    focus = {
+        id = VCT_royal_ducal_compact
+        icon = GFX_goal_generic_improve_relations
+        x = 36
+        y = 3
+        cost = 10
+        prerequisite = { focus = VCT_royal_ducal_oversight }
+        ai_will_do = { factor = 3 }
+        completion_reward = {
+            add_political_power = -25
+            add_stability = 0.01
+            add_to_variable = { VCT_tp_influence = -5 }
+            set_country_flag = VCT_tp_compact
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_royal_ducal_compact } }
+        			set_country_flag = VCT_herald_recorded_royal_ducal_compact
+        			set_country_flag = VCT_herald_crown_royal_ducal_compact
+        			# v0.14.1 diagnostic: popup disabled; victoria_herald.64
+        		}
+        	}
+        }
+    }
+
+    focus = {
+        id = VCT_ducal_council
+        icon = GFX_goal_generic_national_unity
+        x = 46
+        y = 0
+        cost = 12
+
+        available = { custom_trigger_tooltip = { tooltip = VCT_tp_nobles_only_tt always = no } }
+        ai_will_do = { factor = 0 }
+        completion_reward = {
+            add_to_variable = { VCT_tp_influence = 5 }
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_ducal_council } }
+        			set_country_flag = VCT_herald_recorded_ducal_council
+        			set_country_flag = VCT_herald_duke_ducal_council
+        		}
+        	}
+        }
+    }
+
+    focus = {
+        id = VCT_ducal_estates
+        icon = GFX_goal_generic_national_unity
+        x = 44
+        y = 1
+        cost = 15
+        prerequisite = { focus = VCT_ducal_council }
+        available = { custom_trigger_tooltip = { tooltip = VCT_tp_nobles_only_tt always = no } }
+        ai_will_do = { factor = 0 }
+        completion_reward = {
+            add_to_variable = { VCT_tp_influence = 5 }
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_ducal_estates } }
+        			set_country_flag = VCT_herald_recorded_ducal_estates
+        			set_country_flag = VCT_herald_duke_ducal_estates
+        		}
+        	}
+        }
+    }
+
+    focus = {
+        id = VCT_ducal_investments
+        icon = GFX_goal_generic_construct_civ_factory
+        x = 44
+        y = 2
+        cost = 15
+        prerequisite = { focus = VCT_ducal_estates }
+        available = { custom_trigger_tooltip = { tooltip = VCT_tp_nobles_only_tt always = no } }
+        ai_will_do = { factor = 0 }
+        completion_reward = {
+            add_to_variable = { VCT_tp_influence = 3 }
+            add_ideas = VCT_tp_noble_investment
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_ducal_investments } }
+        			set_country_flag = VCT_herald_recorded_ducal_investments
+        			set_country_flag = VCT_herald_duke_ducal_investments
+        		}
+        	}
+        }
+    }
+
+    focus = {
+        id = VCT_ducal_lobby
+        icon = GFX_goal_generic_national_unity
+        x = 48
+        y = 1
+        cost = 15
+        prerequisite = { focus = VCT_ducal_council }
+        available = { custom_trigger_tooltip = { tooltip = VCT_tp_nobles_only_tt always = no } }
+        ai_will_do = { factor = 0 }
+        completion_reward = {
+            add_to_variable = { VCT_tp_influence = 7 }
+            add_ideas = VCT_tp_noble_lobby
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_ducal_lobby } }
+        			set_country_flag = VCT_herald_recorded_ducal_lobby
+        			set_country_flag = VCT_herald_duke_ducal_lobby
+        		}
+        	}
+        }
+    }
+
+    focus = {
+        id = VCT_ducal_spoils
+        icon = GFX_goal_generic_national_unity
+        x = 46
+        y = 3
+        cost = 18
+        prerequisite = { focus = VCT_ducal_investments }
+        prerequisite = { focus = VCT_ducal_lobby }
+        available = { custom_trigger_tooltip = { tooltip = VCT_tp_nobles_only_tt always = no } }
+        ai_will_do = { factor = 0 }
+        completion_reward = {
+            add_to_variable = { VCT_tp_influence = 5 }
+            add_ideas = VCT_tp_noble_spoils
+        	hidden_effect = {
+        		if = {
+        			limit = { NOT = { has_country_flag = VCT_herald_recorded_ducal_spoils } }
+        			set_country_flag = VCT_herald_recorded_ducal_spoils
+        			set_country_flag = VCT_herald_duke_ducal_spoils
+        		}
+        	}
+        }
+    }
 }

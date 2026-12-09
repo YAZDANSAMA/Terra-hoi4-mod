@@ -51,7 +51,7 @@ autonomy_state = {
 				has_dlc = "No Step Back"
 			}
 		}
-		OVERLORD = { has_government = fascism }
+		OVERLORD = { OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy } }
 		if = {
 			limit = { has_dlc = "Waking the Tiger" }
 			NOT = { OVERLORD = { original_tag = JAP } }

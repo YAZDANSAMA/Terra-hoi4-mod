@@ -494,6 +494,14 @@ guiTypes = {
 				spriteType ="GFX_terra_event_top_bg_wide"
 			}			
 		
+			iconType = {
+				name ="event_picture"
+				spriteType = "GFX_report_event_001"
+				position = { x = 5 y = 686 }
+				Orientation = "UPPER_LEFT"
+				alwaystransparent = yes				
+			}
+
 			instantTextBoxType = {
 				name = "Title"
 				position = { x = 14 y = 70 }
@@ -558,13 +566,6 @@ guiTypes = {
 				spriteType ="GFX_terra_event_bottom_bg_wide"
 			}
 
-			iconType = {
-				name ="event_picture"
-				spriteType = "GFX_report_event_001"
-				position = { x = 5 y = 5 }
-				Orientation = "UPPER_LEFT"
-				alwaystransparent = yes				
-			}
 
 			iconType = {
 				name ="event_pic_clip"

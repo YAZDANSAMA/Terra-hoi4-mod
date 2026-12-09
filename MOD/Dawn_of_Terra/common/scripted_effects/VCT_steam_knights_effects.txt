@@ -1,0 +1,80 @@
+# Country scope. One-time dispatch; log records the request, not verified engine deployment.
+VCT_mobilize_steam_knights = {
+    if = {
+        limit = {
+            VCT_steam_knight_home_states_safe = yes
+            NOT = { has_country_flag = VCT_steam_knights_dispatched }
+        }
+        set_country_flag = VCT_steam_knights_dispatched
+        set_technology = { VCT_steam_knight_mobilization = 1 popup = no }
+        division_template = {
+            name = "Steam Knight Detachment (7)"
+            is_locked = yes
+            force_allow_recruiting = no
+            division_cap = 6
+            priority = 2
+            regiments = { VCT_steam_knight_detachment_7 = { x = 0 y = 0 } }
+        }
+        division_template = {
+            name = "Steam Knight Detachment (8)"
+            is_locked = yes
+            force_allow_recruiting = no
+            division_cap = 1
+            priority = 2
+            regiments = { VCT_steam_knight_detachment_8 = { x = 0 y = 0 } }
+        }
+        1 = {
+            create_unit = {
+                division = "name = \"Leedshire Steam Knights\" division_template = \"Steam Knight Detachment (8)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 566
+                owner = VCT
+            }
+        }
+        15 = {
+            create_unit = {
+                division = "name = \"Kantia Steam Knights\" division_template = \"Steam Knight Detachment (7)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 720
+                owner = VCT
+            }
+        }
+        16 = {
+            create_unit = {
+                division = "name = \"Conor Steam Knights\" division_template = \"Steam Knight Detachment (7)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 722
+                owner = VCT
+            }
+        }
+        17 = {
+            create_unit = {
+                division = "name = \"Wendorset Steam Knights\" division_template = \"Steam Knight Detachment (7)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 200
+                owner = VCT
+            }
+        }
+        18 = {
+            create_unit = {
+                division = "name = \"Greater Londinium Steam Knights\" division_template = \"Steam Knight Detachment (7)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 114
+                owner = VCT
+            }
+        }
+        19 = {
+            create_unit = {
+                division = "name = \"Hornwell Steam Knights\" division_template = \"Steam Knight Detachment (7)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 2291
+                owner = VCT
+            }
+        }
+        20 = {
+            create_unit = {
+                division = "name = \"Londinium Steam Knights\" division_template = \"Steam Knight Detachment (7)\" start_experience_factor = 0.5 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+                prioritize_location = 5941
+                owner = VCT
+            }
+        }
+        log = "DOT SK1: requested seven Steam Knight detachments, nominal 50 operators and 50 suits. Verify actual map units and equipment."
+    }
+    else = {
+        log = "DOT SK1: mobilization not dispatched; unsafe home state or prior dispatch."
+    }
+}

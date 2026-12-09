@@ -1,0 +1,12 @@
+terra_gallic_diaspora_can_housing = {
+    has_country_flag = terra_gallic_diaspora_active
+    check_variable = { dot_gallic_stage = 0 }
+}
+terra_gallic_diaspora_can_health = {
+    has_country_flag = terra_gallic_diaspora_active
+    check_variable = { dot_gallic_stage = 1 }
+}
+terra_gallic_diaspora_can_employment = {
+    has_country_flag = terra_gallic_diaspora_active
+    check_variable = { dot_gallic_stage = 2 }
+}

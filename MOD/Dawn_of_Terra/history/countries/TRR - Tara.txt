@@ -1,4 +1,4 @@
-# Boot-safe minimal history for Tara
+# Kingdom of Tara — constituent kingdom under the Victorian Crown
 capital = 73
 
 
@@ -10,7 +10,7 @@ set_technology = {
 }
 recruit_character = TRR_interim_leader
 VCT = {
-    puppet = TRR
+    set_autonomy = { target = TRR autonomy_state = autonomy_terra_taran_kingdom freedom_level = 0.11 end_wars = no end_civil_wars = no }
 }
 
 set_politics = {

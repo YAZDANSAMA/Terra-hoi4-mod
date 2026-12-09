@@ -1,0 +1,32 @@
+
+is_enemy_ideology = {
+	OR = {
+		AND = {
+			has_government = revolutionary
+			ROOT = {
+				OR = {
+					OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy }
+					OR = { has_government = social_democracy has_government = classical_liberalism has_government = technocracy }
+				}
+			}
+		}
+		AND = {
+			OR = { has_government = social_democracy has_government = classical_liberalism has_government = technocracy }
+			ROOT = {
+				OR = {
+					has_government = revolutionary
+					OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy }
+				}
+			}
+		}
+		AND = {
+			OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy }
+			ROOT = {
+				OR = {
+					OR = { has_government = social_democracy has_government = classical_liberalism has_government = technocracy }
+					has_government = revolutionary
+				}
+			}
+		}
+	}
+}

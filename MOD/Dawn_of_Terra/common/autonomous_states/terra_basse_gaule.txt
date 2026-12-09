@@ -1,0 +1,40 @@
+# Technical subject representation of a constituent kingdom; not a colony in lore.
+autonomy_state = {
+    id = autonomy_terra_constituent_kingdom
+    is_puppet = yes
+    use_overlord_color = yes
+    min_freedom_level = 0.10
+    manpower_influence = 0.0
+    rule = {
+        desc = RULE_DESC_IS_A_SUBJECT
+        can_not_declare_war = yes
+        can_decline_call_to_war = no
+        units_deployed_to_overlord = no
+        can_be_spymaster = no
+        contributes_operatives = no
+        can_create_collaboration_government = no
+    }
+    modifier = {
+        cic_to_overlord_factor = 0.60
+        mic_to_overlord_factor = 0.80
+        # Documented autonomy modifier; actual resource split must be verified in 1.20.1.
+        resources_to_overlord_factor = 0.80
+        autonomy_manpower_share = 0.0
+        can_master_build_for_us = 1
+        autonomy_gain_global_factor = -1.0
+        peace_score_ratio_transferred_to_overlord = 1.0
+    }
+    ai_subject_wants_higher = { factor = 0 }
+    ai_overlord_wants_lower = { factor = 0 }
+    ai_overlord_wants_garrison = { always = no }
+    allowed = {
+        original_tag = BGL
+        has_country_flag = BGL_imperial_charter
+        OR = {
+            is_subject = no
+            is_subject_of = VCT
+        }
+    }
+    can_take_level = { always = no }
+    can_lose_level = { always = no }
+}

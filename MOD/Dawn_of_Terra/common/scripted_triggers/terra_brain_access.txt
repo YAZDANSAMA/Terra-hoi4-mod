@@ -8,13 +8,927 @@ terra_brain_access_participant = {
 
 # Current country is host/actor. GUEST is an explicit registry tag, so the check
 # does not depend on ROOT/FROM in startup, daily or scripted-effect callers.
-terra_brain_access_pair_eligible = {
+# Explicit country scopes: no parameter expansion at load time.
+terra_brain_access_pair_eligible_AGI = {
     terra_brain_access_participant = yes
-    NOT = { tag = $GUEST$ }
-    NOT = { has_war_with = $GUEST$ }
-    $GUEST$ = { terra_brain_access_participant = yes }
+    NOT = { tag = AGI }
+    NOT = { has_war_with = AGI }
+    AGI = { terra_brain_access_participant = yes }
     # The player's country can host an AI co-belligerent as well as receive
     # access. Two human countries keep their normal diplomatic choices.
-    OR = { is_ai = yes $GUEST$ = { is_ai = yes } }
-    any_enemy_country = { has_war_with = $GUEST$ }
+    OR = { is_ai = yes AGI = { is_ai = yes } }
+    any_enemy_country = { has_war_with = AGI }
+}
+
+terra_brain_access_pair_eligible_BLV = {
+    terra_brain_access_participant = yes
+    NOT = { tag = BLV }
+    NOT = { has_war_with = BLV }
+    BLV = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes BLV = { is_ai = yes } }
+    any_enemy_country = { has_war_with = BLV }
+}
+
+terra_brain_access_pair_eligible_CLM = {
+    terra_brain_access_participant = yes
+    NOT = { tag = CLM }
+    NOT = { has_war_with = CLM }
+    CLM = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes CLM = { is_ai = yes } }
+    any_enemy_country = { has_war_with = CLM }
+}
+
+terra_brain_access_pair_eligible_D01 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D01 }
+    NOT = { has_war_with = D01 }
+    D01 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D01 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D01 }
+}
+
+terra_brain_access_pair_eligible_D02 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D02 }
+    NOT = { has_war_with = D02 }
+    D02 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D02 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D02 }
+}
+
+terra_brain_access_pair_eligible_D03 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D03 }
+    NOT = { has_war_with = D03 }
+    D03 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D03 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D03 }
+}
+
+terra_brain_access_pair_eligible_D04 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D04 }
+    NOT = { has_war_with = D04 }
+    D04 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D04 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D04 }
+}
+
+terra_brain_access_pair_eligible_D05 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D05 }
+    NOT = { has_war_with = D05 }
+    D05 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D05 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D05 }
+}
+
+terra_brain_access_pair_eligible_D06 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D06 }
+    NOT = { has_war_with = D06 }
+    D06 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D06 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D06 }
+}
+
+terra_brain_access_pair_eligible_D07 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D07 }
+    NOT = { has_war_with = D07 }
+    D07 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D07 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D07 }
+}
+
+terra_brain_access_pair_eligible_D08 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D08 }
+    NOT = { has_war_with = D08 }
+    D08 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D08 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D08 }
+}
+
+terra_brain_access_pair_eligible_D09 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D09 }
+    NOT = { has_war_with = D09 }
+    D09 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D09 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D09 }
+}
+
+terra_brain_access_pair_eligible_D10 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D10 }
+    NOT = { has_war_with = D10 }
+    D10 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D10 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D10 }
+}
+
+terra_brain_access_pair_eligible_D11 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D11 }
+    NOT = { has_war_with = D11 }
+    D11 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D11 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D11 }
+}
+
+terra_brain_access_pair_eligible_D12 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D12 }
+    NOT = { has_war_with = D12 }
+    D12 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D12 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D12 }
+}
+
+terra_brain_access_pair_eligible_D13 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D13 }
+    NOT = { has_war_with = D13 }
+    D13 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D13 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D13 }
+}
+
+terra_brain_access_pair_eligible_D14 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D14 }
+    NOT = { has_war_with = D14 }
+    D14 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D14 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D14 }
+}
+
+terra_brain_access_pair_eligible_D15 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D15 }
+    NOT = { has_war_with = D15 }
+    D15 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D15 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D15 }
+}
+
+terra_brain_access_pair_eligible_D16 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D16 }
+    NOT = { has_war_with = D16 }
+    D16 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D16 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D16 }
+}
+
+terra_brain_access_pair_eligible_D17 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D17 }
+    NOT = { has_war_with = D17 }
+    D17 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D17 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D17 }
+}
+
+terra_brain_access_pair_eligible_D18 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D18 }
+    NOT = { has_war_with = D18 }
+    D18 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D18 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D18 }
+}
+
+terra_brain_access_pair_eligible_D19 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D19 }
+    NOT = { has_war_with = D19 }
+    D19 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D19 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D19 }
+}
+
+terra_brain_access_pair_eligible_D20 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D20 }
+    NOT = { has_war_with = D20 }
+    D20 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D20 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D20 }
+}
+
+terra_brain_access_pair_eligible_D21 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D21 }
+    NOT = { has_war_with = D21 }
+    D21 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D21 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D21 }
+}
+
+terra_brain_access_pair_eligible_D22 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D22 }
+    NOT = { has_war_with = D22 }
+    D22 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D22 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D22 }
+}
+
+terra_brain_access_pair_eligible_D23 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D23 }
+    NOT = { has_war_with = D23 }
+    D23 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D23 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D23 }
+}
+
+terra_brain_access_pair_eligible_D24 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D24 }
+    NOT = { has_war_with = D24 }
+    D24 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D24 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D24 }
+}
+
+terra_brain_access_pair_eligible_D25 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D25 }
+    NOT = { has_war_with = D25 }
+    D25 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D25 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D25 }
+}
+
+terra_brain_access_pair_eligible_D26 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D26 }
+    NOT = { has_war_with = D26 }
+    D26 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D26 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D26 }
+}
+
+terra_brain_access_pair_eligible_D27 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D27 }
+    NOT = { has_war_with = D27 }
+    D27 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D27 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D27 }
+}
+
+terra_brain_access_pair_eligible_D28 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D28 }
+    NOT = { has_war_with = D28 }
+    D28 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D28 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D28 }
+}
+
+terra_brain_access_pair_eligible_D29 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D29 }
+    NOT = { has_war_with = D29 }
+    D29 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D29 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D29 }
+}
+
+terra_brain_access_pair_eligible_D30 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D30 }
+    NOT = { has_war_with = D30 }
+    D30 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D30 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D30 }
+}
+
+terra_brain_access_pair_eligible_D31 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D31 }
+    NOT = { has_war_with = D31 }
+    D31 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D31 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D31 }
+}
+
+terra_brain_access_pair_eligible_D32 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D32 }
+    NOT = { has_war_with = D32 }
+    D32 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D32 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D32 }
+}
+
+terra_brain_access_pair_eligible_D33 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D33 }
+    NOT = { has_war_with = D33 }
+    D33 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D33 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D33 }
+}
+
+terra_brain_access_pair_eligible_D34 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D34 }
+    NOT = { has_war_with = D34 }
+    D34 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D34 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D34 }
+}
+
+terra_brain_access_pair_eligible_D35 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D35 }
+    NOT = { has_war_with = D35 }
+    D35 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D35 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D35 }
+}
+
+terra_brain_access_pair_eligible_D36 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D36 }
+    NOT = { has_war_with = D36 }
+    D36 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D36 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D36 }
+}
+
+terra_brain_access_pair_eligible_D37 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D37 }
+    NOT = { has_war_with = D37 }
+    D37 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D37 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D37 }
+}
+
+terra_brain_access_pair_eligible_D38 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D38 }
+    NOT = { has_war_with = D38 }
+    D38 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D38 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D38 }
+}
+
+terra_brain_access_pair_eligible_D39 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D39 }
+    NOT = { has_war_with = D39 }
+    D39 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D39 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D39 }
+}
+
+terra_brain_access_pair_eligible_D40 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D40 }
+    NOT = { has_war_with = D40 }
+    D40 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D40 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D40 }
+}
+
+terra_brain_access_pair_eligible_D41 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D41 }
+    NOT = { has_war_with = D41 }
+    D41 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D41 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D41 }
+}
+
+terra_brain_access_pair_eligible_D42 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D42 }
+    NOT = { has_war_with = D42 }
+    D42 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D42 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D42 }
+}
+
+terra_brain_access_pair_eligible_D43 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D43 }
+    NOT = { has_war_with = D43 }
+    D43 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D43 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D43 }
+}
+
+terra_brain_access_pair_eligible_D44 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D44 }
+    NOT = { has_war_with = D44 }
+    D44 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D44 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D44 }
+}
+
+terra_brain_access_pair_eligible_D45 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D45 }
+    NOT = { has_war_with = D45 }
+    D45 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D45 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D45 }
+}
+
+terra_brain_access_pair_eligible_D46 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D46 }
+    NOT = { has_war_with = D46 }
+    D46 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D46 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D46 }
+}
+
+terra_brain_access_pair_eligible_D47 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D47 }
+    NOT = { has_war_with = D47 }
+    D47 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D47 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D47 }
+}
+
+terra_brain_access_pair_eligible_D48 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D48 }
+    NOT = { has_war_with = D48 }
+    D48 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D48 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D48 }
+}
+
+terra_brain_access_pair_eligible_D49 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D49 }
+    NOT = { has_war_with = D49 }
+    D49 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D49 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D49 }
+}
+
+terra_brain_access_pair_eligible_D50 = {
+    terra_brain_access_participant = yes
+    NOT = { tag = D50 }
+    NOT = { has_war_with = D50 }
+    D50 = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes D50 = { is_ai = yes } }
+    any_enemy_country = { has_war_with = D50 }
+}
+
+terra_brain_access_pair_eligible_FCL = {
+    terra_brain_access_participant = yes
+    NOT = { tag = FCL }
+    NOT = { has_war_with = FCL }
+    FCL = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes FCL = { is_ai = yes } }
+    any_enemy_country = { has_war_with = FCL }
+}
+
+terra_brain_access_pair_eligible_GRM = {
+    terra_brain_access_participant = yes
+    NOT = { tag = GRM }
+    NOT = { has_war_with = GRM }
+    GRM = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes GRM = { is_ai = yes } }
+    any_enemy_country = { has_war_with = GRM }
+}
+
+terra_brain_access_pair_eligible_HGN = {
+    terra_brain_access_participant = yes
+    NOT = { tag = HGN }
+    NOT = { has_war_with = HGN }
+    HGN = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes HGN = { is_ai = yes } }
+    any_enemy_country = { has_war_with = HGN }
+}
+
+terra_brain_access_pair_eligible_HGS = {
+    terra_brain_access_participant = yes
+    NOT = { tag = HGS }
+    NOT = { has_war_with = HGS }
+    HGS = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes HGS = { is_ai = yes } }
+    any_enemy_country = { has_war_with = HGS }
+}
+
+terra_brain_access_pair_eligible_HSS = {
+    terra_brain_access_participant = yes
+    NOT = { tag = HSS }
+    NOT = { has_war_with = HSS }
+    HSS = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes HSS = { is_ai = yes } }
+    any_enemy_country = { has_war_with = HSS }
+}
+
+terra_brain_access_pair_eligible_HTR = {
+    terra_brain_access_participant = yes
+    NOT = { tag = HTR }
+    NOT = { has_war_with = HTR }
+    HTR = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes HTR = { is_ai = yes } }
+    any_enemy_country = { has_war_with = HTR }
+}
+
+terra_brain_access_pair_eligible_IBR = {
+    terra_brain_access_participant = yes
+    NOT = { tag = IBR }
+    NOT = { has_war_with = IBR }
+    IBR = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes IBR = { is_ai = yes } }
+    any_enemy_country = { has_war_with = IBR }
+}
+
+terra_brain_access_pair_eligible_KJG = {
+    terra_brain_access_participant = yes
+    NOT = { tag = KJG }
+    NOT = { has_war_with = KJG }
+    KJG = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes KJG = { is_ai = yes } }
+    any_enemy_country = { has_war_with = KJG }
+}
+
+terra_brain_access_pair_eligible_KTH = {
+    terra_brain_access_participant = yes
+    NOT = { tag = KTH }
+    NOT = { has_war_with = KTH }
+    KTH = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes KTH = { is_ai = yes } }
+    any_enemy_country = { has_war_with = KTH }
+}
+
+terra_brain_access_pair_eligible_KZD = {
+    terra_brain_access_participant = yes
+    NOT = { tag = KZD }
+    NOT = { has_war_with = KZD }
+    KZD = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes KZD = { is_ai = yes } }
+    any_enemy_country = { has_war_with = KZD }
+}
+
+terra_brain_access_pair_eligible_KZM = {
+    terra_brain_access_participant = yes
+    NOT = { tag = KZM }
+    NOT = { has_war_with = KZM }
+    KZM = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes KZM = { is_ai = yes } }
+    any_enemy_country = { has_war_with = KZM }
+}
+
+terra_brain_access_pair_eligible_LGL = {
+    terra_brain_access_participant = yes
+    NOT = { tag = LGL }
+    NOT = { has_war_with = LGL }
+    LGL = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes LGL = { is_ai = yes } }
+    any_enemy_country = { has_war_with = LGL }
+}
+
+terra_brain_access_pair_eligible_LTH = {
+    terra_brain_access_participant = yes
+    NOT = { tag = LTH }
+    NOT = { has_war_with = LTH }
+    LTH = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes LTH = { is_ai = yes } }
+    any_enemy_country = { has_war_with = LTH }
+}
+
+terra_brain_access_pair_eligible_LTR = {
+    terra_brain_access_participant = yes
+    NOT = { tag = LTR }
+    NOT = { has_war_with = LTR }
+    LTR = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes LTR = { is_ai = yes } }
+    any_enemy_country = { has_war_with = LTR }
+}
+
+terra_brain_access_pair_eligible_MNS = {
+    terra_brain_access_participant = yes
+    NOT = { tag = MNS }
+    NOT = { has_war_with = MNS }
+    MNS = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes MNS = { is_ai = yes } }
+    any_enemy_country = { has_war_with = MNS }
+}
+
+terra_brain_access_pair_eligible_MSN = {
+    terra_brain_access_participant = yes
+    NOT = { tag = MSN }
+    NOT = { has_war_with = MSN }
+    MSN = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes MSN = { is_ai = yes } }
+    any_enemy_country = { has_war_with = MSN }
+}
+
+terra_brain_access_pair_eligible_PLM = {
+    terra_brain_access_participant = yes
+    NOT = { tag = PLM }
+    NOT = { has_war_with = PLM }
+    PLM = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes PLM = { is_ai = yes } }
+    any_enemy_country = { has_war_with = PLM }
+}
+
+terra_brain_access_pair_eligible_PSE = {
+    terra_brain_access_participant = yes
+    NOT = { tag = PSE }
+    NOT = { has_war_with = PSE }
+    PSE = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes PSE = { is_ai = yes } }
+    any_enemy_country = { has_war_with = PSE }
+}
+
+terra_brain_access_pair_eligible_RMB = {
+    terra_brain_access_participant = yes
+    NOT = { tag = RMB }
+    NOT = { has_war_with = RMB }
+    RMB = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes RMB = { is_ai = yes } }
+    any_enemy_country = { has_war_with = RMB }
+}
+
+terra_brain_access_pair_eligible_SCW = {
+    terra_brain_access_participant = yes
+    NOT = { tag = SCW }
+    NOT = { has_war_with = SCW }
+    SCW = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes SCW = { is_ai = yes } }
+    any_enemy_country = { has_war_with = SCW }
+}
+
+terra_brain_access_pair_eligible_SGN = {
+    terra_brain_access_participant = yes
+    NOT = { tag = SGN }
+    NOT = { has_war_with = SGN }
+    SGN = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes SGN = { is_ai = yes } }
+    any_enemy_country = { has_war_with = SGN }
+}
+
+terra_brain_access_pair_eligible_SIS = {
+    terra_brain_access_participant = yes
+    NOT = { tag = SIS }
+    NOT = { has_war_with = SIS }
+    SIS = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes SIS = { is_ai = yes } }
+    any_enemy_country = { has_war_with = SIS }
+}
+
+terra_brain_access_pair_eligible_SMN = {
+    terra_brain_access_participant = yes
+    NOT = { tag = SMN }
+    NOT = { has_war_with = SMN }
+    SMN = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes SMN = { is_ai = yes } }
+    any_enemy_country = { has_war_with = SMN }
+}
+
+terra_brain_access_pair_eligible_SRC = {
+    terra_brain_access_participant = yes
+    NOT = { tag = SRC }
+    NOT = { has_war_with = SRC }
+    SRC = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes SRC = { is_ai = yes } }
+    any_enemy_country = { has_war_with = SRC }
+}
+
+terra_brain_access_pair_eligible_TRR = {
+    terra_brain_access_participant = yes
+    NOT = { tag = TRR }
+    NOT = { has_war_with = TRR }
+    TRR = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes TRR = { is_ai = yes } }
+    any_enemy_country = { has_war_with = TRR }
+}
+
+terra_brain_access_pair_eligible_URS = {
+    terra_brain_access_participant = yes
+    NOT = { tag = URS }
+    NOT = { has_war_with = URS }
+    URS = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes URS = { is_ai = yes } }
+    any_enemy_country = { has_war_with = URS }
+}
+
+terra_brain_access_pair_eligible_VCT = {
+    terra_brain_access_participant = yes
+    NOT = { tag = VCT }
+    NOT = { has_war_with = VCT }
+    VCT = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes VCT = { is_ai = yes } }
+    any_enemy_country = { has_war_with = VCT }
+}
+
+terra_brain_access_pair_eligible_VNH = {
+    terra_brain_access_participant = yes
+    NOT = { tag = VNH }
+    NOT = { has_war_with = VNH }
+    VNH = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes VNH = { is_ai = yes } }
+    any_enemy_country = { has_war_with = VNH }
+}
+
+terra_brain_access_pair_eligible_VVA = {
+    terra_brain_access_participant = yes
+    NOT = { tag = VVA }
+    NOT = { has_war_with = VVA }
+    VVA = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes VVA = { is_ai = yes } }
+    any_enemy_country = { has_war_with = VVA }
+}
+
+terra_brain_access_pair_eligible_WSG = {
+    terra_brain_access_participant = yes
+    NOT = { tag = WSG }
+    NOT = { has_war_with = WSG }
+    WSG = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes WSG = { is_ai = yes } }
+    any_enemy_country = { has_war_with = WSG }
+}
+
+terra_brain_access_pair_eligible_YAN = {
+    terra_brain_access_participant = yes
+    NOT = { tag = YAN }
+    NOT = { has_war_with = YAN }
+    YAN = { terra_brain_access_participant = yes }
+    # The player's country can host an AI co-belligerent as well as receive
+    # access. Two human countries keep their normal diplomatic choices.
+    OR = { is_ai = yes YAN = { is_ai = yes } }
+    any_enemy_country = { has_war_with = YAN }
 }

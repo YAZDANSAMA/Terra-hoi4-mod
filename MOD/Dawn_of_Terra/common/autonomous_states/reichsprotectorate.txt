@@ -47,7 +47,7 @@ autonomy_state = {
 
 	allowed = {
 		has_dlc = "Death or Dishonor"
-		OVERLORD = { has_government = fascism }
+		OVERLORD = { OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy } }
 		if = {
 			limit = { has_dlc = "Waking the Tiger" }
 			NOT = { OVERLORD = { original_tag = JAP } }
@@ -61,11 +61,11 @@ autonomy_state = {
 
 			NOT = {
 				AND = {
-					OVERLORD = { has_government = fascism } 
+					OVERLORD = { OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy } } 
 					OVERLORD = { tag = CHI } 
 				}
 				AND = {
-					OVERLORD = { has_government = neutrality } 
+					OVERLORD = { has_government = monarchism } 
 					OVERLORD = { tag = CHI } 
 				}
 			}

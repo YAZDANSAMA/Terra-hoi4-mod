@@ -1,0 +1,39 @@
+# Country scope: VCT. Formation follows the existing Gallic settlement chain.
+VCT_basse_gaule_all_held = {
+    owns_state = 14
+    controls_state = 14
+    owns_state = 64
+    controls_state = 64
+    owns_state = 65
+    controls_state = 65
+    owns_state = 66
+    controls_state = 66
+    owns_state = 68
+    controls_state = 68
+    owns_state = 70
+    controls_state = 70
+    owns_state = 71
+    controls_state = 71
+}
+VCT_basse_gaule_can_establish = {
+    tag = VCT
+    is_subject = no
+    has_capitulated = no
+    has_war = no
+    has_country_flag = VCT_gallic_settlement_ratified
+    NOT = { has_country_flag = VCT_basse_gaule_established }
+    NOT = { country_exists = BGL }
+    VCT_basse_gaule_all_held = yes
+}
+VCT_basse_gaule_registered = {
+    tag = VCT
+    country_exists = BGL
+    BGL = { is_subject_of = VCT has_autonomy_state = autonomy_terra_constituent_kingdom has_country_flag = BGL_imperial_charter }
+    14 = { is_owned_by = BGL }
+    64 = { is_owned_by = BGL }
+    65 = { is_owned_by = BGL }
+    66 = { is_owned_by = BGL }
+    68 = { is_owned_by = BGL }
+    70 = { is_owned_by = BGL }
+    71 = { is_owned_by = BGL }
+}

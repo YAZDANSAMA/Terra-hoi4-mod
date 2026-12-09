@@ -1,0 +1,8 @@
+terra_faction_template_victoria = {
+    name = TERRA_VICTORIA_EMPIRE
+    manifest = terra_victoria_common_defence
+    icon = GFX_faction_logo_generic_16
+    visible = { tag = VCT }
+    available = { tag = VCT }
+    default_rules = { change_leader_rule_never }
+}

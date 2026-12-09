@@ -1,0 +1,97 @@
+add_namespace = terra_gallic_refugees
+
+country_event = {
+    id = terra_gallic_refugees.1
+    title = terra_gallic_refugees.1.t
+    desc = terra_gallic_refugees.1.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    timeout_days = 14
+    trigger = {
+        tag = VCT
+        has_global_flag = terra_gallic_refugees_pending
+        NOT = { OR = { has_global_flag = terra_gallic_refugees_vct_accepted has_global_flag = terra_gallic_refugees_vct_rejected } }
+    }
+    option = {
+        name = terra_gallic_refugees.1.a
+        trigger = { NOT = { has_country_flag = terra_gallic_refugee_policy_answered } }
+        ai_chance = { factor = 85 }
+        add_stability = -0.04
+        add_political_power = -75
+        custom_effect_tooltip = terra_gallic_refugee_accept_tt
+        hidden_effect = { terra_gallic_refugee_policy_accepted = yes }
+    }
+    option = {
+        name = terra_gallic_refugees.1.b
+        trigger = { NOT = { has_country_flag = terra_gallic_refugee_policy_answered } }
+        ai_chance = { factor = 15 modifier = { factor = 0 is_historical_focus_on = yes } }
+        add_stability = 0.02
+        add_war_support = 0.04
+        custom_effect_tooltip = terra_gallic_refugee_reject_tt
+        hidden_effect = { terra_gallic_refugee_policy_rejected = yes }
+    }
+}
+
+country_event = {
+    id = terra_gallic_refugees.2
+    title = terra_gallic_refugees.2.t
+    desc = terra_gallic_refugees.2.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    timeout_days = 14
+    trigger = {
+        tag = LTH
+        has_global_flag = terra_gallic_refugees_pending
+        NOT = { OR = { has_global_flag = terra_gallic_refugees_lth_accepted has_global_flag = terra_gallic_refugees_lth_rejected } }
+    }
+    option = {
+        name = terra_gallic_refugees.2.a
+        trigger = { NOT = { has_country_flag = terra_gallic_refugee_policy_answered } }
+        ai_chance = { factor = 75 }
+        add_stability = -0.05
+        add_political_power = -60
+        custom_effect_tooltip = terra_gallic_refugee_accept_tt
+        hidden_effect = { terra_gallic_refugee_policy_accepted = yes }
+    }
+    option = {
+        name = terra_gallic_refugees.2.b
+        trigger = { NOT = { has_country_flag = terra_gallic_refugee_policy_answered } }
+        ai_chance = { factor = 25 modifier = { factor = 0 is_historical_focus_on = yes } }
+        add_stability = 0.03
+        add_war_support = 0.05
+        custom_effect_tooltip = terra_gallic_refugee_reject_tt
+        hidden_effect = { terra_gallic_refugee_policy_rejected = yes }
+    }
+}
+
+country_event = {
+    id = terra_gallic_refugees.3
+    title = terra_gallic_refugees.3.t
+    desc = terra_gallic_refugees.3.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    timeout_days = 14
+    trigger = {
+        tag = CLM
+        has_global_flag = terra_gallic_refugees_pending
+        NOT = { OR = { has_global_flag = terra_gallic_refugees_clm_accepted has_global_flag = terra_gallic_refugees_clm_rejected } }
+    }
+    option = {
+        name = terra_gallic_refugees.3.a
+        trigger = { NOT = { has_country_flag = terra_gallic_refugee_policy_answered } }
+        ai_chance = { factor = 90 }
+        add_stability = -0.03
+        add_political_power = -75
+        custom_effect_tooltip = terra_gallic_refugee_accept_tt
+        hidden_effect = { terra_gallic_refugee_policy_accepted = yes }
+    }
+    option = {
+        name = terra_gallic_refugees.3.b
+        trigger = { NOT = { has_country_flag = terra_gallic_refugee_policy_answered } }
+        ai_chance = { factor = 10 modifier = { factor = 0 is_historical_focus_on = yes } }
+        add_stability = 0.01
+        add_war_support = 0.03
+        custom_effect_tooltip = terra_gallic_refugee_reject_tt
+        hidden_effect = { terra_gallic_refugee_policy_rejected = yes }
+    }
+}

@@ -1,36 +1,37 @@
 # Terra wartime access 0.0.78. Source: tools/build_terra_access_ai.py.
 # Current scope is the host. At least one participant must be AI.
 # Pair-specific flags mark only permissions created by this feature.
-terra_brain_access_reconcile_pair_effect = {
+# Explicit tag-specific effects preserve original directional access and flags.
+terra_brain_access_reconcile_pair_effect_AGI = {
     if = {
-        limit = { terra_brain_access_pair_eligible = { GUEST = $GUEST$ } }
+        limit = { terra_brain_access_pair_eligible_AGI = yes }
         if = {
             limit = {
-                NOT = { gives_military_access_to = $GUEST$ }
+                NOT = { gives_military_access_to = AGI }
             }
-            give_military_access = $GUEST$
+            give_military_access = AGI
             # Own a route only after the native access trigger confirms it.
             if = {
-                limit = { gives_military_access_to = $GUEST$ }
-                set_country_flag = terra_brain_access_granted_$GUEST$
+                limit = { gives_military_access_to = AGI }
+                set_country_flag = terra_brain_access_granted_AGI
             }
         }
         if = {
-            limit = { has_country_flag = terra_brain_access_granted_$GUEST$ }
+            limit = { has_country_flag = terra_brain_access_granted_AGI }
             set_country_flag = terra_brain_access_has_routes
         }
     }
     else_if = {
-        limit = { has_country_flag = terra_brain_access_granted_$GUEST$ }
+        limit = { has_country_flag = terra_brain_access_granted_AGI }
         if = {
             limit = {
-                $GUEST$ = { exists = yes }
-                gives_military_access_to = $GUEST$
+                AGI = { exists = yes }
+                gives_military_access_to = AGI
             }
             # military_access diplomatic_relation is removed in the guest's
             # scope: cancel that country's permission to enter this host.
             # Do not revoke the host's independent access in the other direction.
-            $GUEST$ = {
+            AGI = {
                 diplomatic_relation = {
                     country = PREV
                     relation = military_access
@@ -38,7 +39,3493 @@ terra_brain_access_reconcile_pair_effect = {
                 }
             }
         }
-        clr_country_flag = terra_brain_access_granted_$GUEST$
+        clr_country_flag = terra_brain_access_granted_AGI
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_BLV = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_BLV = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = BLV }
+            }
+            give_military_access = BLV
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = BLV }
+                set_country_flag = terra_brain_access_granted_BLV
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_BLV }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_BLV }
+        if = {
+            limit = {
+                BLV = { exists = yes }
+                gives_military_access_to = BLV
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            BLV = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_BLV
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_CLM = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_CLM = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = CLM }
+            }
+            give_military_access = CLM
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = CLM }
+                set_country_flag = terra_brain_access_granted_CLM
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_CLM }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_CLM }
+        if = {
+            limit = {
+                CLM = { exists = yes }
+                gives_military_access_to = CLM
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            CLM = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_CLM
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D01 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D01 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D01 }
+            }
+            give_military_access = D01
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D01 }
+                set_country_flag = terra_brain_access_granted_D01
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D01 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D01 }
+        if = {
+            limit = {
+                D01 = { exists = yes }
+                gives_military_access_to = D01
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D01 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D01
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D02 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D02 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D02 }
+            }
+            give_military_access = D02
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D02 }
+                set_country_flag = terra_brain_access_granted_D02
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D02 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D02 }
+        if = {
+            limit = {
+                D02 = { exists = yes }
+                gives_military_access_to = D02
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D02 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D02
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D03 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D03 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D03 }
+            }
+            give_military_access = D03
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D03 }
+                set_country_flag = terra_brain_access_granted_D03
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D03 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D03 }
+        if = {
+            limit = {
+                D03 = { exists = yes }
+                gives_military_access_to = D03
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D03 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D03
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D04 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D04 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D04 }
+            }
+            give_military_access = D04
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D04 }
+                set_country_flag = terra_brain_access_granted_D04
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D04 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D04 }
+        if = {
+            limit = {
+                D04 = { exists = yes }
+                gives_military_access_to = D04
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D04 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D04
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D05 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D05 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D05 }
+            }
+            give_military_access = D05
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D05 }
+                set_country_flag = terra_brain_access_granted_D05
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D05 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D05 }
+        if = {
+            limit = {
+                D05 = { exists = yes }
+                gives_military_access_to = D05
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D05 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D05
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D06 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D06 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D06 }
+            }
+            give_military_access = D06
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D06 }
+                set_country_flag = terra_brain_access_granted_D06
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D06 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D06 }
+        if = {
+            limit = {
+                D06 = { exists = yes }
+                gives_military_access_to = D06
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D06 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D06
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D07 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D07 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D07 }
+            }
+            give_military_access = D07
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D07 }
+                set_country_flag = terra_brain_access_granted_D07
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D07 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D07 }
+        if = {
+            limit = {
+                D07 = { exists = yes }
+                gives_military_access_to = D07
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D07 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D07
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D08 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D08 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D08 }
+            }
+            give_military_access = D08
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D08 }
+                set_country_flag = terra_brain_access_granted_D08
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D08 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D08 }
+        if = {
+            limit = {
+                D08 = { exists = yes }
+                gives_military_access_to = D08
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D08 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D08
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D09 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D09 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D09 }
+            }
+            give_military_access = D09
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D09 }
+                set_country_flag = terra_brain_access_granted_D09
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D09 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D09 }
+        if = {
+            limit = {
+                D09 = { exists = yes }
+                gives_military_access_to = D09
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D09 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D09
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D10 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D10 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D10 }
+            }
+            give_military_access = D10
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D10 }
+                set_country_flag = terra_brain_access_granted_D10
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D10 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D10 }
+        if = {
+            limit = {
+                D10 = { exists = yes }
+                gives_military_access_to = D10
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D10 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D10
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D11 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D11 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D11 }
+            }
+            give_military_access = D11
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D11 }
+                set_country_flag = terra_brain_access_granted_D11
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D11 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D11 }
+        if = {
+            limit = {
+                D11 = { exists = yes }
+                gives_military_access_to = D11
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D11 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D11
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D12 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D12 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D12 }
+            }
+            give_military_access = D12
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D12 }
+                set_country_flag = terra_brain_access_granted_D12
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D12 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D12 }
+        if = {
+            limit = {
+                D12 = { exists = yes }
+                gives_military_access_to = D12
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D12 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D12
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D13 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D13 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D13 }
+            }
+            give_military_access = D13
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D13 }
+                set_country_flag = terra_brain_access_granted_D13
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D13 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D13 }
+        if = {
+            limit = {
+                D13 = { exists = yes }
+                gives_military_access_to = D13
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D13 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D13
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D14 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D14 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D14 }
+            }
+            give_military_access = D14
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D14 }
+                set_country_flag = terra_brain_access_granted_D14
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D14 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D14 }
+        if = {
+            limit = {
+                D14 = { exists = yes }
+                gives_military_access_to = D14
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D14 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D14
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D15 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D15 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D15 }
+            }
+            give_military_access = D15
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D15 }
+                set_country_flag = terra_brain_access_granted_D15
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D15 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D15 }
+        if = {
+            limit = {
+                D15 = { exists = yes }
+                gives_military_access_to = D15
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D15 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D15
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D16 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D16 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D16 }
+            }
+            give_military_access = D16
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D16 }
+                set_country_flag = terra_brain_access_granted_D16
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D16 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D16 }
+        if = {
+            limit = {
+                D16 = { exists = yes }
+                gives_military_access_to = D16
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D16 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D16
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D17 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D17 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D17 }
+            }
+            give_military_access = D17
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D17 }
+                set_country_flag = terra_brain_access_granted_D17
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D17 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D17 }
+        if = {
+            limit = {
+                D17 = { exists = yes }
+                gives_military_access_to = D17
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D17 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D17
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D18 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D18 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D18 }
+            }
+            give_military_access = D18
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D18 }
+                set_country_flag = terra_brain_access_granted_D18
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D18 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D18 }
+        if = {
+            limit = {
+                D18 = { exists = yes }
+                gives_military_access_to = D18
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D18 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D18
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D19 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D19 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D19 }
+            }
+            give_military_access = D19
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D19 }
+                set_country_flag = terra_brain_access_granted_D19
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D19 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D19 }
+        if = {
+            limit = {
+                D19 = { exists = yes }
+                gives_military_access_to = D19
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D19 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D19
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D20 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D20 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D20 }
+            }
+            give_military_access = D20
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D20 }
+                set_country_flag = terra_brain_access_granted_D20
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D20 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D20 }
+        if = {
+            limit = {
+                D20 = { exists = yes }
+                gives_military_access_to = D20
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D20 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D20
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D21 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D21 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D21 }
+            }
+            give_military_access = D21
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D21 }
+                set_country_flag = terra_brain_access_granted_D21
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D21 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D21 }
+        if = {
+            limit = {
+                D21 = { exists = yes }
+                gives_military_access_to = D21
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D21 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D21
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D22 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D22 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D22 }
+            }
+            give_military_access = D22
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D22 }
+                set_country_flag = terra_brain_access_granted_D22
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D22 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D22 }
+        if = {
+            limit = {
+                D22 = { exists = yes }
+                gives_military_access_to = D22
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D22 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D22
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D23 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D23 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D23 }
+            }
+            give_military_access = D23
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D23 }
+                set_country_flag = terra_brain_access_granted_D23
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D23 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D23 }
+        if = {
+            limit = {
+                D23 = { exists = yes }
+                gives_military_access_to = D23
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D23 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D23
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D24 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D24 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D24 }
+            }
+            give_military_access = D24
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D24 }
+                set_country_flag = terra_brain_access_granted_D24
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D24 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D24 }
+        if = {
+            limit = {
+                D24 = { exists = yes }
+                gives_military_access_to = D24
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D24 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D24
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D25 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D25 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D25 }
+            }
+            give_military_access = D25
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D25 }
+                set_country_flag = terra_brain_access_granted_D25
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D25 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D25 }
+        if = {
+            limit = {
+                D25 = { exists = yes }
+                gives_military_access_to = D25
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D25 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D25
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D26 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D26 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D26 }
+            }
+            give_military_access = D26
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D26 }
+                set_country_flag = terra_brain_access_granted_D26
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D26 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D26 }
+        if = {
+            limit = {
+                D26 = { exists = yes }
+                gives_military_access_to = D26
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D26 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D26
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D27 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D27 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D27 }
+            }
+            give_military_access = D27
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D27 }
+                set_country_flag = terra_brain_access_granted_D27
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D27 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D27 }
+        if = {
+            limit = {
+                D27 = { exists = yes }
+                gives_military_access_to = D27
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D27 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D27
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D28 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D28 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D28 }
+            }
+            give_military_access = D28
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D28 }
+                set_country_flag = terra_brain_access_granted_D28
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D28 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D28 }
+        if = {
+            limit = {
+                D28 = { exists = yes }
+                gives_military_access_to = D28
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D28 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D28
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D29 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D29 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D29 }
+            }
+            give_military_access = D29
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D29 }
+                set_country_flag = terra_brain_access_granted_D29
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D29 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D29 }
+        if = {
+            limit = {
+                D29 = { exists = yes }
+                gives_military_access_to = D29
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D29 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D29
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D30 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D30 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D30 }
+            }
+            give_military_access = D30
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D30 }
+                set_country_flag = terra_brain_access_granted_D30
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D30 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D30 }
+        if = {
+            limit = {
+                D30 = { exists = yes }
+                gives_military_access_to = D30
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D30 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D30
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D31 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D31 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D31 }
+            }
+            give_military_access = D31
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D31 }
+                set_country_flag = terra_brain_access_granted_D31
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D31 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D31 }
+        if = {
+            limit = {
+                D31 = { exists = yes }
+                gives_military_access_to = D31
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D31 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D31
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D32 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D32 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D32 }
+            }
+            give_military_access = D32
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D32 }
+                set_country_flag = terra_brain_access_granted_D32
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D32 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D32 }
+        if = {
+            limit = {
+                D32 = { exists = yes }
+                gives_military_access_to = D32
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D32 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D32
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D33 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D33 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D33 }
+            }
+            give_military_access = D33
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D33 }
+                set_country_flag = terra_brain_access_granted_D33
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D33 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D33 }
+        if = {
+            limit = {
+                D33 = { exists = yes }
+                gives_military_access_to = D33
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D33 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D33
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D34 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D34 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D34 }
+            }
+            give_military_access = D34
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D34 }
+                set_country_flag = terra_brain_access_granted_D34
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D34 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D34 }
+        if = {
+            limit = {
+                D34 = { exists = yes }
+                gives_military_access_to = D34
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D34 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D34
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D35 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D35 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D35 }
+            }
+            give_military_access = D35
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D35 }
+                set_country_flag = terra_brain_access_granted_D35
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D35 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D35 }
+        if = {
+            limit = {
+                D35 = { exists = yes }
+                gives_military_access_to = D35
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D35 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D35
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D36 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D36 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D36 }
+            }
+            give_military_access = D36
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D36 }
+                set_country_flag = terra_brain_access_granted_D36
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D36 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D36 }
+        if = {
+            limit = {
+                D36 = { exists = yes }
+                gives_military_access_to = D36
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D36 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D36
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D37 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D37 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D37 }
+            }
+            give_military_access = D37
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D37 }
+                set_country_flag = terra_brain_access_granted_D37
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D37 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D37 }
+        if = {
+            limit = {
+                D37 = { exists = yes }
+                gives_military_access_to = D37
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D37 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D37
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D38 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D38 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D38 }
+            }
+            give_military_access = D38
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D38 }
+                set_country_flag = terra_brain_access_granted_D38
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D38 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D38 }
+        if = {
+            limit = {
+                D38 = { exists = yes }
+                gives_military_access_to = D38
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D38 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D38
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D39 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D39 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D39 }
+            }
+            give_military_access = D39
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D39 }
+                set_country_flag = terra_brain_access_granted_D39
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D39 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D39 }
+        if = {
+            limit = {
+                D39 = { exists = yes }
+                gives_military_access_to = D39
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D39 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D39
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D40 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D40 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D40 }
+            }
+            give_military_access = D40
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D40 }
+                set_country_flag = terra_brain_access_granted_D40
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D40 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D40 }
+        if = {
+            limit = {
+                D40 = { exists = yes }
+                gives_military_access_to = D40
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D40 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D40
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D41 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D41 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D41 }
+            }
+            give_military_access = D41
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D41 }
+                set_country_flag = terra_brain_access_granted_D41
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D41 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D41 }
+        if = {
+            limit = {
+                D41 = { exists = yes }
+                gives_military_access_to = D41
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D41 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D41
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D42 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D42 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D42 }
+            }
+            give_military_access = D42
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D42 }
+                set_country_flag = terra_brain_access_granted_D42
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D42 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D42 }
+        if = {
+            limit = {
+                D42 = { exists = yes }
+                gives_military_access_to = D42
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D42 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D42
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D43 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D43 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D43 }
+            }
+            give_military_access = D43
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D43 }
+                set_country_flag = terra_brain_access_granted_D43
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D43 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D43 }
+        if = {
+            limit = {
+                D43 = { exists = yes }
+                gives_military_access_to = D43
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D43 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D43
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D44 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D44 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D44 }
+            }
+            give_military_access = D44
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D44 }
+                set_country_flag = terra_brain_access_granted_D44
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D44 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D44 }
+        if = {
+            limit = {
+                D44 = { exists = yes }
+                gives_military_access_to = D44
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D44 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D44
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D45 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D45 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D45 }
+            }
+            give_military_access = D45
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D45 }
+                set_country_flag = terra_brain_access_granted_D45
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D45 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D45 }
+        if = {
+            limit = {
+                D45 = { exists = yes }
+                gives_military_access_to = D45
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D45 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D45
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D46 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D46 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D46 }
+            }
+            give_military_access = D46
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D46 }
+                set_country_flag = terra_brain_access_granted_D46
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D46 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D46 }
+        if = {
+            limit = {
+                D46 = { exists = yes }
+                gives_military_access_to = D46
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D46 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D46
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D47 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D47 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D47 }
+            }
+            give_military_access = D47
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D47 }
+                set_country_flag = terra_brain_access_granted_D47
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D47 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D47 }
+        if = {
+            limit = {
+                D47 = { exists = yes }
+                gives_military_access_to = D47
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D47 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D47
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D48 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D48 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D48 }
+            }
+            give_military_access = D48
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D48 }
+                set_country_flag = terra_brain_access_granted_D48
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D48 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D48 }
+        if = {
+            limit = {
+                D48 = { exists = yes }
+                gives_military_access_to = D48
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D48 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D48
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D49 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D49 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D49 }
+            }
+            give_military_access = D49
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D49 }
+                set_country_flag = terra_brain_access_granted_D49
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D49 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D49 }
+        if = {
+            limit = {
+                D49 = { exists = yes }
+                gives_military_access_to = D49
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D49 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D49
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_D50 = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_D50 = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = D50 }
+            }
+            give_military_access = D50
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = D50 }
+                set_country_flag = terra_brain_access_granted_D50
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_D50 }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_D50 }
+        if = {
+            limit = {
+                D50 = { exists = yes }
+                gives_military_access_to = D50
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            D50 = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_D50
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_FCL = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_FCL = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = FCL }
+            }
+            give_military_access = FCL
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = FCL }
+                set_country_flag = terra_brain_access_granted_FCL
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_FCL }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_FCL }
+        if = {
+            limit = {
+                FCL = { exists = yes }
+                gives_military_access_to = FCL
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            FCL = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_FCL
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_GRM = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_GRM = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = GRM }
+            }
+            give_military_access = GRM
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = GRM }
+                set_country_flag = terra_brain_access_granted_GRM
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_GRM }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_GRM }
+        if = {
+            limit = {
+                GRM = { exists = yes }
+                gives_military_access_to = GRM
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            GRM = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_GRM
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_HGN = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_HGN = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = HGN }
+            }
+            give_military_access = HGN
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = HGN }
+                set_country_flag = terra_brain_access_granted_HGN
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_HGN }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_HGN }
+        if = {
+            limit = {
+                HGN = { exists = yes }
+                gives_military_access_to = HGN
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            HGN = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_HGN
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_HGS = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_HGS = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = HGS }
+            }
+            give_military_access = HGS
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = HGS }
+                set_country_flag = terra_brain_access_granted_HGS
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_HGS }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_HGS }
+        if = {
+            limit = {
+                HGS = { exists = yes }
+                gives_military_access_to = HGS
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            HGS = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_HGS
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_HSS = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_HSS = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = HSS }
+            }
+            give_military_access = HSS
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = HSS }
+                set_country_flag = terra_brain_access_granted_HSS
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_HSS }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_HSS }
+        if = {
+            limit = {
+                HSS = { exists = yes }
+                gives_military_access_to = HSS
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            HSS = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_HSS
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_HTR = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_HTR = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = HTR }
+            }
+            give_military_access = HTR
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = HTR }
+                set_country_flag = terra_brain_access_granted_HTR
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_HTR }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_HTR }
+        if = {
+            limit = {
+                HTR = { exists = yes }
+                gives_military_access_to = HTR
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            HTR = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_HTR
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_IBR = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_IBR = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = IBR }
+            }
+            give_military_access = IBR
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = IBR }
+                set_country_flag = terra_brain_access_granted_IBR
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_IBR }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_IBR }
+        if = {
+            limit = {
+                IBR = { exists = yes }
+                gives_military_access_to = IBR
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            IBR = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_IBR
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_KJG = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_KJG = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = KJG }
+            }
+            give_military_access = KJG
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = KJG }
+                set_country_flag = terra_brain_access_granted_KJG
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_KJG }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_KJG }
+        if = {
+            limit = {
+                KJG = { exists = yes }
+                gives_military_access_to = KJG
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            KJG = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_KJG
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_KTH = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_KTH = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = KTH }
+            }
+            give_military_access = KTH
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = KTH }
+                set_country_flag = terra_brain_access_granted_KTH
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_KTH }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_KTH }
+        if = {
+            limit = {
+                KTH = { exists = yes }
+                gives_military_access_to = KTH
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            KTH = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_KTH
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_KZD = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_KZD = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = KZD }
+            }
+            give_military_access = KZD
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = KZD }
+                set_country_flag = terra_brain_access_granted_KZD
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_KZD }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_KZD }
+        if = {
+            limit = {
+                KZD = { exists = yes }
+                gives_military_access_to = KZD
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            KZD = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_KZD
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_KZM = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_KZM = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = KZM }
+            }
+            give_military_access = KZM
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = KZM }
+                set_country_flag = terra_brain_access_granted_KZM
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_KZM }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_KZM }
+        if = {
+            limit = {
+                KZM = { exists = yes }
+                gives_military_access_to = KZM
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            KZM = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_KZM
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_LGL = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_LGL = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = LGL }
+            }
+            give_military_access = LGL
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = LGL }
+                set_country_flag = terra_brain_access_granted_LGL
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_LGL }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_LGL }
+        if = {
+            limit = {
+                LGL = { exists = yes }
+                gives_military_access_to = LGL
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            LGL = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_LGL
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_LTH = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_LTH = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = LTH }
+            }
+            give_military_access = LTH
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = LTH }
+                set_country_flag = terra_brain_access_granted_LTH
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_LTH }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_LTH }
+        if = {
+            limit = {
+                LTH = { exists = yes }
+                gives_military_access_to = LTH
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            LTH = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_LTH
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_LTR = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_LTR = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = LTR }
+            }
+            give_military_access = LTR
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = LTR }
+                set_country_flag = terra_brain_access_granted_LTR
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_LTR }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_LTR }
+        if = {
+            limit = {
+                LTR = { exists = yes }
+                gives_military_access_to = LTR
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            LTR = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_LTR
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_MNS = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_MNS = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = MNS }
+            }
+            give_military_access = MNS
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = MNS }
+                set_country_flag = terra_brain_access_granted_MNS
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_MNS }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_MNS }
+        if = {
+            limit = {
+                MNS = { exists = yes }
+                gives_military_access_to = MNS
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            MNS = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_MNS
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_MSN = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_MSN = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = MSN }
+            }
+            give_military_access = MSN
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = MSN }
+                set_country_flag = terra_brain_access_granted_MSN
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_MSN }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_MSN }
+        if = {
+            limit = {
+                MSN = { exists = yes }
+                gives_military_access_to = MSN
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            MSN = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_MSN
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_PLM = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_PLM = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = PLM }
+            }
+            give_military_access = PLM
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = PLM }
+                set_country_flag = terra_brain_access_granted_PLM
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_PLM }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_PLM }
+        if = {
+            limit = {
+                PLM = { exists = yes }
+                gives_military_access_to = PLM
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            PLM = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_PLM
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_PSE = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_PSE = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = PSE }
+            }
+            give_military_access = PSE
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = PSE }
+                set_country_flag = terra_brain_access_granted_PSE
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_PSE }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_PSE }
+        if = {
+            limit = {
+                PSE = { exists = yes }
+                gives_military_access_to = PSE
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            PSE = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_PSE
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_RMB = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_RMB = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = RMB }
+            }
+            give_military_access = RMB
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = RMB }
+                set_country_flag = terra_brain_access_granted_RMB
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_RMB }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_RMB }
+        if = {
+            limit = {
+                RMB = { exists = yes }
+                gives_military_access_to = RMB
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            RMB = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_RMB
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_SCW = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_SCW = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = SCW }
+            }
+            give_military_access = SCW
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = SCW }
+                set_country_flag = terra_brain_access_granted_SCW
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_SCW }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_SCW }
+        if = {
+            limit = {
+                SCW = { exists = yes }
+                gives_military_access_to = SCW
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            SCW = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_SCW
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_SGN = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_SGN = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = SGN }
+            }
+            give_military_access = SGN
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = SGN }
+                set_country_flag = terra_brain_access_granted_SGN
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_SGN }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_SGN }
+        if = {
+            limit = {
+                SGN = { exists = yes }
+                gives_military_access_to = SGN
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            SGN = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_SGN
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_SIS = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_SIS = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = SIS }
+            }
+            give_military_access = SIS
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = SIS }
+                set_country_flag = terra_brain_access_granted_SIS
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_SIS }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_SIS }
+        if = {
+            limit = {
+                SIS = { exists = yes }
+                gives_military_access_to = SIS
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            SIS = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_SIS
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_SMN = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_SMN = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = SMN }
+            }
+            give_military_access = SMN
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = SMN }
+                set_country_flag = terra_brain_access_granted_SMN
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_SMN }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_SMN }
+        if = {
+            limit = {
+                SMN = { exists = yes }
+                gives_military_access_to = SMN
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            SMN = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_SMN
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_SRC = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_SRC = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = SRC }
+            }
+            give_military_access = SRC
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = SRC }
+                set_country_flag = terra_brain_access_granted_SRC
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_SRC }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_SRC }
+        if = {
+            limit = {
+                SRC = { exists = yes }
+                gives_military_access_to = SRC
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            SRC = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_SRC
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_TRR = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_TRR = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = TRR }
+            }
+            give_military_access = TRR
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = TRR }
+                set_country_flag = terra_brain_access_granted_TRR
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_TRR }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_TRR }
+        if = {
+            limit = {
+                TRR = { exists = yes }
+                gives_military_access_to = TRR
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            TRR = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_TRR
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_URS = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_URS = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = URS }
+            }
+            give_military_access = URS
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = URS }
+                set_country_flag = terra_brain_access_granted_URS
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_URS }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_URS }
+        if = {
+            limit = {
+                URS = { exists = yes }
+                gives_military_access_to = URS
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            URS = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_URS
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_VCT = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_VCT = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = VCT }
+            }
+            give_military_access = VCT
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = VCT }
+                set_country_flag = terra_brain_access_granted_VCT
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_VCT }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_VCT }
+        if = {
+            limit = {
+                VCT = { exists = yes }
+                gives_military_access_to = VCT
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            VCT = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_VCT
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_VNH = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_VNH = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = VNH }
+            }
+            give_military_access = VNH
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = VNH }
+                set_country_flag = terra_brain_access_granted_VNH
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_VNH }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_VNH }
+        if = {
+            limit = {
+                VNH = { exists = yes }
+                gives_military_access_to = VNH
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            VNH = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_VNH
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_VVA = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_VVA = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = VVA }
+            }
+            give_military_access = VVA
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = VVA }
+                set_country_flag = terra_brain_access_granted_VVA
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_VVA }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_VVA }
+        if = {
+            limit = {
+                VVA = { exists = yes }
+                gives_military_access_to = VVA
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            VVA = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_VVA
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_WSG = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_WSG = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = WSG }
+            }
+            give_military_access = WSG
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = WSG }
+                set_country_flag = terra_brain_access_granted_WSG
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_WSG }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_WSG }
+        if = {
+            limit = {
+                WSG = { exists = yes }
+                gives_military_access_to = WSG
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            WSG = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_WSG
+    }
+}
+
+
+terra_brain_access_reconcile_pair_effect_YAN = {
+    if = {
+        limit = { terra_brain_access_pair_eligible_YAN = yes }
+        if = {
+            limit = {
+                NOT = { gives_military_access_to = YAN }
+            }
+            give_military_access = YAN
+            # Own a route only after the native access trigger confirms it.
+            if = {
+                limit = { gives_military_access_to = YAN }
+                set_country_flag = terra_brain_access_granted_YAN
+            }
+        }
+        if = {
+            limit = { has_country_flag = terra_brain_access_granted_YAN }
+            set_country_flag = terra_brain_access_has_routes
+        }
+    }
+    else_if = {
+        limit = { has_country_flag = terra_brain_access_granted_YAN }
+        if = {
+            limit = {
+                YAN = { exists = yes }
+                gives_military_access_to = YAN
+            }
+            # military_access diplomatic_relation is removed in the guest's
+            # scope: cancel that country's permission to enter this host.
+            # Do not revoke the host's independent access in the other direction.
+            YAN = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        clr_country_flag = terra_brain_access_granted_YAN
     }
 }
 
@@ -53,89 +3540,89 @@ terra_brain_access_refresh_host_effect = {
             }
         }
         clr_country_flag = terra_brain_access_has_routes
-        terra_brain_access_reconcile_pair_effect = { GUEST = AGI }
-        terra_brain_access_reconcile_pair_effect = { GUEST = BLV }
-        terra_brain_access_reconcile_pair_effect = { GUEST = CLM }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D01 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D02 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D03 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D04 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D05 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D06 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D07 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D08 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D09 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D10 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D11 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D12 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D13 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D14 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D15 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D16 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D17 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D18 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D19 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D20 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D21 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D22 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D23 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D24 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D25 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D26 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D27 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D28 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D29 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D30 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D31 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D32 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D33 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D34 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D35 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D36 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D37 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D38 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D39 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D40 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D41 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D42 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D43 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D44 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D45 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D46 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D47 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D48 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D49 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = D50 }
-        terra_brain_access_reconcile_pair_effect = { GUEST = FCL }
-        terra_brain_access_reconcile_pair_effect = { GUEST = GRM }
-        terra_brain_access_reconcile_pair_effect = { GUEST = HGN }
-        terra_brain_access_reconcile_pair_effect = { GUEST = HGS }
-        terra_brain_access_reconcile_pair_effect = { GUEST = HSS }
-        terra_brain_access_reconcile_pair_effect = { GUEST = HTR }
-        terra_brain_access_reconcile_pair_effect = { GUEST = IBR }
-        terra_brain_access_reconcile_pair_effect = { GUEST = KJG }
-        terra_brain_access_reconcile_pair_effect = { GUEST = KTH }
-        terra_brain_access_reconcile_pair_effect = { GUEST = KZD }
-        terra_brain_access_reconcile_pair_effect = { GUEST = KZM }
-        terra_brain_access_reconcile_pair_effect = { GUEST = LGL }
-        terra_brain_access_reconcile_pair_effect = { GUEST = LTH }
-        terra_brain_access_reconcile_pair_effect = { GUEST = LTR }
-        terra_brain_access_reconcile_pair_effect = { GUEST = MNS }
-        terra_brain_access_reconcile_pair_effect = { GUEST = MSN }
-        terra_brain_access_reconcile_pair_effect = { GUEST = PLM }
-        terra_brain_access_reconcile_pair_effect = { GUEST = PSE }
-        terra_brain_access_reconcile_pair_effect = { GUEST = RMB }
-        terra_brain_access_reconcile_pair_effect = { GUEST = SCW }
-        terra_brain_access_reconcile_pair_effect = { GUEST = SGN }
-        terra_brain_access_reconcile_pair_effect = { GUEST = SIS }
-        terra_brain_access_reconcile_pair_effect = { GUEST = SMN }
-        terra_brain_access_reconcile_pair_effect = { GUEST = SRC }
-        terra_brain_access_reconcile_pair_effect = { GUEST = TRR }
-        terra_brain_access_reconcile_pair_effect = { GUEST = URS }
-        terra_brain_access_reconcile_pair_effect = { GUEST = VCT }
-        terra_brain_access_reconcile_pair_effect = { GUEST = VNH }
-        terra_brain_access_reconcile_pair_effect = { GUEST = VVA }
-        terra_brain_access_reconcile_pair_effect = { GUEST = WSG }
-        terra_brain_access_reconcile_pair_effect = { GUEST = YAN }
+        terra_brain_access_reconcile_pair_effect_AGI = yes
+        terra_brain_access_reconcile_pair_effect_BLV = yes
+        terra_brain_access_reconcile_pair_effect_CLM = yes
+        terra_brain_access_reconcile_pair_effect_D01 = yes
+        terra_brain_access_reconcile_pair_effect_D02 = yes
+        terra_brain_access_reconcile_pair_effect_D03 = yes
+        terra_brain_access_reconcile_pair_effect_D04 = yes
+        terra_brain_access_reconcile_pair_effect_D05 = yes
+        terra_brain_access_reconcile_pair_effect_D06 = yes
+        terra_brain_access_reconcile_pair_effect_D07 = yes
+        terra_brain_access_reconcile_pair_effect_D08 = yes
+        terra_brain_access_reconcile_pair_effect_D09 = yes
+        terra_brain_access_reconcile_pair_effect_D10 = yes
+        terra_brain_access_reconcile_pair_effect_D11 = yes
+        terra_brain_access_reconcile_pair_effect_D12 = yes
+        terra_brain_access_reconcile_pair_effect_D13 = yes
+        terra_brain_access_reconcile_pair_effect_D14 = yes
+        terra_brain_access_reconcile_pair_effect_D15 = yes
+        terra_brain_access_reconcile_pair_effect_D16 = yes
+        terra_brain_access_reconcile_pair_effect_D17 = yes
+        terra_brain_access_reconcile_pair_effect_D18 = yes
+        terra_brain_access_reconcile_pair_effect_D19 = yes
+        terra_brain_access_reconcile_pair_effect_D20 = yes
+        terra_brain_access_reconcile_pair_effect_D21 = yes
+        terra_brain_access_reconcile_pair_effect_D22 = yes
+        terra_brain_access_reconcile_pair_effect_D23 = yes
+        terra_brain_access_reconcile_pair_effect_D24 = yes
+        terra_brain_access_reconcile_pair_effect_D25 = yes
+        terra_brain_access_reconcile_pair_effect_D26 = yes
+        terra_brain_access_reconcile_pair_effect_D27 = yes
+        terra_brain_access_reconcile_pair_effect_D28 = yes
+        terra_brain_access_reconcile_pair_effect_D29 = yes
+        terra_brain_access_reconcile_pair_effect_D30 = yes
+        terra_brain_access_reconcile_pair_effect_D31 = yes
+        terra_brain_access_reconcile_pair_effect_D32 = yes
+        terra_brain_access_reconcile_pair_effect_D33 = yes
+        terra_brain_access_reconcile_pair_effect_D34 = yes
+        terra_brain_access_reconcile_pair_effect_D35 = yes
+        terra_brain_access_reconcile_pair_effect_D36 = yes
+        terra_brain_access_reconcile_pair_effect_D37 = yes
+        terra_brain_access_reconcile_pair_effect_D38 = yes
+        terra_brain_access_reconcile_pair_effect_D39 = yes
+        terra_brain_access_reconcile_pair_effect_D40 = yes
+        terra_brain_access_reconcile_pair_effect_D41 = yes
+        terra_brain_access_reconcile_pair_effect_D42 = yes
+        terra_brain_access_reconcile_pair_effect_D43 = yes
+        terra_brain_access_reconcile_pair_effect_D44 = yes
+        terra_brain_access_reconcile_pair_effect_D45 = yes
+        terra_brain_access_reconcile_pair_effect_D46 = yes
+        terra_brain_access_reconcile_pair_effect_D47 = yes
+        terra_brain_access_reconcile_pair_effect_D48 = yes
+        terra_brain_access_reconcile_pair_effect_D49 = yes
+        terra_brain_access_reconcile_pair_effect_D50 = yes
+        terra_brain_access_reconcile_pair_effect_FCL = yes
+        terra_brain_access_reconcile_pair_effect_GRM = yes
+        terra_brain_access_reconcile_pair_effect_HGN = yes
+        terra_brain_access_reconcile_pair_effect_HGS = yes
+        terra_brain_access_reconcile_pair_effect_HSS = yes
+        terra_brain_access_reconcile_pair_effect_HTR = yes
+        terra_brain_access_reconcile_pair_effect_IBR = yes
+        terra_brain_access_reconcile_pair_effect_KJG = yes
+        terra_brain_access_reconcile_pair_effect_KTH = yes
+        terra_brain_access_reconcile_pair_effect_KZD = yes
+        terra_brain_access_reconcile_pair_effect_KZM = yes
+        terra_brain_access_reconcile_pair_effect_LGL = yes
+        terra_brain_access_reconcile_pair_effect_LTH = yes
+        terra_brain_access_reconcile_pair_effect_LTR = yes
+        terra_brain_access_reconcile_pair_effect_MNS = yes
+        terra_brain_access_reconcile_pair_effect_MSN = yes
+        terra_brain_access_reconcile_pair_effect_PLM = yes
+        terra_brain_access_reconcile_pair_effect_PSE = yes
+        terra_brain_access_reconcile_pair_effect_RMB = yes
+        terra_brain_access_reconcile_pair_effect_SCW = yes
+        terra_brain_access_reconcile_pair_effect_SGN = yes
+        terra_brain_access_reconcile_pair_effect_SIS = yes
+        terra_brain_access_reconcile_pair_effect_SMN = yes
+        terra_brain_access_reconcile_pair_effect_SRC = yes
+        terra_brain_access_reconcile_pair_effect_TRR = yes
+        terra_brain_access_reconcile_pair_effect_URS = yes
+        terra_brain_access_reconcile_pair_effect_VCT = yes
+        terra_brain_access_reconcile_pair_effect_VNH = yes
+        terra_brain_access_reconcile_pair_effect_VVA = yes
+        terra_brain_access_reconcile_pair_effect_WSG = yes
+        terra_brain_access_reconcile_pair_effect_YAN = yes
     }
 }

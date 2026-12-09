@@ -1,28 +1,93 @@
 # Persistent war participation and peace evidence; no three-day expiry.
 on_actions = {
-    # ROOT = capitulating country; FROM = surrender recipient.
-    on_capitulation_immediate = {
+    # Immediate entry on Victoria's declaration; daily Gaul pulse below is a fallback
+    # for delayed war relation creation, existing saves, or a call to arms.
+    on_declare_war = {
         effect = {
             if = {
-                limit = { tag = LGL FROM = { OR = { tag = VCT tag = LTH tag = URS } } }
-                terra_gallic_scripted_peace = yes
+                limit = { tag = VCT FROM = { tag = LGL } }
+                LGL = { terra_gallic_p22_ursus_entry = yes }
             }
         }
     }
-    # Backup for an engine path where the early hook did not execute the treaty.
-    on_capitulation = {
+    # P2.3: protect Gaul as soon as a relevant war relation is established.
+    on_war_relation_added = {
         effect = {
             if = {
-                limit = { tag = LGL FROM = { OR = { tag = VCT tag = LTH tag = URS } } }
-                terra_gallic_scripted_peace = yes
+                limit = { OR = { tag = LGL FROM = { tag = LGL } } country_exists = LGL }
+                LGL = {
+                    if = {
+                        limit = { terra_gallic_p23_guard_ready = yes NOT = { has_country_flag = terra_gallic_p2_guard_active } }
+                        terra_gallic_p2_enable_guard = yes
+                    }
+                }
             }
         }
     }
-
+    # P2.3: defer only the population effect if a safe refugee destination is temporarily unavailable.
+    on_daily_VCT = {
+        effect = {
+            if = {
+                limit = { has_global_flag = terra_gallic_exodus_pending }
+                terra_gallic_exodus_apply = yes
+            }
+            if = {
+                limit = { has_global_flag = terra_gallic_refugees_pending }
+                terra_gallic_refugee_settlement_tick = yes
+            }
+        }
+    }
+    # P2: protect the historical war and trigger the siege narrative by location.
+    # P1's threshold and immediate-capitulation paths are deliberately disabled.
+    on_daily_LGL = {
+        effect = {
+            terra_gallic_p22_ursus_entry = yes
+            terra_gallic_p22_siege_diagnostics = yes
+            if = {
+                limit = { terra_gallic_p23_guard_ready = yes }
+                if = {
+                    limit = { NOT = { has_country_flag = terra_gallic_p2_guard_active } }
+                    terra_gallic_p2_enable_guard = yes
+                }
+            }
+            else_if = {
+                limit = { NOT = { has_global_flag = terra_gallic_scripted_peace_running } }
+                terra_gallic_p2_clear_guard = yes
+            }
+            if = {
+                limit = { has_capitulated = no terra_gallic_scripted_peace_ready = yes }
+                terra_gallic_p2_offer_siege = yes
+            }
+            else_if = {
+                limit = { NOT = { has_global_flag = terra_gallic_scripted_peace_running } }
+                clr_global_flag = terra_gallic_p2_event_pending
+                if = {
+                    limit = {
+                        date > 1029.1.1
+                        has_war = yes
+                        NOT = { has_country_flag = terra_gallic_p1_blocked_logged }
+                        NOT = { has_global_flag = terra_gallic_partition_v011_verified }
+                        OR = { VCT = { terra_gallic_p2_siege_actor = yes } LTH = { terra_gallic_p2_siege_actor = yes } URS = { terra_gallic_p2_siege_actor = yes } }
+                    }
+                    terra_gallic_p1_report_blocked = yes
+                }
+            }
+        }
+    }
+    # Observe the conventional conference path; do not mutate a war here.
+    on_before_peace_conference_start = {
+        effect = {
+            if = {
+                limit = { FROM = { tag = LGL } terra_gallic_p1_allowed_participant = yes NOT = { has_global_flag = terra_gallic_scripted_peace_running } NOT = { has_global_flag = terra_gallic_p1_conference_logged } }
+                set_global_flag = terra_gallic_p1_conference_logged
+                log = "DOT P2 FALLBACK: engine reached the before-peace-conference hook for Gaul."
+            }
+        }
+    }
     on_peaceconference_ended = {
         effect = {
             if = {
-                limit = { FROM = { tag = LGL } OR = { tag = VCT tag = LTH tag = URS } }
+                limit = { FROM = { tag = LGL } OR = { tag = VCT tag = LTH tag = URS } NOT = { has_global_flag = terra_gallic_scripted_peace_running } }
                 set_country_flag = terra_gallic_partition_fought_gaul
                 set_global_flag = terra_gallic_partition_peace_seen
             }

@@ -1,0 +1,11 @@
+# Hidden technology, only granted by the mobilization focus. No research tree/UI changes.
+technologies = {
+    VCT_steam_knight_mobilization = {
+        enable_equipments = { VCT_steam_knight_armour_1 }
+        enable_subunits = { VCT_steam_knight_detachment_7 VCT_steam_knight_detachment_8 }
+        research_cost = 1
+        start_year = 1028
+        allow = { always = no }
+        ai_will_do = { factor = 0 }
+    }
+}

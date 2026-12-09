@@ -1,0 +1,38 @@
+terra_gallic_refugee_vct_safe = {
+    country_exists = VCT
+    20 = { terra_gallic_exodus_vct_destination = yes }
+    18 = { terra_gallic_exodus_vct_destination = yes }
+    1 = { terra_gallic_exodus_vct_destination = yes }
+    15 = { terra_gallic_exodus_vct_destination = yes }
+    19 = { terra_gallic_exodus_vct_destination = yes }
+}
+
+terra_gallic_refugee_clm_safe = {
+    country_exists = CLM
+    161 = { terra_gallic_exodus_clm_destination = yes }
+    162 = { terra_gallic_exodus_clm_destination = yes }
+    163 = { terra_gallic_exodus_clm_destination = yes }
+}
+
+terra_gallic_refugee_lth_safe = {
+    country_exists = LTH
+    43 = { terra_gallic_exodus_lth_destination = yes }
+    42 = { terra_gallic_exodus_lth_destination = yes }
+    44 = { terra_gallic_exodus_lth_destination = yes }
+}
+
+terra_gallic_refugee_bgl_safe = {
+    country_exists = BGL
+    65 = { is_owned_by = BGL is_controlled_by = BGL is_core_of = BGL }
+    66 = { is_owned_by = BGL is_controlled_by = BGL is_core_of = BGL }
+    64 = { is_owned_by = BGL is_controlled_by = BGL is_core_of = BGL }
+    68 = { is_owned_by = BGL is_controlled_by = BGL is_core_of = BGL }
+    70 = { is_owned_by = BGL is_controlled_by = BGL is_core_of = BGL }
+    71 = { is_owned_by = BGL is_controlled_by = BGL is_core_of = BGL }
+}
+
+terra_gallic_refugee_policies_ready = {
+    OR = { has_global_flag = terra_gallic_refugees_vct_accepted has_global_flag = terra_gallic_refugees_vct_rejected }
+    OR = { has_global_flag = terra_gallic_refugees_lth_accepted has_global_flag = terra_gallic_refugees_lth_rejected }
+    OR = { has_global_flag = terra_gallic_refugees_clm_accepted has_global_flag = terra_gallic_refugees_clm_rejected }
+}

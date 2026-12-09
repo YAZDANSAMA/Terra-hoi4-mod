@@ -1,7 +1,7 @@
-﻿name="Dawn of Terra"
+name="Dawn of Terra"
 picture="thumbnail.png"
-version="0.0.79-merged"
-supported_version="1.19.*"
+version="0.0.81-sk1.1-military-factory.f1"
+supported_version="1.20.1"
 tags={
     "Alternative History"
     "Gameplay"

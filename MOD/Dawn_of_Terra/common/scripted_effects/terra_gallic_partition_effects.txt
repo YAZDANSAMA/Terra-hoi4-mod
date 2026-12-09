@@ -23,6 +23,21 @@ terra_gallic_partition_apply = {
             limit = { terra_gallic_partition_exact_borders = yes }
             set_global_flag = terra_gallic_partition_applied
             set_global_flag = terra_gallic_partition_v011_verified
+            if = {
+                limit = {
+                    NOT = { has_global_flag = terra_gallic_exodus_applied }
+                    OR = {
+                        has_global_flag = terra_gallic_scripted_peace_running
+                        AND = {
+                            VCT = { has_country_flag = terra_gallic_partition_fought_gaul }
+                            LTH = { has_country_flag = terra_gallic_partition_fought_gaul }
+                            URS = { has_country_flag = terra_gallic_partition_fought_gaul }
+                        }
+                    }
+                }
+                set_global_flag = terra_gallic_exodus_pending
+                terra_gallic_exodus_apply = yes
+            }
             VCT = {
                 set_country_flag = VCT_gallic_peace_victory
                 if = {
@@ -55,42 +70,191 @@ terra_gallic_partition_apply = {
     }
 }
 
-# Called synchronously from the capitulation hook, before the normal PC.
-# White peace ends the military conflict; it is not the narrative settlement.
-# Then annex only the verified original ten states and run the existing
-# transfer + border-verification routine in Victoria's country scope.
+# P2 entry in LGL scope, from the siege event option only.
 terra_gallic_scripted_peace = {
     if = {
         limit = { terra_gallic_scripted_peace_ready = yes }
         set_global_flag = terra_gallic_scripted_peace_running
-        log = "Terra v0.12: Gaul capitulation intercepted; attempting scripted treaty."
+        set_global_flag = terra_gallic_p1_attempted
         set_country_flag = terra_story_gaul_war_started
-        VCT = { set_country_flag = terra_gallic_partition_fought_gaul }
-        LTH = { set_country_flag = terra_gallic_partition_fought_gaul }
-        URS = { set_country_flag = terra_gallic_partition_fought_gaul }
-        VCT = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
-        LTH = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
-        URS = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
+        log = "DOT P2: treaty preflight passed. Starting scripted peace."
+        VCT = { terra_gallic_p1_execute = yes }
+    }
+}
+# Stable VCT scope throughout; do not continue in an annexed LGL scope.
+terra_gallic_p1_execute = {
+    set_country_flag = terra_gallic_partition_fought_gaul
+    LTH = { set_country_flag = terra_gallic_partition_fought_gaul }
+    URS = { set_country_flag = terra_gallic_partition_fought_gaul }
+    if = {
+        limit = { country_exists = TRR TRR = { is_subject_of = VCT has_war_with = LGL } }
+        log = "DOT P2: Tara is a participating constituent kingdom."
+    }
+    if = { limit = { has_war_with = LGL } white_peace = LGL }
+    if = { limit = { country_exists = TRR TRR = { is_subject_of = VCT has_war_with = LGL } } TRR = { white_peace = LGL } }
+    LTH = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
+    URS = { if = { limit = { has_war_with = LGL } white_peace = LGL } }
+    if = {
+        limit = {
+            country_exists = LGL
+            LGL = { has_war = no terra_gallic_p1_original_territory = yes }
+            NOT = { has_war_with = LGL }
+            LTH = { NOT = { has_war_with = LGL } }
+            URS = { NOT = { has_war_with = LGL } }
+            NOT = { is_in_peace_conference = yes }
+        }
+        log = "DOT P2: all Gallic wars ended; annexing the original ten states."
+        # The wars are now over; remove temporary defence before annexation.
+        LGL = { terra_gallic_p2_clear_guard = yes }
+        annex_country = { target = LGL transfer_troops = no }
+        terra_gallic_partition_apply = yes
         if = {
-            limit = {
-                country_exists = LGL
-                LGL = { has_war = no }
-                VCT = { NOT = { has_war_with = LGL } }
-                LTH = { NOT = { has_war_with = LGL } }
-                URS = { NOT = { has_war_with = LGL } }
+            limit = { NOT = { country_exists = LGL } terra_gallic_partition_exact_borders = yes has_global_flag = terra_gallic_partition_v011_verified }
+            set_global_flag = terra_gallic_scripted_peace_complete
+            # Abstract building damage only after confirmed historical partition.
+            14 = {
+                damage_building = { type = infrastructure damage = 1 }
+                damage_building = { type = industrial_complex damage = 2 }
+                damage_building = { type = arms_factory damage = 2 }
             }
-            VCT = {
-                annex_country = { target = LGL transfer_troops = no }
-                terra_gallic_partition_apply = yes
+            log = "DOT P2 SUCCESS: scripted treaty completed; borders VCT 7 / LTH 2 / URS 1 verified."
+        }
+        else = { log = "DOT P2 WARNING: annex/partition did not verify; existing recovery retained." }
+    }
+    else = { log = "DOT P2 WARNING: war or ownership checks failed after white peace; no annexation performed." }
+    clr_global_flag = terra_gallic_scripted_peace_running
+}
+# One diagnostic at the threshold; continue checking for eligibility each day.
+# Country scope LGL. Does not change the war, modifiers, or diplomacy.
+terra_gallic_p1_report_blocked = {
+    if = { limit = { NOT = { terra_gallic_p1_signatories_ready = yes } } log = "DOT P2 BLOCKED: one or more signatories absent, capitulated, dependent, in a conference or fighting another enemy." }
+    if = { limit = { NOT = { terra_gallic_p1_no_outside_participants = yes } } log = "DOT P2 BLOCKED: outside participant or Gallic subject/faction member; check Tara status and other wars." }
+    if = { limit = { NOT = { terra_gallic_p1_original_territory = yes } } log = "DOT P2 BLOCKED: original ten-state ownership or safe controller condition failed." }
+    if = { limit = { is_subject = yes } log = "DOT P2 BLOCKED: Gaul is a subject." }
+    set_country_flag = terra_gallic_p1_blocked_logged
+}
+
+# P2: country scope LGL. Apply temporary fortification and surrender guard only once.
+terra_gallic_p2_enable_guard = {
+    add_ideas = LGL_lingones_last_bastion
+    set_country_flag = terra_gallic_p2_guard_active
+    14 = {
+        # Preserve pre-existing fort levels. Level zero is the else case.
+            if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 9 } } set_state_flag = terra_lingones_original_fort_10 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 8 } } set_state_flag = terra_lingones_original_fort_9 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 7 } } set_state_flag = terra_lingones_original_fort_8 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 6 } } set_state_flag = terra_lingones_original_fort_7 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 5 } } set_state_flag = terra_lingones_original_fort_6 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 4 } } set_state_flag = terra_lingones_original_fort_5 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 3 } } set_state_flag = terra_lingones_original_fort_4 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 2 } } set_state_flag = terra_lingones_original_fort_3 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 1 } } set_state_flag = terra_lingones_original_fort_2 }
+            else_if = { limit = { any_province_building_level = { province = { id = 2565 } building = bunker level > 0 } } set_state_flag = terra_lingones_original_fort_1 }
+        set_building_level = { type = bunker level = 10 province = { id = 2565 } }
+    }
+    log = "DOT P2 GUARD: temporary surrender guard and Lingones fort enabled."
+}
+terra_gallic_p2_clear_guard = {
+    if = {
+        limit = { has_country_flag = terra_gallic_p2_guard_active }
+        remove_ideas = LGL_lingones_last_bastion
+        clr_country_flag = terra_gallic_p2_guard_active
+        14 = {
+            if = { limit = { has_state_flag = terra_lingones_original_fort_10 } set_building_level = { type = bunker level = 10 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_10 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_9 } set_building_level = { type = bunker level = 9 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_9 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_8 } set_building_level = { type = bunker level = 8 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_8 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_7 } set_building_level = { type = bunker level = 7 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_7 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_6 } set_building_level = { type = bunker level = 6 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_6 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_5 } set_building_level = { type = bunker level = 5 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_5 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_4 } set_building_level = { type = bunker level = 4 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_4 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_3 } set_building_level = { type = bunker level = 3 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_3 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_2 } set_building_level = { type = bunker level = 2 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_2 }
+            else_if = { limit = { has_state_flag = terra_lingones_original_fort_1 } set_building_level = { type = bunker level = 1 province = { id = 2565 } } clr_state_flag = terra_lingones_original_fort_1 }
+            else = { set_building_level = { type = bunker level = 0 province = { id = 2565 } } }
+        }
+        log = "DOT P2 GUARD: temporary defences removed."
+    }
+}
+# Country scope LGL. First eligible human among the three is prioritised over AI.
+# A single pending event prevents conflicting annexation requests.
+terra_gallic_p2_offer_siege = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = terra_gallic_p2_event_pending }
+            VCT = { terra_gallic_p21_victorian_siege_ready = yes }
+        }
+        set_global_flag = terra_gallic_p2_event_pending
+        log = "DOT P2.1 EVENT: Wellington siege offer sent exclusively to VCT."
+        VCT = { country_event = { id = terra_lingones_siege.1 } }
+    }
+}
+
+# P2.2: Ursus joins the first Victorian-Gallic war without waiting for its focus tree.
+# A separate war declaration avoids forcing a faction or joining unrelated wars.
+terra_gallic_p22_ursus_entry = {
+    if = {
+        limit = {
+            tag = LGL
+            has_capitulated = no
+            has_war_with = VCT
+            NOT = { has_global_flag = terra_gallic_partition_applied }
+            NOT = { has_global_flag = terra_gallic_scripted_peace_running }
+            NOT = { has_country_flag = terra_gallic_p22_ursus_joined }
+            country_exists = URS
+        }
+        if = {
+            limit = { has_war_with = URS }
+            set_country_flag = terra_gallic_p22_ursus_joined
+        }
+        else_if = {
+            limit = {
+                URS = {
+                    has_capitulated = no
+                    is_subject = no
+                    NOT = { is_in_faction_with = LGL }
+                    NOT = { has_war_with = VCT }
+                    NOT = { has_war_with = LTH }
+                    NOT = { is_in_peace_conference = yes }
+                }
+            }
+            URS = {
+                diplomatic_relation = { country = LGL relation = non_aggression_pact active = no }
+                set_truce = { target = LGL days = 0 }
+                declare_war_on = { target = LGL type = annex_everything }
             }
             if = {
-                limit = { terra_gallic_partition_exact_borders = yes has_global_flag = terra_gallic_partition_v011_verified }
-                set_global_flag = terra_gallic_scripted_peace_complete
-                log = "Terra v0.12: scripted treaty completed and borders verified."
+                limit = { has_war_with = URS }
+                set_country_flag = terra_gallic_p22_ursus_joined
+                log = "DOT P2.2 URS JOIN: Ursus entered the war against Gaul after Victoria."
             }
-            else = { log = "Terra v0.12: scripted treaty not verified; postwar fallback retained." }
+            else_if = {
+                limit = { NOT = { has_country_flag = terra_gallic_p22_ursus_failed_logged } }
+                set_country_flag = terra_gallic_p22_ursus_failed_logged
+                log = "DOT P2.2 URS WARNING: declaration did not establish a war relation; will retry daily."
+            }
         }
-        else = { log = "Terra v0.12: white peace did not clear every war; annexation skipped." }
-        clr_global_flag = terra_gallic_scripted_peace_running
+    }
+}
+# Separate siege diagnostics: report specific blockers when the siege approaches are reached.
+terra_gallic_p22_siege_diagnostics = {
+    if = {
+        limit = {
+            VCT = { terra_gallic_p21_victorian_siege_ready = yes }
+            NOT = { terra_gallic_scripted_peace_ready = yes }
+            NOT = { has_country_flag = terra_gallic_p22_siege_blocked_logged }
+        }
+        set_country_flag = terra_gallic_p22_siege_blocked_logged
+        log = "DOT P2.2 SIEGE BLOCKED: approaches reached but treaty preflight failed."
+        if = { limit = { NOT = { has_war_with = URS } } log = "DOT P2.2 BLOCKED: Ursus is not at war with Gaul." }
+        if = { limit = { NOT = { has_war_with = LTH } } log = "DOT P2.2 BLOCKED: Leithanien is not at war with Gaul." }
+        if = { limit = { URS = { has_war_with = KZM } } log = "DOT P2.2 BLOCKED: Ursus is still fighting Kazimierz." }
+        if = { limit = { VCT = { any_enemy_country = { NOT = { tag = LGL } } } } log = "DOT P2.2 BLOCKED: Victoria has another enemy." }
+        if = { limit = { LTH = { any_enemy_country = { NOT = { tag = LGL } } } } log = "DOT P2.2 BLOCKED: Leithanien has another enemy." }
+        if = { limit = { URS = { any_enemy_country = { NOT = { tag = LGL } } } } log = "DOT P2.2 BLOCKED: Ursus has another enemy." }
+        terra_gallic_p1_report_blocked = yes
+    }
+    else_if = {
+        limit = { terra_gallic_scripted_peace_ready = yes }
+        clr_country_flag = terra_gallic_p22_siege_blocked_logged
     }
 }

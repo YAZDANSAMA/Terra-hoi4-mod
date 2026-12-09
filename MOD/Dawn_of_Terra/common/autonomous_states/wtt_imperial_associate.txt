@@ -47,15 +47,15 @@ autonomy_state = {
 		OR = {
 			AND = {
 				OR = {
-					has_government = fascism
-					has_government = neutrality
+					OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy }
+					has_government = monarchism
 				}
 				OVERLORD = { original_tag = JAP }
 			}
 			AND = {
 				OR = {
-					has_government = fascism
-					has_government = neutrality
+					OR = { has_government = junta has_government = ethnonationalism has_government = corporatism has_government = theocracy }
+					has_government = monarchism
 				}
 				OVERLORD = { original_tag = MAN }
 			}			

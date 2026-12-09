@@ -27,3 +27,18 @@ add_ideas = VCT_shadow_of_columbia
 
 # Starting transport for the connected 1028 supply network.
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 124 producer = VCT }
+
+# Victoria Empire — common faction of the constituent kingdoms.
+set_rule = { can_create_factions = yes }
+if = {
+    limit = { has_dlc = "No Compromise, No Surrender" }
+    create_faction_from_template = { template = terra_faction_template_victoria name = TERRA_VICTORIA_EMPIRE }
+}
+if = {
+    limit = { NOT = { has_dlc = "No Compromise, No Surrender" } }
+    create_faction = TERRA_VICTORIA_EMPIRE
+}
+if = {
+    limit = { is_faction_leader = yes }
+    set_country_flag = VCT_imperial_faction_formed
+}

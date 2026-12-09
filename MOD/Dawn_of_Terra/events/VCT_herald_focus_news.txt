@@ -1,0 +1,748 @@
+add_namespace = victoria_herald
+
+news_event = {
+    id = victoria_herald.1
+    title = victoria_herald.1.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_imperial_agenda } text = victoria_herald.1.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_imperial_agenda } } text = victoria_herald.1.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.2
+    title = victoria_herald.2.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_industrial_powerhouse } text = victoria_herald.2.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_industrial_powerhouse } } text = victoria_herald.2.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.3
+    title = victoria_herald.3.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_industrial_expansion } text = victoria_herald.3.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_industrial_expansion } } text = victoria_herald.3.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.4
+    title = victoria_herald.4.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_originium_survey } text = victoria_herald.4.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_originium_survey } } text = victoria_herald.4.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.5
+    title = victoria_herald.5.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_national_infrastructure } text = victoria_herald.5.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_national_infrastructure } } text = victoria_herald.5.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.6
+    title = victoria_herald.6.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_imperial_railways } text = victoria_herald.6.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_imperial_railways } } text = victoria_herald.6.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.7
+    title = victoria_herald.7.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_expand_royal_academy } text = victoria_herald.7.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_expand_royal_academy } } text = victoria_herald.7.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.8
+    title = victoria_herald.8.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_increase_royal_research_funding } text = victoria_herald.8.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_increase_royal_research_funding } } text = victoria_herald.8.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.9
+    title = victoria_herald.9.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_recover_gallic_research } text = victoria_herald.9.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_recover_gallic_research } } text = victoria_herald.9.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.11
+    title = victoria_herald.11.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_royal_academy_laboratories } text = victoria_herald.11.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_royal_academy_laboratories } } text = victoria_herald.11.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.12
+    title = victoria_herald.12.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.12.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.13
+    title = victoria_herald.13.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.13.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.14
+    title = victoria_herald.14.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.14.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.15
+    title = victoria_herald.15.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.15.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.16
+    title = victoria_herald.16.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.16.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.17
+    title = victoria_herald.17.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.17.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.18
+    title = victoria_herald.18.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.18.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.19
+    title = victoria_herald.19.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.19.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.20
+    title = victoria_herald.20.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.20.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.21
+    title = victoria_herald.21.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.21.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.22
+    title = victoria_herald.22.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.22.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.23
+    title = victoria_herald.23.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.23.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.24
+    title = victoria_herald.24.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.24.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.25
+    title = victoria_herald.25.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.25.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.26
+    title = victoria_herald.26.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.26.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.27
+    title = victoria_herald.27.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.27.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.28
+    title = victoria_herald.28.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.28.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.29
+    title = victoria_herald.29.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.29.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.30
+    title = victoria_herald.30.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.30.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.31
+    title = victoria_herald.31.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.31.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.32
+    title = victoria_herald.32.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.32.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.33
+    title = victoria_herald.33.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.33.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.34
+    title = victoria_herald.34.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.34.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.35
+    title = victoria_herald.35.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.35.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.36
+    title = victoria_herald.36.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.36.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.37
+    title = victoria_herald.37.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.37.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.38
+    title = victoria_herald.38.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.38.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.39
+    title = victoria_herald.39.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.39.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.40
+    title = victoria_herald.40.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.40.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.41
+    title = victoria_herald.41.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.41.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.42
+    title = victoria_herald.42.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.42.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.43
+    title = victoria_herald.43.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.43.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.44
+    title = victoria_herald.44.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.44.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.45
+    title = victoria_herald.45.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.45.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.46
+    title = victoria_herald.46.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_military_development } text = victoria_herald.46.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_military_development } } text = victoria_herald.46.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.47
+    title = victoria_herald.47.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_fredericks_reforms } text = victoria_herald.47.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_fredericks_reforms } } text = victoria_herald.47.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.48
+    title = victoria_herald.48.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_officer_academies } text = victoria_herald.48.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_officer_academies } } text = victoria_herald.48.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.49
+    title = victoria_herald.49.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_standing_army } text = victoria_herald.49.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_standing_army } } text = victoria_herald.49.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.50
+    title = victoria_herald.50.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_imperial_arsenals } text = victoria_herald.50.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_imperial_arsenals } } text = victoria_herald.50.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.51
+    title = victoria_herald.51.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_logistical_readiness } text = victoria_herald.51.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_logistical_readiness } } text = victoria_herald.51.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.52
+    title = victoria_herald.52.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_elite_corps } text = victoria_herald.52.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_elite_corps } } text = victoria_herald.52.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.53
+    title = victoria_herald.53.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_continental_readiness } text = victoria_herald.53.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_continental_readiness } } text = victoria_herald.53.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.54
+    title = victoria_herald.54.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.54.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.55
+    title = victoria_herald.55.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.55.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.56
+    title = victoria_herald.56.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.56.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.57
+    title = victoria_herald.57.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.57.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.58
+    title = victoria_herald.58.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.58.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.59
+    title = victoria_herald.59.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.59.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.60
+    title = victoria_herald.60.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.60.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.61
+    title = victoria_herald.61.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.61.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.62
+    title = victoria_herald.62.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.62.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.63
+    title = victoria_herald.63.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.63.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.64
+    title = victoria_herald.64.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = victoria_herald.64.crown
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.65
+    title = victoria_herald.65.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_county_public_works } text = victoria_herald.65.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_county_public_works } } text = victoria_herald.65.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.66
+    title = victoria_herald.66.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_kantia_collieries } text = victoria_herald.66.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_kantia_collieries } } text = victoria_herald.66.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.67
+    title = victoria_herald.67.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_hornwell_ironworks } text = victoria_herald.67.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_hornwell_ironworks } } text = victoria_herald.67.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.68
+    title = victoria_herald.68.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_leedshire_workshops } text = victoria_herald.68.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_leedshire_workshops } } text = victoria_herald.68.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.69
+    title = victoria_herald.69.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_imperial_standards } text = victoria_herald.69.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_imperial_standards } } text = victoria_herald.69.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.70
+    title = victoria_herald.70.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_technical_colleges } text = victoria_herald.70.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_technical_colleges } } text = victoria_herald.70.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.71
+    title = victoria_herald.71.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_electrical_laboratories } text = victoria_herald.71.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_electrical_laboratories } } text = victoria_herald.71.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.72
+    title = victoria_herald.72.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_field_artillery_programme } text = victoria_herald.72.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_field_artillery_programme } } text = victoria_herald.72.crown }
+    option = { name = VCT_herald_ack }
+}
+
+news_event = {
+    id = victoria_herald.73
+    title = victoria_herald.73.t
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    major = no
+    desc = { trigger = { has_country_flag = VCT_herald_parl_army_field_services } text = victoria_herald.73.parl }
+    desc = { trigger = { NOT = { has_country_flag = VCT_herald_parl_army_field_services } } text = victoria_herald.73.crown }
+    option = { name = VCT_herald_ack }
+}

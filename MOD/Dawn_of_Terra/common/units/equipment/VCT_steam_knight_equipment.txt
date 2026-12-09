@@ -1,0 +1,35 @@
+# SK1 experimental; finite initial armour stock, no production.
+equipments = {
+    VCT_steam_knight_armour = {
+        year = 1028
+        is_archetype = yes
+        picture = archetype_infantry_equipment
+        is_buildable = no
+        type = infantry
+        group_by = archetype
+        interface_category = interface_category_land
+        active = yes
+        reliability = 0.85
+        maximum_speed = 4
+        defense = 14
+        breakthrough = 10
+        hardness = 0.60
+        armor_value = 20
+        soft_attack = 7
+        hard_attack = 4
+        ap_attack = 12
+        lend_lease_cost = 1
+        build_cost_ic = 20
+        can_license = no
+    }
+    VCT_steam_knight_armour_1 = {
+        year = 1028
+        archetype = VCT_steam_knight_armour
+        active = no
+        is_buildable = no
+        can_be_produced = { always = no }
+        priority = 10
+        visual_level = 0
+        can_license = no
+    }
+}

@@ -1,0 +1,240 @@
+terra_gallic_refugee_policy_accepted = {
+    if = {
+        limit = { tag = VCT NOT = { OR = { has_global_flag = terra_gallic_refugees_vct_accepted has_global_flag = terra_gallic_refugees_vct_rejected } } }
+        set_global_flag = terra_gallic_refugees_vct_accepted
+        set_country_flag = terra_gallic_refugee_policy_answered
+        log = "DOT P2.4 POLICY: VCT accepted."
+        news_event = { id = terra_gallic_diaspora_news.1 }
+    }
+    if = {
+        limit = { tag = LTH NOT = { OR = { has_global_flag = terra_gallic_refugees_lth_accepted has_global_flag = terra_gallic_refugees_lth_rejected } } }
+        set_global_flag = terra_gallic_refugees_lth_accepted
+        set_country_flag = terra_gallic_refugee_policy_answered
+        log = "DOT P2.4 POLICY: LTH accepted."
+        news_event = { id = terra_gallic_diaspora_news.3 }
+    }
+    if = {
+        limit = { tag = CLM NOT = { OR = { has_global_flag = terra_gallic_refugees_clm_accepted has_global_flag = terra_gallic_refugees_clm_rejected } } }
+        set_global_flag = terra_gallic_refugees_clm_accepted
+        set_country_flag = terra_gallic_refugee_policy_answered
+        log = "DOT P2.4 POLICY: CLM accepted."
+        news_event = { id = terra_gallic_diaspora_news.5 }
+    }
+    every_other_country = {
+        add_opinion_modifier = { target = ROOT modifier = terra_gallic_refugees_accepted_opinion }
+        add_opinion_modifier = { target = ROOT modifier = terra_gallic_refugees_accepted_trade }
+    }
+}
+
+terra_gallic_refugee_policy_rejected = {
+    if = {
+        limit = { tag = VCT NOT = { OR = { has_global_flag = terra_gallic_refugees_vct_accepted has_global_flag = terra_gallic_refugees_vct_rejected } } }
+        set_global_flag = terra_gallic_refugees_vct_rejected
+        set_country_flag = terra_gallic_refugee_policy_answered
+        log = "DOT P2.4 POLICY: VCT rejected."
+        news_event = { id = terra_gallic_diaspora_news.2 }
+    }
+    if = {
+        limit = { tag = LTH NOT = { OR = { has_global_flag = terra_gallic_refugees_lth_accepted has_global_flag = terra_gallic_refugees_lth_rejected } } }
+        set_global_flag = terra_gallic_refugees_lth_rejected
+        set_country_flag = terra_gallic_refugee_policy_answered
+        log = "DOT P2.4 POLICY: LTH rejected."
+        news_event = { id = terra_gallic_diaspora_news.4 }
+    }
+    if = {
+        limit = { tag = CLM NOT = { OR = { has_global_flag = terra_gallic_refugees_clm_accepted has_global_flag = terra_gallic_refugees_clm_rejected } } }
+        set_global_flag = terra_gallic_refugees_clm_rejected
+        set_country_flag = terra_gallic_refugee_policy_answered
+        log = "DOT P2.4 POLICY: CLM rejected."
+        news_event = { id = terra_gallic_diaspora_news.6 }
+    }
+    every_other_country = {
+        add_opinion_modifier = { target = ROOT modifier = terra_gallic_refugees_rejected_opinion }
+        add_opinion_modifier = { target = ROOT modifier = terra_gallic_refugees_rejected_trade }
+    }
+}
+
+terra_gallic_refugee_settlement_tick = {
+    if = {
+        limit = { NOT = { country_exists = VCT } NOT = { OR = { has_global_flag = terra_gallic_refugees_vct_accepted has_global_flag = terra_gallic_refugees_vct_rejected } } }
+        set_global_flag = terra_gallic_refugees_vct_rejected
+        log = "DOT P2.4 POLICY: VCT unavailable before choice; route closed."
+    }
+    if = {
+        limit = { NOT = { country_exists = LTH } NOT = { OR = { has_global_flag = terra_gallic_refugees_lth_accepted has_global_flag = terra_gallic_refugees_lth_rejected } } }
+        set_global_flag = terra_gallic_refugees_lth_rejected
+        log = "DOT P2.4 POLICY: LTH unavailable before choice; route closed."
+    }
+    if = {
+        limit = { NOT = { country_exists = CLM } NOT = { OR = { has_global_flag = terra_gallic_refugees_clm_accepted has_global_flag = terra_gallic_refugees_clm_rejected } } }
+        set_global_flag = terra_gallic_refugees_clm_rejected
+        log = "DOT P2.4 POLICY: CLM unavailable before choice; route closed."
+    }
+    if = {
+        limit = { terra_gallic_refugee_policies_ready = yes }
+        if = {
+            limit = { NOT = { has_global_flag = terra_gallic_refugees_vct_settled } }
+            if = {
+                limit = { has_global_flag = terra_gallic_refugees_vct_rejected }
+                set_global_flag = terra_gallic_refugees_vct_settled
+            }
+            else_if = {
+                limit = { terra_gallic_refugee_vct_safe = yes }
+                VCT = { terra_gallic_diaspora_snapshot = yes }
+                20 = { add_manpower = 1000000 add_manpower = 500000 }
+                18 = { add_manpower = 500000 }
+                1 = { add_manpower = 600000 }
+                15 = { add_manpower = 450000 }
+                19 = { add_manpower = 450000 }
+                if = {
+                    limit = { has_global_flag = terra_gallic_refugees_clm_rejected }
+                    20 = { add_manpower = 1000000 add_manpower = 400000 }
+                    18 = { add_manpower = 450000 }
+                    1 = { add_manpower = 550000 }
+                    15 = { add_manpower = 425000 }
+                    19 = { add_manpower = 425000 }
+                }
+                if = {
+                    limit = { has_global_flag = terra_gallic_refugees_clm_rejected has_global_flag = terra_gallic_refugees_lth_rejected }
+                    20 = { add_manpower = 400000 }
+                    18 = { add_manpower = 150000 }
+                    1 = { add_manpower = 150000 }
+                    15 = { add_manpower = 150000 }
+                    19 = { add_manpower = 150000 }
+                }
+                set_global_flag = terra_gallic_refugees_vct_settled
+                VCT = {
+                    set_variable = { dot_gallic_arrivals_k = 3500 }
+                    if = { limit = { has_global_flag = terra_gallic_refugees_clm_rejected } add_to_variable = { dot_gallic_arrivals_k = 3250 } }
+                    if = { limit = { has_global_flag = terra_gallic_refugees_clm_rejected has_global_flag = terra_gallic_refugees_lth_rejected } add_to_variable = { dot_gallic_arrivals_k = 1000 } }
+                    terra_gallic_diaspora_initialize = yes
+                }
+                log = "DOT P2.4 SETTLED: VCT admission allocations delivered once."
+            }
+        }
+        if = {
+            limit = { NOT = { has_global_flag = terra_gallic_refugees_lth_settled } }
+            if = {
+                limit = { has_global_flag = terra_gallic_refugees_lth_rejected }
+                set_global_flag = terra_gallic_refugees_lth_settled
+            }
+            else_if = {
+                limit = { terra_gallic_refugee_lth_safe = yes }
+                LTH = { terra_gallic_diaspora_snapshot = yes }
+                43 = { add_manpower = 1000000 }
+                42 = { add_manpower = 500000 }
+                44 = { add_manpower = 500000 }
+                set_global_flag = terra_gallic_refugees_lth_settled
+                LTH = {
+                    set_variable = { dot_gallic_arrivals_k = 2000 }
+                    terra_gallic_diaspora_initialize = yes
+                }
+                log = "DOT P2.4 SETTLED: LTH admission allocations delivered once."
+            }
+        }
+        if = {
+            limit = { NOT = { has_global_flag = terra_gallic_refugees_clm_settled } }
+            if = {
+                limit = { has_global_flag = terra_gallic_refugees_clm_rejected }
+                set_global_flag = terra_gallic_refugees_clm_settled
+            }
+            else_if = {
+                limit = { terra_gallic_refugee_clm_safe = yes }
+                CLM = { terra_gallic_diaspora_snapshot = yes }
+                161 = { add_manpower = 1000000 add_manpower = 1000000 add_manpower = 500000 }
+                162 = { add_manpower = 1000000 add_manpower = 1000000 add_manpower = 500000 }
+                163 = { add_manpower = 1000000 add_manpower = 500000 }
+                if = {
+                    limit = { has_global_flag = terra_gallic_refugees_vct_rejected }
+                    161 = { add_manpower = 1000000 add_manpower = 500000 }
+                    162 = { add_manpower = 1000000 add_manpower = 250000 }
+                    163 = { add_manpower = 750000 }
+                }
+                if = {
+                    limit = { has_global_flag = terra_gallic_refugees_lth_rejected }
+                    161 = { add_manpower = 800000 }
+                    162 = { add_manpower = 800000 }
+                    163 = { add_manpower = 400000 }
+                }
+                set_global_flag = terra_gallic_refugees_clm_settled
+                CLM = {
+                    set_variable = { dot_gallic_arrivals_k = 6500 }
+                    if = { limit = { has_global_flag = terra_gallic_refugees_vct_rejected } add_to_variable = { dot_gallic_arrivals_k = 3500 } }
+                    if = { limit = { has_global_flag = terra_gallic_refugees_lth_rejected } add_to_variable = { dot_gallic_arrivals_k = 2000 } }
+                    terra_gallic_diaspora_initialize = yes
+                }
+                log = "DOT P2.4 SETTLED: CLM admission allocations delivered once."
+            }
+        }
+        if = {
+            limit = { NOT = { has_global_flag = terra_gallic_refugees_bgl_settled } }
+            if = {
+                limit = { has_global_flag = terra_gallic_refugees_clm_accepted }
+                set_global_flag = terra_gallic_refugees_bgl_settled
+            }
+            else_if = {
+                limit = { terra_gallic_refugee_bgl_safe = yes }
+                BGL = { terra_gallic_diaspora_snapshot = yes }
+                if = {
+                    limit = { has_global_flag = terra_gallic_refugees_vct_accepted }
+                    65 = { add_manpower = 812500 }
+                    66 = { add_manpower = 812500 }
+                    64 = { add_manpower = 406250 }
+                    68 = { add_manpower = 406250 }
+                    70 = { add_manpower = 406250 }
+                    71 = { add_manpower = 406250 }
+                    if = {
+                        limit = { has_global_flag = terra_gallic_refugees_lth_rejected }
+                        65 = { add_manpower = 250000 }
+                        66 = { add_manpower = 250000 }
+                        64 = { add_manpower = 125000 }
+                        68 = { add_manpower = 125000 }
+                        70 = { add_manpower = 125000 }
+                        71 = { add_manpower = 125000 }
+                    }
+                }
+                else = {
+                    65 = { add_manpower = 1000000 add_manpower = 625000 }
+                    66 = { add_manpower = 1000000 add_manpower = 625000 }
+                    64 = { add_manpower = 812500 }
+                    68 = { add_manpower = 812500 }
+                    70 = { add_manpower = 812500 }
+                    71 = { add_manpower = 812500 }
+                    65 = { add_manpower = 875000 }
+                    66 = { add_manpower = 875000 }
+                    64 = { add_manpower = 437500 }
+                    68 = { add_manpower = 437500 }
+                    70 = { add_manpower = 437500 }
+                    71 = { add_manpower = 437500 }
+                    if = {
+                        limit = { has_global_flag = terra_gallic_refugees_lth_rejected }
+                        65 = { add_manpower = 500000 }
+                        66 = { add_manpower = 500000 }
+                        64 = { add_manpower = 250000 }
+                        68 = { add_manpower = 250000 }
+                        70 = { add_manpower = 250000 }
+                        71 = { add_manpower = 250000 }
+                    }
+                }
+                set_global_flag = terra_gallic_refugees_bgl_settled
+                BGL = {
+                    set_variable = { dot_gallic_arrivals_k = 10000 }
+                    if = { limit = { has_global_flag = terra_gallic_refugees_vct_accepted } set_variable = { dot_gallic_arrivals_k = 3250 } }
+                    if = {
+                        limit = { has_global_flag = terra_gallic_refugees_lth_rejected }
+                        if = { limit = { has_global_flag = terra_gallic_refugees_vct_accepted } add_to_variable = { dot_gallic_arrivals_k = 1000 } }
+                        else = { add_to_variable = { dot_gallic_arrivals_k = 2000 } }
+                    }
+                    terra_gallic_diaspora_initialize = yes
+                }
+                log = "DOT P2.4 SETTLED: BGL homeland refuge delivered once."
+            }
+        }
+        if = {
+            limit = { has_global_flag = terra_gallic_refugees_vct_settled has_global_flag = terra_gallic_refugees_lth_settled has_global_flag = terra_gallic_refugees_clm_settled has_global_flag = terra_gallic_refugees_bgl_settled }
+            clr_global_flag = terra_gallic_refugees_pending
+            set_global_flag = terra_gallic_refugees_resolved
+            log = "DOT P2.4 SUCCESS: all 12M refugee allocations processed."
+        }
+    }
+}

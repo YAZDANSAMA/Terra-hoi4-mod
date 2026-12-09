@@ -1,0 +1,386 @@
+# Country scope, VCT only.
+VCT_tp_parl_imperial_agenda_eligible = {
+    NOT = { has_completed_focus = VCT_imperial_agenda }
+    
+    
+    
+    NOT = { focus_progress = { focus = VCT_imperial_agenda progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_imperial_agenda }
+    NOT = { has_country_flag = VCT_tp_native_imperial_agenda }
+}
+
+VCT_tp_parl_industrial_powerhouse_eligible = {
+    NOT = { has_completed_focus = VCT_industrial_powerhouse }
+    has_completed_focus = VCT_imperial_agenda
+    
+    
+    NOT = { focus_progress = { focus = VCT_industrial_powerhouse progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_industrial_powerhouse }
+    NOT = { has_country_flag = VCT_tp_native_industrial_powerhouse }
+}
+
+VCT_tp_parl_industrial_expansion_eligible = {
+    NOT = { has_completed_focus = VCT_industrial_expansion }
+    has_completed_focus = VCT_industrial_powerhouse
+    any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT }
+    
+    NOT = { focus_progress = { focus = VCT_industrial_expansion progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_industrial_expansion }
+    NOT = { has_country_flag = VCT_tp_native_industrial_expansion }
+}
+
+VCT_tp_parl_originium_survey_eligible = {
+    NOT = { has_completed_focus = VCT_originium_survey }
+    has_completed_focus = VCT_industrial_expansion
+    owns_state = 16
+			controls_state = 16
+    
+    NOT = { focus_progress = { focus = VCT_originium_survey progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_originium_survey }
+    NOT = { has_country_flag = VCT_tp_native_originium_survey }
+}
+
+VCT_tp_parl_national_infrastructure_eligible = {
+    NOT = { has_completed_focus = VCT_national_infrastructure }
+    has_completed_focus = VCT_industrial_powerhouse
+    owns_state = 20
+			controls_state = 20
+    
+    NOT = { focus_progress = { focus = VCT_national_infrastructure progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_national_infrastructure }
+    NOT = { has_country_flag = VCT_tp_native_national_infrastructure }
+}
+
+VCT_tp_parl_imperial_railways_eligible = {
+    NOT = { has_completed_focus = VCT_imperial_railways }
+    has_completed_focus = VCT_national_infrastructure
+    owns_state = 16
+			controls_state = 16
+			owns_state = 18
+    controls_state = 18
+    owns_state = 20
+			controls_state = 20
+			can_build_railway = {
+				build_only_on_allied = yes
+				path = { 2385 8075 8073 5944 5941 }
+			}
+    
+    NOT = { focus_progress = { focus = VCT_imperial_railways progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_imperial_railways }
+    NOT = { has_country_flag = VCT_tp_native_imperial_railways }
+}
+
+# Academy costs are paid once, on authorisation/completion; the construction idea runs for 50 days.
+VCT_academy_expansion_affordable = {
+    has_political_power > 49.999
+    num_of_civilian_factories_available_for_projects > 3
+}
+VCT_academy_funding_affordable = {
+    has_political_power > 24.999
+    NOT = { has_idea = VCT_royal_academy_construction }
+}
+# Victory must be recognised, and southern Gaul held directly or by the loyal constituent kingdom.
+VCT_academy_gallic_access = {
+    tag = VCT
+    has_capitulated = no
+    NOT = { has_war_with = LGL }
+    OR = {
+        has_country_flag = VCT_gallic_peace_victory
+        has_country_flag = VCT_shadow_resolved_gaul
+    }
+    OR = {
+        VCT_basse_gaule_all_held = yes
+        AND = {
+            VCT_basse_gaule_registered = yes
+            14 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+            64 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+            65 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+            66 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+            68 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+            70 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+            71 = { OR = { is_controlled_by = VCT is_controlled_by = BGL } }
+        }
+    }
+}
+
+VCT_tp_parl_expand_royal_academy_valid = {
+    NOT = { has_completed_focus = VCT_expand_royal_academy }
+    has_completed_focus = VCT_imperial_agenda
+    NOT = { focus_progress = { focus = VCT_expand_royal_academy progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_expand_royal_academy }
+    NOT = { has_country_flag = VCT_tp_native_expand_royal_academy }
+}
+
+VCT_tp_parl_expand_royal_academy_eligible = {
+    VCT_tp_parl_expand_royal_academy_valid = yes
+    VCT_academy_expansion_affordable = yes
+}
+
+VCT_tp_parl_increase_royal_research_funding_valid = {
+    NOT = { has_completed_focus = VCT_increase_royal_research_funding }
+    has_completed_focus = VCT_expand_royal_academy
+    NOT = { focus_progress = { focus = VCT_increase_royal_research_funding progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_increase_royal_research_funding }
+    NOT = { has_country_flag = VCT_tp_native_increase_royal_research_funding }
+}
+
+VCT_tp_parl_increase_royal_research_funding_eligible = {
+    VCT_tp_parl_increase_royal_research_funding_valid = yes
+    VCT_academy_funding_affordable = yes
+}
+
+VCT_tp_parl_recover_gallic_research_eligible = {
+    NOT = { has_completed_focus = VCT_recover_gallic_research }
+    has_completed_focus = VCT_royal_academy_laboratories
+    has_completed_focus = VCT_gallic_settlement
+    VCT_academy_gallic_access = yes
+    NOT = { focus_progress = { focus = VCT_recover_gallic_research progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_recover_gallic_research }
+    NOT = { has_country_flag = VCT_tp_native_recover_gallic_research }
+}
+
+VCT_tp_parl_royal_academy_laboratories_eligible = {
+    NOT = { has_completed_focus = VCT_royal_academy_laboratories }
+    has_completed_focus = VCT_technical_colleges
+    NOT = { focus_progress = { focus = VCT_royal_academy_laboratories progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_royal_academy_laboratories }
+    NOT = { has_country_flag = VCT_tp_native_royal_academy_laboratories }
+}
+
+VCT_tp_parl_royal_military_laboratories_eligible = {
+    NOT = { has_completed_focus = VCT_royal_military_laboratories }
+    has_completed_focus = VCT_increase_royal_research_funding
+    
+    NOT = { focus_progress = { focus = VCT_royal_military_laboratories progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_royal_military_laboratories }
+    NOT = { has_country_flag = VCT_tp_native_royal_military_laboratories }
+}
+
+VCT_tp_parl_advance_originium_engineering_eligible = {
+    NOT = { has_completed_focus = VCT_advance_originium_engineering }
+    has_completed_focus = VCT_increase_royal_research_funding
+    NOT = { focus_progress = { focus = VCT_advance_originium_engineering progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_advance_originium_engineering }
+    NOT = { has_country_flag = VCT_tp_native_advance_originium_engineering }
+}
+
+VCT_tp_parl_laboratory_to_factory_eligible = {
+    NOT = { has_completed_focus = VCT_laboratory_to_factory }
+    has_completed_focus = VCT_recover_gallic_research
+    
+    NOT = { focus_progress = { focus = VCT_laboratory_to_factory progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_laboratory_to_factory }
+    NOT = { has_country_flag = VCT_tp_native_laboratory_to_factory }
+}
+
+VCT_tp_parl_gaulish_railway_engineering_eligible = {
+    NOT = { has_completed_focus = VCT_gaulish_railway_engineering }
+    has_completed_focus = VCT_recover_gallic_research
+    VCT_academy_gallic_access = yes
+    NOT = { focus_progress = { focus = VCT_gaulish_railway_engineering progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_gaulish_railway_engineering }
+    NOT = { has_country_flag = VCT_tp_native_gaulish_railway_engineering }
+}
+
+VCT_tp_parl_gallic_imperial_arsenals_eligible = {
+    NOT = { has_completed_focus = VCT_gallic_imperial_arsenals }
+    has_completed_focus = VCT_laboratory_to_factory
+    has_completed_focus = VCT_gaulish_railway_engineering
+    VCT_academy_gallic_access = yes
+    NOT = { focus_progress = { focus = VCT_gallic_imperial_arsenals progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_gallic_imperial_arsenals }
+    NOT = { has_country_flag = VCT_tp_native_gallic_imperial_arsenals }
+}
+
+VCT_tp_parl_military_development_eligible = {
+    NOT = { has_completed_focus = VCT_military_development }
+    
+    
+    
+    NOT = { focus_progress = { focus = VCT_military_development progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_military_development }
+    NOT = { has_country_flag = VCT_tp_native_military_development }
+}
+
+VCT_tp_parl_fredericks_reforms_eligible = {
+    NOT = { has_completed_focus = VCT_fredericks_reforms }
+    has_completed_focus = VCT_military_development
+    NOT = { focus_progress = { focus = VCT_fredericks_reforms progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_fredericks_reforms }
+    NOT = { has_country_flag = VCT_tp_native_fredericks_reforms }
+}
+
+VCT_tp_parl_officer_academies_eligible = {
+    NOT = { has_completed_focus = VCT_officer_academies }
+    has_completed_focus = VCT_fredericks_reforms
+    NOT = { focus_progress = { focus = VCT_officer_academies progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_officer_academies }
+    NOT = { has_country_flag = VCT_tp_native_officer_academies }
+}
+
+VCT_tp_parl_standing_army_eligible = {
+    NOT = { has_completed_focus = VCT_standing_army }
+    has_completed_focus = VCT_officer_academies
+    has_idea = VCT_fredericks_military_reforms
+    
+    NOT = { focus_progress = { focus = VCT_standing_army progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_standing_army }
+    NOT = { has_country_flag = VCT_tp_native_standing_army }
+}
+
+VCT_tp_parl_imperial_arsenals_eligible = {
+    NOT = { has_completed_focus = VCT_imperial_arsenals }
+    has_completed_focus = VCT_fredericks_reforms
+    any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT }
+    
+    NOT = { focus_progress = { focus = VCT_imperial_arsenals progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_imperial_arsenals }
+    NOT = { has_country_flag = VCT_tp_native_imperial_arsenals }
+}
+
+VCT_tp_parl_logistical_readiness_eligible = {
+    NOT = { has_completed_focus = VCT_logistical_readiness }
+    has_completed_focus = VCT_fredericks_reforms
+    NOT = { focus_progress = { focus = VCT_logistical_readiness progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_logistical_readiness }
+    NOT = { has_country_flag = VCT_tp_native_logistical_readiness }
+}
+
+VCT_tp_parl_elite_corps_eligible = {
+    NOT = { has_completed_focus = VCT_elite_corps }
+    has_completed_focus = VCT_standing_army
+    NOT = { focus_progress = { focus = VCT_elite_corps progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_elite_corps }
+    NOT = { has_country_flag = VCT_tp_native_elite_corps }
+}
+
+VCT_tp_parl_continental_readiness_eligible = {
+    NOT = { has_completed_focus = VCT_continental_readiness }
+    has_completed_focus = VCT_standing_army
+    has_completed_focus = VCT_army_field_services
+    NOT = { focus_progress = { focus = VCT_continental_readiness progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_continental_readiness }
+    NOT = { has_country_flag = VCT_tp_native_continental_readiness }
+}
+
+VCT_tp_duke_ducal_council_eligible = {
+    NOT = { has_completed_focus = VCT_ducal_council }
+    
+    
+    
+    
+}
+
+VCT_tp_duke_ducal_estates_eligible = {
+    NOT = { has_completed_focus = VCT_ducal_estates }
+    has_completed_focus = VCT_ducal_council
+    
+    
+    
+}
+
+VCT_tp_duke_ducal_investments_eligible = {
+    NOT = { has_completed_focus = VCT_ducal_investments }
+    has_completed_focus = VCT_ducal_estates
+    
+    
+    
+}
+
+VCT_tp_duke_ducal_lobby_eligible = {
+    NOT = { has_completed_focus = VCT_ducal_lobby }
+    has_completed_focus = VCT_ducal_council
+    
+    
+    
+}
+
+VCT_tp_duke_ducal_spoils_eligible = {
+    NOT = { has_completed_focus = VCT_ducal_spoils }
+    has_completed_focus = VCT_ducal_investments
+    has_completed_focus = VCT_ducal_lobby
+    VCT_gallic_postwar_available = yes
+    
+    
+}
+
+# A4 — Development expansion, country scope
+VCT_tp_parl_county_public_works_eligible = {
+    NOT = { has_completed_focus = VCT_county_public_works }
+    has_completed_focus = VCT_national_infrastructure
+    owns_state = 17 controls_state = 17 17 = { is_core_of = ROOT }
+            owns_state = 19 controls_state = 19 19 = { is_core_of = ROOT }
+    NOT = { focus_progress = { focus = VCT_county_public_works progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_county_public_works }
+    NOT = { has_country_flag = VCT_tp_native_county_public_works }
+}
+
+VCT_tp_parl_kantia_collieries_eligible = {
+    NOT = { has_completed_focus = VCT_kantia_collieries }
+    has_completed_focus = VCT_industrial_expansion
+    owns_state = 15 controls_state = 15 15 = { is_core_of = ROOT }
+    NOT = { focus_progress = { focus = VCT_kantia_collieries progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_kantia_collieries }
+    NOT = { has_country_flag = VCT_tp_native_kantia_collieries }
+}
+
+VCT_tp_parl_hornwell_ironworks_eligible = {
+    NOT = { has_completed_focus = VCT_hornwell_ironworks }
+    has_completed_focus = VCT_industrial_expansion
+    owns_state = 19 controls_state = 19 19 = { is_core_of = ROOT }
+    NOT = { focus_progress = { focus = VCT_hornwell_ironworks progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_hornwell_ironworks }
+    NOT = { has_country_flag = VCT_tp_native_hornwell_ironworks }
+}
+
+VCT_tp_parl_leedshire_workshops_eligible = {
+    NOT = { has_completed_focus = VCT_leedshire_workshops }
+    has_completed_focus = VCT_industrial_expansion
+    owns_state = 1 controls_state = 1 1 = { is_core_of = ROOT }
+    NOT = { focus_progress = { focus = VCT_leedshire_workshops progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_leedshire_workshops }
+    NOT = { has_country_flag = VCT_tp_native_leedshire_workshops }
+}
+
+VCT_tp_parl_imperial_standards_eligible = {
+    NOT = { has_completed_focus = VCT_imperial_standards }
+    has_completed_focus = VCT_leedshire_workshops
+    
+    NOT = { focus_progress = { focus = VCT_imperial_standards progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_imperial_standards }
+    NOT = { has_country_flag = VCT_tp_native_imperial_standards }
+}
+
+VCT_tp_parl_technical_colleges_eligible = {
+    NOT = { has_completed_focus = VCT_technical_colleges }
+    has_completed_focus = VCT_increase_royal_research_funding
+    
+    NOT = { focus_progress = { focus = VCT_technical_colleges progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_technical_colleges }
+    NOT = { has_country_flag = VCT_tp_native_technical_colleges }
+}
+
+VCT_tp_parl_electrical_laboratories_eligible = {
+    NOT = { has_completed_focus = VCT_electrical_laboratories }
+    has_completed_focus = VCT_technical_colleges
+    
+    NOT = { focus_progress = { focus = VCT_electrical_laboratories progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_electrical_laboratories }
+    NOT = { has_country_flag = VCT_tp_native_electrical_laboratories }
+}
+
+VCT_tp_parl_field_artillery_programme_eligible = {
+    NOT = { has_completed_focus = VCT_field_artillery_programme }
+    has_completed_focus = VCT_imperial_arsenals
+    NOT = { focus_progress = { focus = VCT_field_artillery_programme progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_field_artillery_programme }
+    NOT = { has_country_flag = VCT_tp_native_field_artillery_programme }
+}
+
+VCT_tp_parl_army_field_services_eligible = {
+    NOT = { has_completed_focus = VCT_army_field_services }
+    has_completed_focus = VCT_logistical_readiness
+    NOT = { focus_progress = { focus = VCT_army_field_services progress > 0 } }
+    NOT = { has_shine_effect_on_focus = VCT_army_field_services }
+    NOT = { has_country_flag = VCT_tp_native_army_field_services }
+}

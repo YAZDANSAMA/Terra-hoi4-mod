@@ -1,0 +1,20 @@
+on_actions = {
+    on_daily = {
+        effect = {
+            if = {
+                limit = { tag = VCT has_focus_tree = VCT_national_focus }
+                if = {
+                    limit = { NOT = { has_country_flag = VCT_tp_initialized } }
+                    set_country_flag = VCT_tp_initialized
+                    set_variable = { VCT_tp_parl_days = 56 }
+                    set_variable = { VCT_tp_duke_days = 84 }
+                    set_variable = { VCT_tp_influence = 40 }
+                }
+                else = {
+                    VCT_tp_parl_tick = yes
+                    VCT_tp_duke_tick = yes
+                }
+            }
+        }
+    }
+}

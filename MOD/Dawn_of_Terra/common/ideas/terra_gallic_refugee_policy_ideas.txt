@@ -1,0 +1,13 @@
+ideas = {
+    country = {
+        terra_gallic_refugee_integration = {
+            picture = generic_infantry_bonus
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                production_speed_buildings_factor = -0.05
+                consumer_goods_factor = 0.10
+            }
+        }
+    }
+}

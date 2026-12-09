@@ -1014,7 +1014,7 @@ technologies = {
 			modifier = {
 				add = 1
 				date > 1035.9.1
-				NOT = { has_government = democratic }
+				NOT = { OR = { has_government = social_democracy has_government = classical_liberalism has_government = technocracy } }
 				num_of_military_factories > 150
 			}
 			

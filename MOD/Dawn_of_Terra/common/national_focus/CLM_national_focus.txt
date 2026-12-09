@@ -1351,8 +1351,11 @@ focus_tree = {
 					}
 				}
 			}
-			mio:CLM_columbian_car_and_foundry_organization = {
-				add_mio_size = 1
+			if = {
+				limit = { has_military_industrial_organization = CLM_columbian_car_and_foundry_organization }
+				mio:CLM_columbian_car_and_foundry_organization = {
+					add_mio_size = 1
+				}
 			}
 		}
 	}
@@ -1819,9 +1822,12 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			create_intelligence_agency = {
-				name = "Maylander"
-				icon = "GFX_intelligence_agency_logo_generic_4"
+			if = {
+				limit = { has_dlc = "La Resistance" has_intelligence_agency = no }
+				create_intelligence_agency = {
+					name = "Maylander"
+					icon = "GFX_intelligence_agency_logo_generic_4"
+				}
 			}
 		}
 	}
@@ -3564,8 +3570,11 @@ focus_tree = {
 					}
 				}
 			}
-			mio:CLM_chamberville_locomotive_works_organization = {
-				add_mio_size = 3
+			if = {
+				limit = { has_military_industrial_organization = CLM_chamberville_locomotive_works_organization }
+				mio:CLM_chamberville_locomotive_works_organization = {
+					add_mio_size = 3
+				}
 			}
 		}
 	}
@@ -8099,12 +8108,12 @@ focus_tree = {
 			build_railway = {
 				level = 5
 				fallback = yes
-				path = { 218 5718 5722 }
+				path = { 218 5712 5718 5713 5722 }
 			}
 			build_railway = {
 				level = 5
 				fallback = yes
-				path = { 218 2541 4133 }
+				path = { 218 1110 2538 2541 2539 4133 }
 			}
 		}
 	}

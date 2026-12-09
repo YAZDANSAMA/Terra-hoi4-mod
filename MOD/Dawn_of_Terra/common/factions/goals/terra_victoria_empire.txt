@@ -1,0 +1,10 @@
+# Charter manifest only; no stat bonus or completion reward.
+terra_victoria_common_defence = {
+    name = TERRA_VICTORIA_COMMON_DEFENCE
+    description = TERRA_VICTORIA_COMMON_DEFENCE_DESC
+    is_manifest = yes
+    ratio_progress = {
+        total_amount = 3
+        completed_amount_collection = collection:terra_us_members
+    }
+}

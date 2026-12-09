@@ -1,0 +1,26 @@
+add_namespace = terra_lingones_siege
+country_event = {
+    id = terra_lingones_siege.1
+    title = terra_lingones_siege.1.t
+    desc = terra_lingones_siege.1.d
+    picture = GFX_report_event_generic_read_write
+    is_triggered_only = yes
+    trigger = { tag = VCT }
+    timeout_days = 3
+    option = {
+        name = terra_lingones_siege.1.a
+        ai_chance = { factor = 100 }
+        hidden_effect = {
+            clr_global_flag = terra_gallic_p2_event_pending
+            if = {
+                limit = {
+                    terra_gallic_p21_victorian_siege_ready = yes
+                    LGL = { has_capitulated = no terra_gallic_scripted_peace_ready = yes }
+                }
+                log = "DOT P2.1 EVENT: Victoria authorises Wellington's bombardment; executing treaty."
+                LGL = { terra_gallic_scripted_peace = yes }
+            }
+            else = { log = "DOT P2 EVENT: treaty conditions changed; no forced settlement." }
+        }
+    }
+}
